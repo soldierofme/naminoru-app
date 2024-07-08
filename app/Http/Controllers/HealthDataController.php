@@ -1,11 +1,20 @@
 <?php
+
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Models\UserHealthData;
+use Illuminate\Http\Request;
 
 class HealthDataController extends Controller
 {
+    public function index()
+    {
+        $healthData = UserHealthData::where('user_id', auth()->id())
+            ->orderBy('date', 'desc')
+            ->paginate(10);
+        return view('health_data.index', compact('healthData'));
+    }
+
     public function create()
     {
         return view('health_data.create');
@@ -24,6 +33,6 @@ class HealthDataController extends Controller
         $data['user_id'] = auth()->id();
         UserHealthData::create($data);
 
-        return redirect()->route('health_data.create')->with('success', 'データが保存されました');
+        return redirect()->route('health-data.index')->with('success', 'データが保存されました');
     }
 }

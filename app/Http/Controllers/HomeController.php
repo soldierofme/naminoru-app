@@ -23,6 +23,6 @@ class HomeController extends Controller
         $currentPhase = $this->menstrualCycleService->getCurrentPhase($lastPeriodStartDate);
         $recommendations = $this->menstrualCycleService->getRecommendations($currentPhase);
 
-        return view('dashboard', compact('currentPhase', 'recommendations'));
+        return view('home', compact('currentPhase', 'recommendations'));
     }
 }
