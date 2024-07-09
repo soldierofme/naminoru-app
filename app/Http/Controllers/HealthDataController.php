@@ -22,17 +22,44 @@ class HealthDataController extends Controller
 
     public function store(Request $request)
     {
-        $data = $request->validate([
+        $data = $this->validateHealthData($request);
+        $data['user_id'] = auth()->id();
+        UserHealthData::create($data);
+
+        return redirect()->route('health-data.index')->with('success', 'データが保存されました');
+    }
+
+    public function edit(UserHealthData $healthData)
+    {
+        $this->authorize('update', $healthData);
+        return view('health_data.edit', compact('healthData'));
+    }
+
+    public function update(Request $request, UserHealthData $healthData)
+    {
+        $this->authorize('update', $healthData);
+        $data = $this->validateHealthData($request);
+        $healthData->update($data);
+
+        return redirect()->route('health-data.index')->with('success', 'データが更新されました');
+    }
+
+    public function destroy(UserHealthData $healthData)
+    {
+        $this->authorize('delete', $healthData);
+        $healthData->delete();
+
+        return redirect()->route('health-data.index')->with('success', 'データが削除されました');
+    }
+
+    private function validateHealthData(Request $request)
+    {
+        return $request->validate([
             'date' => 'required|date',
             'mood' => 'required|string',
             'energy_level' => 'required|integer|min:1|max:10',
             'pain_level' => 'required|integer|min:1|max:10',
             'notes' => 'nullable|string',
         ]);
-
-        $data['user_id'] = auth()->id();
-        UserHealthData::create($data);
-
-        return redirect()->route('health-data.index')->with('success', 'データが保存されました');
     }
 }
