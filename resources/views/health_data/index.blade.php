@@ -53,8 +53,4 @@
             </div>
         </div>
     </div>
-
-    <x-slot name="footer">
-        <!-- フッターの内容はそのまま -->
-    </x-slot>
 </x-app-layout>

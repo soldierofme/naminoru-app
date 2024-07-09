@@ -34,7 +34,9 @@
 
             <!-- Page Footer -->
             @if (isset($footer))
-                {{ $footer }}
+                {!! $footer !!}
+            @else
+            @include('layouts.footer')
             @endif
         </div>
     </body>

@@ -29,6 +29,8 @@ Route::middleware(['auth'])->group(function () {
 
     // Health Data Routes
     Route::resource('health-data', HealthDataController::class);
+    Route::get('/health-data', [HealthDataController::class, 'index'])->name('health-data.index');
+Route::get('/health-data/create', [HealthDataController::class, 'create'])->name('health-data.create');
 
     // Google Calendar Routes
     Route::get('google/redirect', [GoogleCalendarController::class, 'redirectToGoogle'])->name('google.redirect');
