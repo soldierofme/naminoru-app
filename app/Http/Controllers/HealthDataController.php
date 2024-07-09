@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use App\Models\UserHealthData;
@@ -14,7 +13,7 @@ class HealthDataController extends Controller
             ->paginate(10);
         return view('health_data.index', compact('healthData'));
     }
-
+    
     public function create()
     {
         return view('health_data.create');
