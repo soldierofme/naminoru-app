@@ -8,15 +8,10 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\HealthRecordController;
 use App\Http\Controllers\ProfileController;
 
-Route::middleware('auth')->group(function () {
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-});
-
 // Public routes
 Route::get('/', function () {
     return view('welcome');
-})->name('dashboard');
+})->name('welcome');
 
 Route::get('/greeting', function () {
     return 'Hello World';
@@ -24,13 +19,17 @@ Route::get('/greeting', function () {
 
 // Authenticated routes
 Route::middleware(['auth'])->group(function () {
+    // Profile routes
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+
     // Dashboard route
     Route::get('/home', [HomeController::class, 'index'])->name('home');
 
     // Health Data Routes
     Route::resource('health-data', HealthDataController::class);
     Route::get('/health-data', [HealthDataController::class, 'index'])->name('health-data.index');
-Route::get('/health-data/create', [HealthDataController::class, 'create'])->name('health-data.create');
+    Route::get('/health-data/create', [HealthDataController::class, 'create'])->name('health-data.create');
 
     // Google Calendar Routes
     Route::get('google/redirect', [GoogleCalendarController::class, 'redirectToGoogle'])->name('google.redirect');
@@ -45,4 +44,5 @@ Route::get('/health-data/create', [HealthDataController::class, 'create'])->name
     Route::resource('health-records', HealthRecordController::class);
 });
 
+// 注意: この行を変更
 require __DIR__.'/auth.php';
