@@ -18,8 +18,12 @@
                     <form action="{{ route('health-data.store') }}" method="POST">
                         @csrf
                         <div class="mb-4">
-                            <label class="block text-gray-700 text-sm font-bold mb-2" for="date">日付</label>
-                            <input type="date" name="date" id="date" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>
+                            <input type="date" id="record-date" value="{{ date('Y-m-d') }}">
+                        </div>
+                        <div class="flex items-center">
+                            <button id="prev-day" class="mr-2">前の日</button>
+                            <input type="date" id="record-date" value="{{ date('Y-m-d') }}">
+                            <button id="next-day" class="ml-2">次の日</button>
                         </div>
                         <div class="mb-4">
                             <label class="block text-gray-700 text-sm font-bold mb-2" for="mood">気分</label>
@@ -73,3 +77,22 @@
         </footer>
     </x-slot>
 </x-app-layout>
+@push('scripts')
+<script>
+    const dateInput = document.getElementById('record-date');
+
+    // 前の日ボタンをクリックした時
+document.getElementById('prev-day').addEventListener('click', () => {
+    const currentDate = new Date(dateInput.value);
+    currentDate.setDate(currentDate.getDate() - 1);
+    dateInput.value = currentDate.toISOString().slice(0, 10);
+});
+
+// 次の日ボタンをクリックした時
+document.getElementById('next-day').addEventListener('click', () => {
+    const currentDate = new Date(dateInput.value);
+    currentDate.setDate(currentDate.getDate() + 1);
+    dateInput.value = currentDate.toISOString().slice(0, 10);
+});
+</script>
+@endpush
