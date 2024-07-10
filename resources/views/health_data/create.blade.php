@@ -17,14 +17,17 @@
                     @endif
                     <form action="{{ route('health-data.store') }}" method="POST">
                         @csrf
-                        <div class="mb-4">
-                            <input type="date" id="record-date" value="{{ date('Y-m-d') }}">
+
+                        <div class="flex items-center justify-center space-x-2 mb-4">
+                            <button type="button" id="prev-day" class="px-2 py-1 bg-gray-300 rounded">前の日</button>
+                            <div id="date-buttons" class="flex space-x-2">
+                                <!-- 日付ボタンがここに生成されます -->
+                            </div>
+                            <button type="button" id="next-day" class="px-2 py-1 bg-gray-300 rounded">次の日</button>
                         </div>
-                        <div class="flex items-center">
-                            <button id="prev-day" class="mr-2">前の日</button>
-                            <input type="date" id="record-date" value="{{ date('Y-m-d') }}">
-                            <button id="next-day" class="ml-2">次の日</button>
-                        </div>
+
+                        <input type="hidden" id="record-date" name="record_date" value="{{ date('Y-m-d') }}">
+
                         <div class="mb-4">
                             <label class="block text-gray-700 text-sm font-bold mb-2" for="mood">気分</label>
                             <input type="text" name="mood" id="mood" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline" required>
@@ -77,22 +80,50 @@
         </footer>
     </x-slot>
 </x-app-layout>
+
 @push('scripts')
 <script>
     const dateInput = document.getElementById('record-date');
+    const dateButtonsContainer = document.getElementById('date-buttons');
+    const selectedDate = new Date(dateInput.value);
 
-    // 前の日ボタンをクリックした時
-document.getElementById('prev-day').addEventListener('click', () => {
-    const currentDate = new Date(dateInput.value);
-    currentDate.setDate(currentDate.getDate() - 1);
-    dateInput.value = currentDate.toISOString().slice(0, 10);
-});
+    // 日付ボタンの生成
+    function generateDateButtons(baseDate) {
+        dateButtonsContainer.innerHTML = '';
+        const startDate = new Date(baseDate);
+        startDate.setDate(startDate.getDate() - 3);
 
-// 次の日ボタンをクリックした時
-document.getElementById('next-day').addEventListener('click', () => {
-    const currentDate = new Date(dateInput.value);
-    currentDate.setDate(currentDate.getDate() + 1);
-    dateInput.value = currentDate.toISOString().slice(0, 10);
-});
-</script>
-@endpush
+        for (let i = 0; i < 7; i++) {
+            const date = new Date(startDate);
+            date.setDate(date.getDate() + i);
+
+            const button = document.createElement('button');
+            button.classList.add('px-2', 'py-1', 'bg-gray-200', 'rounded');
+            button.textContent = `${date.getMonth() + 1}/${date.getDate()}`;
+            button.dataset.date = date.toISOString().split('T')[0];
+            button.addEventListener('click', () => selectDate(date));
+            dateButtonsContainer.appendChild(button);
+
+            if (date.toDateString() === selectedDate.toDateString()) {
+                button.classList.add('bg-blue-500', 'text-white');
+            }
+        }
+    }
+
+    // 日付の選択
+    function selectDate(date) {
+        selectedDate.setTime(date.getTime());
+        dateInput.value = selectedDate.toISOString().split('T')[0];
+        generateDateButtons(selectedDate);
+    }
+
+    // ボタンのクリックイベント
+    document.getElementById('prev-day').addEventListener('click', () => {
+        selectedDate.setDate(selectedDate.getDate() - 1);
+        dateInput.value = selectedDate.toISOString().split('T')[0];
+        generateDateButtons(selectedDate);
+    });
+
+    document.getElementById('next-day').addEventListener('click', () => {
+        selectedDate.setDate(selectedDate.getDate() + 1);
+        dateInput.value = currentDate.toISOString().slice(0, 10);
