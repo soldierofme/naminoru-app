@@ -4,9 +4,10 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\GoogleCalendarController;
 use App\Http\Controllers\HealthDataController;
 use App\Http\Controllers\SettingsController;
-use App\Http\Controllers\HomeController;
 use App\Http\Controllers\HealthRecordController;
 use App\Http\Controllers\ProfileController;
+use SebastianBergmann\CodeCoverage\Report\Html\Dashboard;
+use App\Http\Controllers\DashboardController;
 
 // Public routes
 Route::get('/', function () {
@@ -14,17 +15,29 @@ Route::get('/', function () {
 })->name('welcome');
 
 Route::get('/greeting', function () {
-    return 'Hello World';
-});
+    return view('Hello World');
+})->name('greetings');
+
+
+
+// Route::get('/dashboard', 'App\Http\Controllers\DashboardController@create')->name('dashboard.create');
+
+// Route::post('/dashboard', 'App\Http\Controllers\DashboardController@store')->name('dashboard.store');
+
+Route::resource('dashboard', DashboardController::class);
+// Route::get('index, 'DashboardController@index');
+
+
 
 // Authenticated routes
 Route::middleware(['auth'])->group(function () {
-    // Profile routes
+// Dashboard route
+//    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+//    Route::post('/dashboard', [DashboardController::class, 'update'])->name('dashboard');
+
+// Profile routes
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-
-    // Dashboard route
-    Route::get('/home', [HomeController::class, 'index'])->name('home');
 
     // Health Data Routes
     Route::resource('health-data', HealthDataController::class);

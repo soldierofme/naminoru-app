@@ -15,8 +15,7 @@ class GoogleCalendarController extends Controller
         $clientSecret = env('GOOGLE_CLIENT_SECRET');
         $redirectUri = env('GOOGLE_REDIRECT_URI');
 
-        // 環境変数をデバッグ出力
-        dd($clientId, $clientSecret, $redirectUri);
+    
 
         $this->client = new Google_Client();
         $this->client->setClientId($clientId);
