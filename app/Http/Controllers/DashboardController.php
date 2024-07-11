@@ -14,7 +14,7 @@ class DashboardController extends Controller
      */
     public function index()
     {
-        $test_data = "ここがダッシュボードです！";
+        $test_data = "ここがダッシュボード！";
         return view('dashboard.index', compact('test_data'));
     }
 

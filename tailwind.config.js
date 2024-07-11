@@ -17,5 +17,24 @@ export default {
         },
     },
 
-    plugins: [forms],
+    plugins: [
+        require('daisyui'),
+        forms,
+    ],
+
+    daisyui: {
+        themes: false,
+    },
+
+    module,exports : {
+        // ...
+        theme: {
+            extend: {
+                animation: {
+                    'wave': 'wave 10s ease infinite',
+                },
+            },
+        },
+        // ...
+    },
 };
