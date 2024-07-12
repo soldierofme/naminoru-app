@@ -1,52 +1,48 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GoogleCalendarController;
 use App\Http\Controllers\HealthDataController;
+use App\Http\Controllers\SettingsController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\HealthRecordController;
+use App\Http\Controllers\ProfileController;
 
-// Health Data Routes
-Route::get('/health-data/create', [HealthDataController::class, 'create'])->name('health_data.create');
-Route::post('/health-data/store', [HealthDataController::class, 'store'])->name('health_data.store');
+// Public routes
+Route::get('/', function () {
+    return view('welcome');
+})->name('welcome');
 
-// Google Calendar Routes
-Route::get('google/redirect', [GoogleCalendarController::class, 'redirectToGoogle'])->name('google.redirect');
-Route::get('google/callback', [GoogleCalendarController::class, 'handleGoogleCallback'])->name('google.callback');
-Route::get('google/add-event', [GoogleCalendarController::class, 'addEvent'])->name('add-event');
-
-Route::middleware('auth')->group(function () {
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+Route::get('/greeting', function () {
+    return 'Hello World';
 });
 
-// Google Calendar Routes
-Route::get('google/redirect', [GoogleCalendarController::class, 'redirectToGoogle'])->name('google.redirect');
-Route::get('google/callback', [GoogleCalendarController::class, 'handleGoogleCallback'])->name('google.callback');
-Route::get('google/add-event', [GoogleCalendarController::class, 'addEvent'])->name('add-event');
+// Authenticated routes
+Route::middleware(['auth'])->group(function () {
+    // Profile routes
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
 
-// Google Calendar Routes
-Route::get('google/redirect', [GoogleCalendarController::class, 'redirectToGoogle'])->name('google.redirect');
-Route::get('google/callback', [GoogleCalendarController::class, 'handleGoogleCallback'])->name('google.callback');
-Route::get('google/add-event', [GoogleCalendarController::class, 'addEvent'])->name('add-event');
+    // Dashboard route
+    Route::get('/home', [HomeController::class, 'index'])->name('home');
 
-// Settings and Dashboard Routes (require authentication)
-Route::middleware('auth')->group(function () {
+    // Health Data Routes
+    Route::resource('health-data', HealthDataController::class);
+    Route::get('/health-data', [HealthDataController::class, 'index'])->name('health-data.index');
+    Route::get('/health-data/create', [HealthDataController::class, 'create'])->name('health-data.create');
+
+    // Google Calendar Routes
+    Route::get('google/redirect', [GoogleCalendarController::class, 'redirectToGoogle'])->name('google.redirect');
+    Route::get('google/callback', [GoogleCalendarController::class, 'handleGoogleCallback'])->name('google.callback');
+    Route::get('google/add-event', [GoogleCalendarController::class, 'addEvent'])->name('add-event');
+
     // Settings routes
     Route::get('/settings', [SettingsController::class, 'index'])->name('settings');
     Route::post('/settings', [SettingsController::class, 'update'])->name('settings.update');
 
-    // Dashboard routes
-    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-
     // Health Records resource routes
     Route::resource('health-records', HealthRecordController::class);
-
-    // Profile routes
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+// 注意: この行を変更
 require __DIR__.'/auth.php';

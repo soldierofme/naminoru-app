@@ -19,18 +19,25 @@
             @include('layouts.navigation')
 
             <!-- Page Heading -->
-            @isset($header)
+            @if (isset($header))
                 <header class="bg-white shadow">
                     <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
                         {{ $header }}
                     </div>
                 </header>
-            @endisset
+            @endif
 
             <!-- Page Content -->
             <main>
                 {{ $slot }}
             </main>
+
+            <!-- Page Footer -->
+            @if (isset($footer))
+                {!! $footer !!}
+            @else
+            @include('layouts.footer')
+            @endif
         </div>
     </body>
 </html>
