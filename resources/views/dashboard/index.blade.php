@@ -1,20 +1,31 @@
-@extends('layouts.default')
-
-@section('title', 'My Dashboard')
+@extends('layouts.app')
 
 @section('content')
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-header">{{ __('Dashboard') }}</div>
 
-<body style="bg-green-500">
+                    <div class="card-body">
+                        @if (session('status'))
+                            <div class="alert alert-success" role="alert">
+                                {{ session('status') }}
+                            </div>
+                        @endif
 
-  <div className="bg-green-500 w-90 h-32 flex rounded"></div>
-    <div className="p-4 font-bold text-white text-2xl">Background</div>
-    <div className="bg-blue-400/50 w-80 h-24 m-auto rounded absolute"/>
-</div>
+                        <p>本日の日付: {{ \Carbon\Carbon::now()->format('Y年m月d日') }}</p>
 
-<ul>
-  <li>This is the dashboard.</li>
-  <li>これはダッシュボードです。</li>
+                        {{ __('You are logged in!') }}
 
-</body>
-
+                        <div class="mt-4">
+                            <a href="{{ route('calendar.index') }}" class="btn btn-primary">
+                                カレンダーを開く
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection

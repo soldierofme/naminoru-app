@@ -8,17 +8,12 @@ use App\Http\Controllers\HealthRecordController;
 use App\Http\Controllers\ProfileController;
 use SebastianBergmann\CodeCoverage\Report\Html\Dashboard;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\CalendarController;
 
 // Public routes
 Route::get('/', function () {
     return view('welcome');
 })->name('welcome');
-
-Route::get('/greeting', function () {
-    return view('Hello World');
-})->name('greetings');
-
-
 
 // Route::get('/dashboard', 'App\Http\Controllers\DashboardController@create')->name('dashboard.create');
 
@@ -57,5 +52,7 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('health-records', HealthRecordController::class);
 });
 
-// 注意: この行を変更
+// カレンダー画面のルーティング
+Route::get('/calendar', [CalendarController::class, 'index'])->name('calendar.index');
+
 require __DIR__.'/auth.php';
