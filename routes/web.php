@@ -2,6 +2,9 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\InputController;
+
+Route::get('/input', [InputController::class, 'show'])->name('input.show');
 
 Route::get('/', function () {
     return view('welcome');
