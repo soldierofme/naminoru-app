@@ -1,4 +1,5 @@
 <?php
+
 namespace App\View\Components;
 
 use Illuminate\View\Component;
@@ -6,11 +7,11 @@ use Illuminate\View\View;
 
 class AppLayout extends Component
 {
+    /**
+     * Get the view / contents that represents the component.
+     */
     public function render(): View
     {
-        $footer = view('layouts.footer')->render();
-        return view('layouts.app', [
-            'footer' => $footer,
-        ]);
+        return view('layouts.app');
     }
 }
