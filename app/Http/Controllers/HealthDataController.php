@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 
 class HealthDataController extends Controller
 {
+    // Web application methods
     public function index()
     {
         $healthData = UserHealthData::where('user_id', auth()->id())
@@ -13,7 +14,7 @@ class HealthDataController extends Controller
             ->paginate(10);
         return view('health_data.index', compact('healthData'));
     }
-    
+
     public function create()
     {
         return view('health_data.create');
@@ -28,29 +29,25 @@ class HealthDataController extends Controller
         return redirect()->route('health-data.index')->with('success', 'データが保存されました');
     }
 
-    public function edit(UserHealthData $healthData)
+    // API methods
+    public function apiIndex()
     {
-        $this->authorize('update', $healthData);
-        return view('health_data.edit', compact('healthData'));
+        $healthData = UserHealthData::where('user_id', auth()->id())
+            ->orderBy('date', 'desc')
+            ->get();
+        return response()->json($healthData);
     }
 
-    public function update(Request $request, UserHealthData $healthData)
+    public function apiStore(Request $request)
     {
-        $this->authorize('update', $healthData);
         $data = $this->validateHealthData($request);
-        $healthData->update($data);
+        $data['user_id'] = auth()->id();
+        $healthData = UserHealthData::create($data);
 
-        return redirect()->route('health-data.index')->with('success', 'データが更新されました');
+        return response()->json($healthData, 201);
     }
 
-    public function destroy(UserHealthData $healthData)
-    {
-        $this->authorize('delete', $healthData);
-        $healthData->delete();
-
-        return redirect()->route('health-data.index')->with('success', 'データが削除されました');
-    }
-
+    // Helper method for data validation
     private function validateHealthData(Request $request)
     {
         return $request->validate([
@@ -61,4 +58,34 @@ class HealthDataController extends Controller
             'notes' => 'nullable|string',
         ]);
     }
+
+    // カレンダー表示用のメソッドを追加
+    public function calendar()
+    {
+        return view('health_data.calendar');
+    }
+
+    // カレンダーデータ取得用のAPIメソッドを追加
+    public function apiCalendarData()
+    {
+        $healthData = UserHealthData::where('user_id', auth()->id())
+            ->orderBy('date', 'asc')
+            ->get();
+
+        $events = $healthData->map(function ($data) {
+            return [
+                'title' => "気分: {$data->mood}, エネルギー: {$data->energy_level}",
+                'start' => $data->date,
+                'end' => $data->date,
+                'allDay' => true,
+                'extendedProps' => [
+                    'pain_level' => $data->pain_level,
+                    'notes' => $data->notes,
+                ],
+            ];
+        });
+
+        return response()->json($events);
+    }
+
 }
