@@ -8,7 +8,6 @@ use App\Http\Controllers\HealthDataController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\HealthRecordController;
-use App\Http\Controllers\ProfileController;
 
 // Public routes
 Route::get('/', [HomeController::class, 'index'])->name('home');
