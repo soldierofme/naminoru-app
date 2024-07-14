@@ -4,8 +4,11 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\InputController;
 use App\Http\Controllers\CalendarController;
+use App\Http\Controllers\HealthRecordController;
 
-Route::get('/calendar', [CalendarController::class, 'index'])->name('calendar');
+Route::post('/health-record', [HealthRecordController::class, 'store'])->name('health-record.store');
+
+Route::get('/calendar', [CalendarController::class, 'index'])->middleware('auth')->name('calendar');
 
 Route::get('/input', [InputController::class, 'show'])->name('input.show');
 

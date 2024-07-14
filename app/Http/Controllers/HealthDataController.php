@@ -24,10 +24,25 @@ class HealthDataController extends Controller
     {
         $data = $this->validateHealthData($request);
         $data['user_id'] = auth()->id();
+    
+        // カレンダーからの入力の場合、moodをconditionとして扱う
+        if ($request->has('condition')) {
+            $data['mood'] = $request->input('condition');
+        }
+    
+        // energy_level と pain_level がない場合はデフォルト値を設定
+        $data['energy_level'] = $data['energy_level'] ?? 5;
+        $data['pain_level'] = $data['pain_level'] ?? 1;
+    
         UserHealthData::create($data);
-
+    
+        if ($request->expectsJson()) {
+            return response()->json(['message' => 'データが保存されました'], 201);
+        }
+    
         return redirect()->route('health-data.index')->with('success', 'データが保存されました');
     }
+    
 
     // API methods
     public function apiIndex()
