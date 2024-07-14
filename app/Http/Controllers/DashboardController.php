@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+
 use Illuminate\Http\Request;
 use App\Services\MenstrualCycleService;
 use Carbon\Carbon;
@@ -25,4 +26,35 @@ class DashboardController extends Controller
 
         return view('dashboard', compact('currentPhase', 'recommendations'));
     }
+
+
+public function show()
+    {
+        $familyData = [
+            [
+                'name' => 'ようこ',
+                'initials' => 'Y',
+                'temperature' => '体温 +0.7',
+                'medication' => '次回生理予定日',
+                'weight' => '体重データ',
+                'sleep' => '睡眠データ',
+                'hospital_visit' => '病院通院データ',
+                'vaccination' => '予防接種データ'
+            ],
+            [
+                'name' => 'パパ',
+                'initials' => 'P',
+                'temperature' => '体温 +0.7',
+                'medication' => '',
+                'weight' => '体重データ',
+                'sleep' => '睡眠データ',
+                'hospital_visit' => '病院通院データ',
+                'vaccination' => '予防接種データ'
+            ],
+            // 他のメンバーのデータも同様に追加
+        ];
+
+        return view('dashboard', ['familyData' => $familyData]);
+    }
+
 }
