@@ -12,7 +12,7 @@
             <div class="w-full max-w-md bg-white rounded-lg shadow-md overflow-hidden">
                 <div class="p-6">
                     <div class="text-center mb-6">
-                        <h2 class="text-xl font-semibold text-gray-700">今日の体調は？</h2>
+                        <h2 class="text-xl font-semibold text-gray-700">今日の体調はいかがですか？</h2>
                     </div>
                     
                     <div class="mb-6">
@@ -35,7 +35,7 @@
                     </div>
                     <div class="w-full max-w-md mx-auto p-4 bg-purple-50 rounded-lg shadow-lg">
                         <div class="flex justify-between mb-6">
-                            <button class="bg-blue-500 text-blue-700 font-semibold hover:text-white py-2 px-4 border border-blue-500 hover:border-transparent rounded">１</button>
+                            <button class="w-[88px] text-center text-violet-900 text-sm font-normal font-['Noto Sans'] leading-none">１</button>
                             <button class="bg-blue-500 text-blue-700 font-semibold hover:text-white py-2 px-4 border border-blue-500 hover:border-transparent rounded">２</button>
                             <button class="bg-blue-500 text-blue-700 font-semibold hover:text-white py-2 px-4 border border-blue-500 hover:border-transparent rounded">３</button>
                             <button class="bg-blue-500 text-blue-700 font-semibold hover:text-white py-2 px-4 border border-blue-500 hover:border-transparent rounded">４</button>
@@ -48,7 +48,7 @@
                     {{-- <form action="{{ route('record.store') }}" method="POST"> --}}
                         @csrf
                         <button type="submit" class="w-full bg-pink-400 text-white py-2 px-4 rounded-md hover:bg-pink-500 transition duration-300">
-                            記録する
+                            話す
                         </button>
                     </form>
                 </div>

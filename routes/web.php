@@ -3,6 +3,9 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\InputController;
+use App\Http\Controllers\CalendarController;
+
+Route::get('/calendar', [CalendarController::class, 'index'])->name('calendar');
 
 Route::get('/input', [InputController::class, 'show'])->name('input.show');
 
