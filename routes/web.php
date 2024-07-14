@@ -5,6 +5,10 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\InputController;
 use App\Http\Controllers\CalendarController;
 use App\Http\Controllers\HealthRecordController;
+use App\Http\Controllers\DialogflowController;
+
+Route::get('/chatbot', [DialogflowController::class, 'showChatbot'])->name('chatbot');
+Route::post('/webhook', [DialogflowController::class, 'webhook'])->name('dialogflow.webhook');
 
 Route::post('/health-record', [HealthRecordController::class, 'store'])->name('health-record.store');
 

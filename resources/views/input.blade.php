@@ -47,9 +47,17 @@
 
                     {{-- <form action="{{ route('record.store') }}" method="POST"> --}}
                         @csrf
-                        <button type="submit" class="w-full bg-pink-400 text-white py-2 px-4 rounded-md hover:bg-pink-500 transition duration-300">
+                        <button onclick="openChatbot()" class="w-full bg-pink-400 text-white py-2 px-4 rounded-md hover:bg-pink-500 transition duration-300">
                             話す
                         </button>
+
+                        <button class="w-full bg-pink-400 text-white py-2 px-4 rounded-md hover:bg-pink-500 transition duration-300" onclick="document.getElementById('chatbot').style.display='block';">はなす</button>
+                        
+                        <script>
+                        function openChatbot() {
+                            window.open("{{ route('chatbot') }}", "Chatbot", "width=400,height=600");
+                        }
+                        </script>
                     </form>
                 </div>
                 
