@@ -17,5 +17,7 @@ class DashboardController extends Controller
             ['name' => 'おじいちゃん', 'initials' => 'お', 'icon' => 'icon-4'],
         ];
         return view('dashboard', compact('currentDate', 'familyData'));
+        $user = auth()->user(); // ログインユーザーの情報を取得
+    return view('dashboard', compact('user'));
     }
 }

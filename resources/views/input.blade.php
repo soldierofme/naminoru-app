@@ -11,9 +11,17 @@
         <div class="min-h-screen bg-pink-50 flex flex-col items-center justify-center p-4">
             <div class="w-full max-w-md bg-white rounded-lg shadow-md overflow-hidden">
                 <div class="p-6">
+                    {{ now()->format('Y年m月d日') }}
                     <div class="text-center mb-6">
-                        <h2 class="text-xl font-semibold text-gray-700">今日の体調はいかがですか？</h2>
+                        <h2 class="text-xl font-semibold text-gray-700">
+                            @auth
+                                {{ auth()->user()->name }}さん、<br>今日の体調はいかがですか？
+                            @else
+                                今日の体調はいかがですか？
+                            @endauth
+                        </h2>
                     </div>
+                    <!-- 残りのコンテンツ -->
                     
                     <div class="mb-6">
                         <div class="relative w-24 h-24 mx-auto">
