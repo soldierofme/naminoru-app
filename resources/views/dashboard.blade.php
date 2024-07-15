@@ -14,7 +14,10 @@
                             <div class="flex items-center">
                                 <div class="mr-4">
                                     <div class="w-12 h-12 bg-purple-600 text-white flex items-center justify-center rounded-full">
-                                        <span class="text-2xl">{{ $member['initials'] }}</span>
+                                        <img src="{{ asset('images/' . $member['icon'] . '.svg') }}" 
+                                             alt="{{ $member['name'] }}" 
+                                             class="w-8 h-8 text-white"
+                                             style="filter: invert(1);">
                                     </div>
                                 </div>
                                 <div class="font-bold">{{ $member['name'] }}</div>

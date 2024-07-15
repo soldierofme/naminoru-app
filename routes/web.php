@@ -16,10 +16,15 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-/* Route::get('/dashboard', function () {
- *     return view('dashboard');
- * })->middleware(['auth', 'verified'])->name('dashboard');
- *  */
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::controller(ImageUploadController::class)->group(function () {
+    Route::get('/', 'index')->name('index');
+    Route::get('/create', 'create')->name('create');
+    Route::post('/image_upload', 'store')->name('image_upload');
+});
 
 Route::middleware('auth')->group(function () {
     // Profile
