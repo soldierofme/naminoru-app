@@ -3,7 +3,7 @@
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\InputController;
 use App\Http\Controllers\CalendarController;
-use App\Http\Controllers\HealthRecordController;
+// use App\Http\Controllers\HealthRecordController;
 use App\Http\Controllers\DialogflowController;
 use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
@@ -26,7 +26,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/chatbot', [DialogflowController::class, 'showChatbot'])->name('chatbot');
     Route::post('/webhook', [DialogflowController::class, 'webhook'])->name('dialogflow.webhook');
     Route::get('/dashboard', [DashboardController::class, 'show'])->name('dashboard');
-    Route::post('/health-record', [HealthRecordController::class, 'store'])->name('health-record.store');
+//    Route::post('/health-record', [HealthRecordController::class, 'store'])->name('health-record.store');
     Route::get('/calendar', [CalendarController::class, 'index'])->name('calendar');
     Route::get('/input', [InputController::class, 'show'])->name('input.show');
     });
