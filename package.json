@@ -35,5 +35,10 @@
         "vite": {
             "rollup": "npm:@rollup/wasm-node@^4.9.6"
         }
+    },
+    "resolution": {
+        "vite": {
+            "rollup": "@rollup/wasm-node"
+        }
     }
 }
