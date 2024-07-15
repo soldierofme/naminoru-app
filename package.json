@@ -28,6 +28,12 @@
     },
     "dependencies": {
         "daisyui": "^4.12.10",
-        "moment": "^2.30.1"
+        "moment": "^2.30.1",
+        "@rollup/wasm-node": "^4.18.1"
+    },
+    "overrides": {
+        "vite": {
+            "rollup": "npm:@rollup/wasm-node@^4.9.6"
+        }
     }
 }
