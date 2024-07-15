@@ -25,8 +25,8 @@
                                 <div class="text-right {{ $day['isCurrentMonth'] ? 'text-gray-800' : 'text-gray-400' }}">
                                     {{ $day['day'] }}
                                 </div>
-                                <!-- ここに各日付のイベントや記録を表示できます -->
-                            </div>
+                                <!-- ここに各日付のイベントや記録を表示できます -->WWW笑笑笑
+                                </div>
                         @endforeach
                     </div>
                 </div>

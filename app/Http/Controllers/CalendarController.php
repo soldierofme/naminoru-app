@@ -12,6 +12,7 @@ class CalendarController extends Controller
         $month = $request->query('month', Carbon::now()->format('Y-m'));
         $carbon = Carbon::createFromFormat('Y-m', $month)->startOfMonth();
 
+
         $calendar = [];
         $startOfCalendar = $carbon->copy()->startOfWeek(Carbon::SUNDAY);
         $endOfCalendar = $carbon->copy()->endOfMonth()->endOfWeek(Carbon::SATURDAY);
