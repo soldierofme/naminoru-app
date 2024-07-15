@@ -35,12 +35,13 @@
                     </div>
                     <div class="w-full max-w-md mx-auto p-4 bg-purple-50 rounded-lg shadow-lg">
                         <div class="flex justify-between mb-6">
-                            <button class="w-[88px] text-center text-violet-900 text-sm font-normal font-['Noto Sans'] leading-none">１</button>
-                            <button class="bg-blue-500 text-blue-700 font-semibold hover:text-white py-2 px-4 border border-blue-500 hover:border-transparent rounded">２</button>
-                            <button class="bg-blue-500 text-blue-700 font-semibold hover:text-white py-2 px-4 border border-blue-500 hover:border-transparent rounded">３</button>
-                            <button class="bg-blue-500 text-blue-700 font-semibold hover:text-white py-2 px-4 border border-blue-500 hover:border-transparent rounded">４</button>
+                            @for ($i = 1; $i <= 5; $i++)
+                                <button class="focus:outline-none transition transform hover:scale-110" onclick="selectMood({{ $i }})">
+                                    <img src="{{ asset('images/button-' . $i . '.svg') }}" alt="Button {{ $i }}" class="w-16 h-16">
+                                </button>
+                            @endfor
                         </div>
-                        <button class="w-full py-3 bg-pink-300 text-white font-semibold rounded-full hover:bg-pink-400 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-pink-500 transition-colors">
+                        <button id="adviceButton" class="w-full py-3 bg-pink-300 text-white font-semibold rounded-full hover:bg-pink-400 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-pink-500 transition-colors" disabled>
                             アドバイスを見る
                         </button>
                     </div>

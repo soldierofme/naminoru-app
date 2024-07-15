@@ -8,7 +8,7 @@ use App\Http\Controllers\DialogflowController;
 use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/dashboard', [DashboardController::class, 'show'])->name('dashboard');
+
 
 
 Route::get('/', function () {
@@ -25,7 +25,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     Route::get('/chatbot', [DialogflowController::class, 'showChatbot'])->name('chatbot');
     Route::post('/webhook', [DialogflowController::class, 'webhook'])->name('dialogflow.webhook');
-    
+    Route::get('/dashboard', [DashboardController::class, 'show'])->name('dashboard');
 //    Route::post('/health-record', [HealthRecordController::class, 'store'])->name('health-record.store');
     
     Route::get('/calendar', [CalendarController::class, 'index'])->middleware('auth')->name('calendar');
