@@ -6,7 +6,7 @@ use App\Http\Controllers\CalendarController;
 // use App\Http\Controllers\HealthRecordController;
 use App\Http\Controllers\DialogflowController;
 use App\Http\Controllers\DashboardController;
-use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Route;use App\Http\Controllers\ImageUploadController;
 
 
 
@@ -18,6 +18,12 @@ Route::get('/', function () {
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::controller(ImageUploadController::class)->group(function () {
+    Route::get('/', 'index')->name('index');
+    Route::get('/create', 'create')->name('create');
+    Route::post('/image_upload', 'store')->name('image_upload');
+});
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

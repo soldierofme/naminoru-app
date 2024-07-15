@@ -49,18 +49,44 @@
                     {{-- <form action="{{ route('record.store') }}" method="POST"> --}}
                         @csrf
                         <button onclick="openChatbot()" class="w-full bg-pink-400 text-white py-2 px-4 rounded-md hover:bg-pink-500 transition duration-300">
-                            話す
+                            相談する
                         </button>
 
-                        <button class="w-full bg-pink-400 text-white py-2 px-4 rounded-md hover:bg-pink-500 transition duration-300" onclick="document.getElementById('chatbot').style.display='block';">はなす</button>
+                        <button class="w-full bg-pink-400 text-white py-2 px-4 rounded-md hover:bg-pink-500 transition duration-300" onclick="document.getElementById('chatbot').style.display='block';">相談する</button>
+
+                        <form method="POST" action="{{ route('image_upload') }}" enctype="multipart/form-data">
+                            @csrf
+                            <div>
+                                <input type="file" class="el_form" name="image">
+                            </div>
+                            <button type="submit">アップロード</button>
+                        </form>
+                        
+                        <div class="bl_imgWrapper">
+                            @if(isset($images) && $images->count() > 0)
+                                @foreach ($images as $image)
+                                    <div class="bl_imgContainer">
+                                        <img src="{{ Storage::url($image->path) }}" alt="投稿用画面">
+                                    </div>
+                                @endforeach
+                            @else
+                                <p>画像がありません。</p>
+                            @endif
+                        </div>
                         
                         <script>
                         function openChatbot() {
                             window.open("{{ route('chatbot') }}", "Chatbot", "width=400,height=600");
                         }
                         </script>
-                    </form>
-                </div>
+                        
+                        </form>
+                        
+                        <div class="bg-gray-100 px-6 py-4 flex justify-around">
+                            <div class="text-center">
+                                <!-- ここに追加のコンテンツ -->
+                            </div>
+                        </div>
                 
                 <div class="bg-gray-100 px-6 py-4 flex justify-around">
                     <div class="text-center">
