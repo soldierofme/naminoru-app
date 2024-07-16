@@ -22,7 +22,7 @@
                         </h2>
                     </div>
                     <!-- 残りのコンテンツ -->
-                    
+
                     <div class="mb-6">
                         <div class="relative w-24 h-24 mx-auto">
                             <div class="absolute inset-0 flex items-center justify-center animate-bounce-slow">
@@ -62,14 +62,14 @@
 
                         <button class="w-full bg-pink-400 text-white py-2 px-4 rounded-md hover:bg-pink-500 transition duration-300" onclick="document.getElementById('chatbot').style.display='block';">相談する</button>
 
-                        <form method="POST" action="{{ route('image_upload') }}" enctype="multipart/form-data">
-                            @csrf
-                            <div>
-                                <input type="file" class="el_form" name="image">
-                            </div>
-                            <button type="submit">アップロード</button>
-                        </form>
-                        
+                        <!-- <form method="POST" action="{{ route('image.upload') }}" enctype="multipart/form-data">
+                             @csrf
+                             <div>
+                             <input type="file" class="el_form" name="image">
+                             </div>
+                             <button type="submit">アップロード</button>
+                             </form>
+                        -->
                         <div class="bl_imgWrapper">
                             @if(isset($images) && $images->count() > 0)
                                 @foreach ($images as $image)

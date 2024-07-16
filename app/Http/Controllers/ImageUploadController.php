@@ -7,7 +7,15 @@ use App\Models\Image; // Imageモデルをインポート
 
 class ImageUploadController extends Controller
 {
-    // 他のメソッド...
+    public function index()
+    {
+        //
+    }
+
+    public function create()
+    {
+        //
+    }
 
     public function store(Request $request)
     {
@@ -25,7 +33,7 @@ class ImageUploadController extends Controller
             $imageModel->path = 'images/' . $imageName;
             $imageModel->save();
 
-            return redirect()->back()->with('success', '画像がアップロードされました。');
+             return redirect()->back()->with('success', '画像がアップロードされました。');
         }
 
         return redirect()->back()->with('error', '画像のアップロードに失敗しました。');

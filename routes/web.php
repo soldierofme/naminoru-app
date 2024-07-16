@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Controller;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\InputController;
 use App\Http\Controllers\CalendarController;
@@ -9,7 +11,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\GoogleCalendarController;
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ImageUploadController;
 
 
 Route::get('/', function () {
@@ -20,11 +22,6 @@ Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
-Route::controller(ImageUploadController::class)->group(function () {
-    Route::get('/', 'index')->name('index');
-    Route::get('/create', 'create')->name('create');
-    Route::post('/image_upload', 'store')->name('image_upload');
-});
 
 Route::middleware('auth')->group(function () {
     // Profile
@@ -71,6 +68,12 @@ Route::middleware('auth')->group(function () {
     Route::get('google/redirect', [GoogleCalendarController::class, 'redirectToGoogle'])->name('google.redirect');
     Route::get('google/callback', [GoogleCalendarController::class, 'handleGoogleCallback'])->name('google.callback');
     Route::get('google/add-event', [GoogleCalendarController::class, 'addEvent'])->name('add-event');
+
+    /* ImageUpload
+     * Route::get('/image', [ImageUploadController::class, 'index'])->name('image.index');
+     * Route::get('/image/create', [ImageUploadController::class, 'create'])->name('image.create');
+     * Route::post('/image/upload', [ImageUploadController::class, 'store'])->name('image.upload');
+     */
 
 });
 
