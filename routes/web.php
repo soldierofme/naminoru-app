@@ -12,7 +12,10 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\GoogleCalendarController;
 use App\Http\Controllers\ImageUploadController;
+use App\Http\Controllers\FamilyMemberController;
 
+Route::get('/family', [FamilyMemberController::class, 'index'])->name('family.index');
+Route::post('/family', [FamilyMemberController::class, 'store'])->name('family.store');
 
 Route::get('/', function () {
     return view('welcome');
