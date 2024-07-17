@@ -2,11 +2,20 @@
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg p-6">
-                <h2 class="text-2xl font-bold mb-4">家族健康データ一覧</h2>
+                <h2 class="text-2xl font-bold mb-4">家族データ一覧</h2>
                 
                 <!-- 既存の家族メンバー一覧 -->
                 @foreach($familyMembers as $member)
                     <div class="mb-4 p-4 border rounded">
+                        <div class="flex-shrink-0 mr-4">
+                            @if($member->icon)
+                                <img src="{{ asset('storage/' . $member->icon) }}" alt="{{ $member->name }}" class="h-12 w-12 rounded-full">
+                            @else
+                                <div class="h-12 w-12 rounded-full bg-gray-300 flex items-center justify-center">
+                                    <span class="text-xl text-gray-600">{{ substr($member->name, 0, 1) }}</span>
+                                </div>
+                            @endif
+                        </div>
                         <p class="font-bold">{{ $member->name }}</p>
                         <p>体温: {{ $member->temperature }}°C</p>
                         <p>次回病院: {{ $member->next_hospital_visit }}</p>
@@ -21,12 +30,16 @@
                 @endforeach
 
                 <!-- 新規家族メンバー追加フォーム -->
-                <form action="{{ route('family.store') }}" method="POST" class="mt-6">
+                <form action="{{ route('family.store') }}" method="POST" enctype="multipart/form-data" class="mt-6">
                     @csrf
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label for="name" class="block text-sm font-medium text-gray-700">名前</label>
                             <input type="text" name="name" id="name" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
+                        </div>
+                        <div>
+                            <label for="icon" class="block text-sm font-medium text-gray-700">アイコン</label>
+                            <input type="file" name="icon" id="icon" class="mt-1 block w-full">
                         </div>
                         <div>
                             <label for="birth_date" class="block text-sm font-medium text-gray-700">生年月日</label>

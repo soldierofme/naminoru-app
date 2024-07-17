@@ -9,11 +9,17 @@ class FamilyMember extends Model
 {
     use HasFactory;
     protected $fillable = [
-        'last_name',
-        'first_name',
-        'last_name_kana',
-        'first_name_kana',
+        'name',
+        'icon',
         'birth_date',
+        'temperature',
+        'next_hospital_visit',
+        'weight_height_bmi',
+        'current_medication',
+        'past_medication',
+        'current_condition',
+        'uploaded_files',
+        'preventive_care_record',
         'gender',
         'blood_type',
         'rh_factor',
@@ -21,7 +27,6 @@ class FamilyMember extends Model
         'weight'
     ];
     
-    protected $casts = [
-        'birth_date' => 'date',
-    ];
+    protected $dates = ['birth_date', 'next_hospital_visit'];
+    
 }
