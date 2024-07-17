@@ -131,12 +131,15 @@
                         </div>
                         <!-- ドキュメントアップロード部分 -->
                         <div class="col-span-2">
-                            <label class="block text-sm font-medium text-gray-700">ドキュメントアップロード</label>
+                            <label class="block text-sm font-medium text-gray-700">書類アップロード</label>
                             <div class="mt-1 space-y-2" id="document-upload-container">
                                 <div class="flex items-center space-x-2">
                                     <select name="document_types[]" class="rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
                                         <option value="receipt">領収書</option>
                                         <option value="prescription">処方箋</option>
+                                        <option value="allergy">アレルギー</option>
+                                        <option value="medical_statement">診療明細</option>
+                                        <option value="other">その他</option>
                                     </select>
                                     <input type="file" name="documents[]" class="block w-full text-sm text-gray-500
                                         file:mr-4 file:py-2 file:px-4
@@ -148,7 +151,7 @@
                                 </div>
                             </div>
                             <button type="button" class="mt-2 text-sm text-blue-600 hover:text-blue-800" onclick="addDocumentUploadField()">
-                                + さらにドキュメントを追加
+                                + さらに書類を追加
                             </button>
                         </div>
                     </div>
@@ -163,9 +166,24 @@
     <script>
     function addDocumentUploadField() {
         const container = document.getElementById('document-upload-container');
-        const newField = container.children[0].cloneNode(true);
-        newField.querySelector('select').selectedIndex = 0;
-        newField.querySelector('input[type="file"]').value = '';
+        const newField = document.createElement('div');
+        newField.classList.add('flex', 'items-center', 'space-x-2', 'mt-2');
+        newField.innerHTML = `
+            <select name="document_types[]" class="rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
+                <option value="receipt">領収書</option>
+                <option value="prescription">処方箋</option>
+                <option value="allergy">アレルギー</option>
+                <option value="medical_statement">診療明細</option>
+                <option value="other">その他</option>
+            </select>
+            <input type="file" name="documents[]" class="block w-full text-sm text-gray-500
+                file:mr-4 file:py-2 file:px-4
+                file:rounded-full file:border-0
+                file:text-sm file:font-semibold
+                file:bg-blue-50 file:text-blue-700
+                hover:file:bg-blue-100
+            ">
+        `;
         container.appendChild(newField);
     }
     </script>

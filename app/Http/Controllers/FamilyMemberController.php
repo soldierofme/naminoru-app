@@ -17,7 +17,7 @@ class FamilyMemberController extends Controller
      */
     public function index()
     {
-        $familyMembers = FamilyMember::with('medications')->get();
+        $familyMembers = FamilyMember::with('medications', 'documents')->get();
         $medications = Medication::all();
         return view('family.index', compact('familyMembers', 'medications'));
     }
@@ -52,6 +52,8 @@ class FamilyMemberController extends Controller
             'preventive_care_record' => 'nullable|string',
             'medications' => 'array|nullable',
             'icon' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'documents.*' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
+            'document_types.*' => 'nullable|string',
         ]);
 
         if ($request->hasFile('icon')) {
@@ -63,6 +65,18 @@ class FamilyMemberController extends Controller
 
         if ($request->has('medications')) {
             $familyMember->medications()->attach($request->medications);
+        }
+
+        if ($request->hasFile('documents')) {
+            foreach ($request->file('documents') as $key => $file) {
+                $path = $file->store('documents', 'public');
+                $fileName = $file->getClientOriginalName();
+                $familyMember->documents()->create([
+                    'file_path' => $path,
+                    'file_name' => $fileName,
+                    'document_type' => $request->document_types[$key] ?? 'other',
+                ]);
+            }
         }
 
         return redirect()->route('family.index')->with('success', '家族メンバーが追加されました。');
@@ -111,6 +125,8 @@ class FamilyMemberController extends Controller
             'preventive_care_record' => 'nullable|string',
             'icon' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'medications' => 'array|nullable',
+            'documents.*' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
+            'document_types.*' => 'nullable|string',
         ]);
 
         if ($request->hasFile('icon')) {
@@ -124,6 +140,18 @@ class FamilyMemberController extends Controller
         $familyMember->update($validatedData);
 
         $familyMember->medications()->sync($request->medications ?? []);
+
+        if ($request->hasFile('documents')) {
+            foreach ($request->file('documents') as $key => $file) {
+                $path = $file->store('documents', 'public');
+                $fileName = $file->getClientOriginalName();
+                $familyMember->documents()->create([
+                    'file_path' => $path,
+                    'file_name' => $fileName,
+                    'document_type' => $request->document_types[$key] ?? 'other',
+                ]);
+            }
+        }
 
         return redirect()->route('family.index')->with('success', '家族メンバーが更新されました。');
     }
@@ -147,19 +175,19 @@ class FamilyMemberController extends Controller
     }
 
     public function share(FamilyMember $familyMember)
-{
-    $message = "家族メンバー情報:\n";
-    $message .= "名前: {$familyMember->name}\n";
-    $message .= "生年月日: {$familyMember->birth_date}\n";
-    $message .= "体温: {$familyMember->temperature}°C\n";
-    $message .= "次回病院: {$familyMember->next_hospital_visit}\n";
-    $message .= "体重・身長・BMI: {$familyMember->weight_height_bmi}\n";
-    $message .= "現在の状態: {$familyMember->current_condition}\n";
-    $message .= "薬: " . $familyMember->medications->pluck('name')->implode(', ') . "\n";
+    {
+        $message = "家族メンバー情報:\n";
+        $message .= "名前: {$familyMember->name}\n";
+        $message .= "生年月日: {$familyMember->birth_date}\n";
+        $message .= "体温: {$familyMember->temperature}°C\n";
+        $message .= "次回病院: {$familyMember->next_hospital_visit}\n";
+        $message .= "体重・身長・BMI: {$familyMember->weight_height_bmi}\n";
+        $message .= "現在の状態: {$familyMember->current_condition}\n";
+        $message .= "薬: " . $familyMember->medications->pluck('name')->implode(', ') . "\n";
 
-    $encodedMessage = urlencode($message);
-    $lineShareUrl = "https://line.me/R/msg/text/?{$encodedMessage}";
+        $encodedMessage = urlencode($message);
+        $lineShareUrl = "https://line.me/R/msg/text/?{$encodedMessage}";
 
-    return redirect($lineShareUrl);
-}
+        return redirect($lineShareUrl);
+    }
 }
