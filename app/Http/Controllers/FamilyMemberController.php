@@ -145,4 +145,21 @@ class FamilyMemberController extends Controller
 
         return redirect()->route('family.index')->with('success', '家族メンバーが削除されました。');
     }
+
+    public function share(FamilyMember $familyMember)
+{
+    $message = "家族メンバー情報:\n";
+    $message .= "名前: {$familyMember->name}\n";
+    $message .= "生年月日: {$familyMember->birth_date}\n";
+    $message .= "体温: {$familyMember->temperature}°C\n";
+    $message .= "次回病院: {$familyMember->next_hospital_visit}\n";
+    $message .= "体重・身長・BMI: {$familyMember->weight_height_bmi}\n";
+    $message .= "現在の状態: {$familyMember->current_condition}\n";
+    $message .= "薬: " . $familyMember->medications->pluck('name')->implode(', ') . "\n";
+
+    $encodedMessage = urlencode($message);
+    $lineShareUrl = "https://line.me/R/msg/text/?{$encodedMessage}";
+
+    return redirect($lineShareUrl);
+}
 }

@@ -37,7 +37,7 @@
                             </div>
                         </div>
                         
-                        <!-- 編集と削除アイコン -->
+                        <!-- 編集、削除、LINEシェアアイコン -->
                         <div class="absolute bottom-2 right-2 flex space-x-2">
                             <a href="{{ route('family.edit', $member->id) }}" class="text-blue-500 hover:text-blue-700 transition duration-150 ease-in-out">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -53,6 +53,11 @@
                                     </svg>
                                 </button>
                             </form>
+                            <a href="{{ route('family.share', $member->id) }}" class="text-green-500 hover:text-green-700 transition duration-150 ease-in-out" target="_blank">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-1.755v1.125h1.755c.349 0 .63.283.63.63 0 .345-.281.63-.63.63H15.98v1.125c0 .345-.282.63-.63.63-.347 0-.63-.285-.63-.63v-1.125H7.61v1.125c0 .345-.282.63-.63.63-.346 0-.63-.285-.63-.63v-1.125H4.64c-.35 0-.63-.285-.63-.63 0-.347.28-.63.63-.63h1.755v-1.125H4.64c-.35 0-.63-.285-.63-.63 0-.346.28-.629.63-.629h1.755v-1.125H4.64c-.35 0-.63-.285-.63-.63 0-.346.28-.631.63-.631h1.755V9.23c0-.346.284-.63.63-.63.348 0 .63.284.63.63v1.125h7.11V9.23c0-.346.282-.63.63-.63.348 0 .63.284.63.63v1.125h1.755zm-3.855 3.016v-1.125H7.61v1.125h7.9zm0-2.016v-1.125H7.61v1.125h7.9z"/>
+                                </svg>
+                            </a>
                         </div>
                     </div>
                 @endforeach
