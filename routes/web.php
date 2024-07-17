@@ -16,6 +16,9 @@ use App\Http\Controllers\FamilyMemberController;
 
 Route::get('/family', [FamilyMemberController::class, 'index'])->name('family.index');
 Route::post('/family', [FamilyMemberController::class, 'store'])->name('family.store');
+Route::get('/family/{familyMember}/edit', [FamilyMemberController::class, 'edit'])->name('family.edit');
+Route::put('/family/{familyMember}', [FamilyMemberController::class, 'update'])->name('family.update');
+Route::delete('/family/{familyMember}', [FamilyMemberController::class, 'destroy'])->name('family.destroy');
 
 Route::get('/', function () {
     return view('welcome');

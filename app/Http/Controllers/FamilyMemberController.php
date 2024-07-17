@@ -31,4 +31,42 @@ class FamilyMemberController extends Controller
     
         return redirect()->route('family.index');
     }
+    public function edit(FamilyMember $familyMember)
+    {
+        return view('family.edit', compact('familyMember'));
+    }
+
+    public function update(Request $request, FamilyMember $familyMember)
+    {
+        $validatedData = $request->validate([
+            'name' => 'required|string|max:255',
+            'icon' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            // 他のフィールドのバリデーションルール
+        ]);
+
+        if ($request->hasFile('icon')) {
+            // 古いアイコンを削除
+            if ($familyMember->icon) {
+                Storage::disk('public')->delete($familyMember->icon);
+            }
+            $iconPath = $request->file('icon')->store('family-icons', 'public');
+            $validatedData['icon'] = $iconPath;
+        }
+
+        $familyMember->update($validatedData);
+
+        return redirect()->route('family.index')->with('success', '家族メンバーが更新されました。');
+    }
+
+    public function destroy(FamilyMember $familyMember)
+    {
+        // アイコンを削除
+        if ($familyMember->icon) {
+            Storage::disk('public')->delete($familyMember->icon);
+        }
+
+        $familyMember->delete();
+
+        return redirect()->route('family.index')->with('success', '家族メンバーが削除されました。');
+    }
 }

@@ -4,30 +4,51 @@
             <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg p-6">
                 <h2 class="text-2xl font-bold mb-4">家族データ一覧</h2>
                 
-                <!-- 既存の家族メンバー一覧 -->
                 @foreach($familyMembers as $member)
-                    <div class="mb-4 p-4 border rounded">
-                        <div class="flex-shrink-0 mr-4">
-                            @if($member->icon)
-                                <img src="{{ asset('storage/' . $member->icon) }}" alt="{{ $member->name }}" class="h-12 w-12 rounded-full">
-                            @else
-                                <div class="h-12 w-12 rounded-full bg-gray-300 flex items-center justify-center">
-                                    <span class="text-xl text-gray-600">{{ substr($member->name, 0, 1) }}</span>
-                                </div>
-                            @endif
-                        </div>
-                        <p class="font-bold">{{ $member->name }}</p>
-                        <p>体温: {{ $member->temperature }}°C</p>
-                        <p>次回病院: {{ $member->next_hospital_visit }}</p>
-                        <p>生年月日: {{ $member->birth_date }}</p>
-                        <p>体重・身長・BMI: {{ $member->weight_height_bmi }}</p>
-                        <p>現在の薬: {{ $member->current_medication }}</p>
-                        <p>過去の薬: {{ $member->past_medication }}</p>
-                        <p>現在の状態: {{ $member->current_condition }}</p>
-                        <p>アップロードファイル: {{ $member->uploaded_files }}</p>
-                        <p>予防接種記録: {{ $member->preventive_care_record }}</p>
+    <div class="mb-4 p-4 border border-gray-200 rounded-lg shadow-sm relative bg-white">
+        <div class="flex items-start">
+            <div class="flex-shrink-0 mr-4">
+                @if($member->icon)
+                    <img src="{{ asset('storage/' . $member->icon) }}" alt="{{ $member->name }}" class="h-12 w-12 rounded-full object-cover">
+                @else
+                    <div class="h-12 w-12 rounded-full bg-gray-300 flex items-center justify-center">
+                        <span class="text-xl font-semibold text-gray-600">{{ substr($member->name, 0, 1) }}</span>
                     </div>
-                @endforeach
+                @endif
+            </div>
+            <div class="flex-grow">
+                <p class="font-bold text-lg text-gray-800 mb-2">{{ $member->name }}</p>
+                <p class="text-sm text-gray-600">体温: <span class="font-medium">{{ $member->temperature }}°C</span></p>
+                <p class="text-sm text-gray-600">次回病院: <span class="font-medium">{{ $member->next_hospital_visit }}</span></p>
+                <p class="text-sm text-gray-600">生年月日: <span class="font-medium">{{ $member->birth_date }}</span></p>
+                <p class="text-sm text-gray-600">体重・身長・BMI: <span class="font-medium">{{ $member->weight_height_bmi }}</span></p>
+                <p class="text-sm text-gray-600">現在の薬: <span class="font-medium">{{ $member->current_medication }}</span></p>
+                <p class="text-sm text-gray-600">過去の薬: <span class="font-medium">{{ $member->past_medication }}</span></p>
+                <p class="text-sm text-gray-600">現在の状態: <span class="font-medium">{{ $member->current_condition }}</span></p>
+                <p class="text-sm text-gray-600">アップロードファイル: <span class="font-medium">{{ $member->uploaded_files }}</span></p>
+                <p class="text-sm text-gray-600">予防接種記録: <span class="font-medium">{{ $member->preventive_care_record }}</span></p>
+            </div>
+        </div>
+        
+        <!-- 編集と削除アイコン -->
+        <div class="absolute bottom-2 right-2 flex space-x-2">
+            <a href="{{ route('family.edit', $member->id) }}" class="text-blue-500 hover:text-blue-700 transition duration-150 ease-in-out">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                </svg>
+            </a>
+            <form action="{{ route('family.destroy', $member->id) }}" method="POST" onsubmit="return confirm('本当に削除しますか？');">
+                @csrf
+                @method('DELETE')
+                <button type="submit" class="text-red-500 hover:text-red-700 transition duration-150 ease-in-out">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </div>
+@endforeach
 
                 <!-- 新規家族メンバー追加フォーム -->
                 <form action="{{ route('family.store') }}" method="POST" enctype="multipart/form-data" class="mt-6">
