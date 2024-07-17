@@ -22,7 +22,7 @@
                                     @if($day['isCurrentMonth'] && $day['appointments']->isNotEmpty())
                                         <div class="flex-grow overflow-y-auto">
                                             @foreach($day['appointments'] as $appointment)
-                                                <div class="bg-blue-200 text-blue-800 rounded px-2 py-1 mb-1 text-xs leading-tight">
+                                                <div class="{{ isset($appointment->is_google_event) ? 'bg-green-200 text-green-800' : 'bg-blue-200 text-blue-800' }} rounded px-2 py-1 mb-1 text-xs leading-tight">
                                                     <div class="font-semibold truncate">{{ $appointment->familyMember->name }}</div>
                                                     <div class="truncate">{{ $appointment->hospital_name }}</div>
                                                 </div>

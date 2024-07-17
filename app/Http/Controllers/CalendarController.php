@@ -5,9 +5,17 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
 use App\Models\HospitalAppointment;
+use App\Services\GoogleCalendarService;
 
 class CalendarController extends Controller
 {
+    protected $googleCalendarService;
+
+    public function __construct(GoogleCalendarService $googleCalendarService)
+    {
+        $this->googleCalendarService = $googleCalendarService;
+    }
+
     public function index(Request $request)
     {
         $month = $request->query('month', Carbon::now()->format('Y-m'));
@@ -19,18 +27,35 @@ class CalendarController extends Controller
 
         // 該当月の全ての予約を取得
         $appointments = HospitalAppointment::whereBetween('appointment_date', [$startOfCalendar, $endOfCalendar])
+            ->with('familyMember')
             ->get()
             ->groupBy(function($appointment) {
                 return $appointment->appointment_date->format('Y-m-d');
             });
 
+        // Googleカレンダーのイベントを取得
+        $googleEvents = $this->getGoogleCalendarEvents($startOfCalendar, $endOfCalendar);
+
         for ($day = $startOfCalendar->copy(); $day->lte($endOfCalendar); $day->addDay()) {
             $dateKey = $day->format('Y-m-d');
+            $dayAppointments = $appointments->get($dateKey, collect());
+
+            // Googleカレンダーのイベントを追加
+            if (isset($googleEvents[$dateKey])) {
+                foreach ($googleEvents[$dateKey] as $event) {
+                    $dayAppointments->push((object)[
+                        'familyMember' => (object)['name' => 'Google Calendar'],
+                        'hospital_name' => $event['summary'],
+                        'is_google_event' => true
+                    ]);
+                }
+            }
+
             $calendar[] = [
                 'date' => $dateKey,
                 'day' => $day->day,
                 'isCurrentMonth' => $day->month === $carbon->month,
-                'appointments' => $appointments->get($dateKey, collect())
+                'appointments' => $dayAppointments
             ];
         }
 
@@ -40,5 +65,47 @@ class CalendarController extends Controller
             'previousMonth' => $carbon->copy()->subMonth()->format('Y-m'),
             'nextMonth' => $carbon->copy()->addMonth()->format('Y-m'),
         ]);
+    }
+
+    protected function getGoogleCalendarEvents(Carbon $start, Carbon $end)
+    {
+        try {
+            $token = session('google_calendar_token');
+            if (!$token) {
+                return [];
+            }
+
+            $this->googleCalendarService->setAccessToken($token);
+            $calendarService = $this->googleCalendarService->getCalendarService();
+
+            $optParams = [
+                'orderBy' => 'startTime',
+                'singleEvents' => true,
+                'timeMin' => $start->toRfc3339String(),
+                'timeMax' => $end->toRfc3339String(),
+            ];
+
+            $results = $calendarService->events->listEvents('primary', $optParams);
+            $events = [];
+
+            foreach ($results->getItems() as $event) {
+                $startDateTime = Carbon::parse($event->start->dateTime ?: $event->start->date);
+                $dateKey = $startDateTime->format('Y-m-d');
+                
+                if (!isset($events[$dateKey])) {
+                    $events[$dateKey] = [];
+                }
+
+                $events[$dateKey][] = [
+                    'summary' => $event->getSummary(),
+                    'start' => $startDateTime,
+                ];
+            }
+
+            return $events;
+        } catch (\Exception $e) {
+            // エラーログを記録するなどの処理を行う
+            return [];
+        }
     }
 }

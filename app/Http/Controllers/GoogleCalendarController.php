@@ -1,91 +1,81 @@
 <?php
+
 namespace App\Http\Controllers;
 
+use App\Services\GoogleCalendarService;
 use Illuminate\Http\Request;
-use Google_Client;
-use Google_Service_Calendar;
+use Illuminate\Support\Facades\Log;
 
 class GoogleCalendarController extends Controller
 {
-    protected $client;
+    protected $googleCalendarService;
 
-    public function __construct()
+    public function __construct(GoogleCalendarService $googleCalendarService)
     {
-        $clientId = env('GOOGLE_CLIENT_ID');
-        $clientSecret = env('GOOGLE_CLIENT_SECRET');
-        $redirectUri = env('GOOGLE_REDIRECT_URI');
-
-        // 環境変数をデバッグ出力
-        /* dd($clientId, $clientSecret, $redirectUri); */
-
-        $this->client = new Google_Client();
-        $this->client->setClientId($clientId);
-        $this->client->setClientSecret($clientSecret);
-        $this->client->setRedirectUri($redirectUri);
-        $this->client->addScope(Google_Service_Calendar::CALENDAR);
+        $this->googleCalendarService = $googleCalendarService;
     }
 
-    public function redirectToGoogle()
+    public function connect()
     {
-        $authUrl = $this->client->createAuthUrl();
-        return redirect()->away($authUrl);
-    }
-
-    public function handleGoogleCallback(Request $request)
-    {
-        if ($request->has('code')) {
-            $this->client->fetchAccessTokenWithAuthCode($request->code);
-            $accessToken = $this->client->getAccessToken();
-            $request->session()->put('google_calendar_access_token', $accessToken);
-            return redirect()->route('add-event');
+        try {
+            $authUrl = $this->googleCalendarService->getAuthUrl();
+            Log::info('Client config: ', $this->googleCalendarService->getClientConfig());
+            Log::info('Redirecting to Auth URL: ' . $authUrl);
+            return redirect($authUrl);
+        } catch (\Exception $e) {
+            Log::error('Google Calendar authentication error: ' . $e->getMessage());
+            return redirect()->route('google-calendar.connect')->with('error', 'Failed to connect to Google Calendar. Please try again.');
         }
-
-        return redirect()->route('google.redirect')->withErrors('Missing authorization code.');
     }
 
-    public function addEvent(Request $request)
+    public function callback(Request $request)
     {
-        $accessToken = session('google_calendar_access_token');
-        if (!$accessToken) {
-            return redirect()->route('google.redirect');
+        try {
+            $code = $request->get('code');
+            $token = $this->googleCalendarService->fetchAccessTokenWithAuthCode($code);
+            
+            session(['google_calendar_token' => $token]);
+
+            return redirect()->route('calendar')->with('success', 'Google Calendar connected successfully!');
+        } catch (\Exception $e) {
+            Log::error('Google Calendar callback error: ' . $e->getMessage());
+            return redirect()->route('google-calendar.connect')->with('error', 'Failed to complete Google Calendar authentication. Please try again.');
         }
+    }
 
-        $this->client->setAccessToken($accessToken);
+    public function getEvents()
+    {
+        try {
+            $token = session('google_calendar_token');
+            if (!$token) {
+                throw new \Exception('Google Calendar token not found in session.');
+            }
 
-        $service = new Google_Service_Calendar($this->client);
+            $this->googleCalendarService->setAccessToken($token);
 
-        // サンプルイベントの作成
-        $event = new \Google_Service_Calendar_Event([
-            'summary' => 'Sample Event',
-            'location' => '800 Howard St., San Francisco, CA 94103',
-            'description' => 'A chance to hear more about Google\'s developer products.',
-            'start' => [
-                'dateTime' => '2024-07-05T09:00:00-07:00',
-                'timeZone' => 'America/Los_Angeles',
-            ],
-            'end' => [
-                'dateTime' => '2024-07-05T17:00:00-07:00',
-                'timeZone' => 'America/Los_Angeles',
-            ],
-            'recurrence' => [
-                'RRULE:FREQ=DAILY;COUNT=2'
-            ],
-            'attendees' => [
-                ['email' => 'lpage@example.com'],
-                ['email' => 'sbrin@example.com'],
-            ],
-            'reminders' => [
-                'useDefault' => FALSE,
-                'overrides' => [
-                    ['method' => 'email', 'minutes' => 24 * 60],
-                    ['method' => 'popup', 'minutes' => 10],
-                ],
-            ],
-        ]);
+            $calendarService = $this->googleCalendarService->getCalendarService();
+            
+            $calendarId = 'primary';
+            $optParams = [
+                'maxResults' => 10,
+                'orderBy' => 'startTime',
+                'singleEvents' => true,
+                'timeMin' => date('c'),
+            ];
 
-        $calendarId = 'primary';
-        $event = $service->events->insert($calendarId, $event);
+            $results = $calendarService->events->listEvents($calendarId, $optParams);
+            $events = $results->getItems();
 
-        return redirect()->route('dashboard')->with('success', 'Event created: ' . $event->htmlLink);
+            return view('calendar.events', compact('events'));
+        } catch (\Exception $e) {
+            Log::error('Google Calendar getEvents error: ' . $e->getMessage());
+            return redirect()->route('google-calendar.connect')->with('error', 'Failed to fetch Google Calendar events. Please reconnect your account.');
+        }
+    }
+
+    public function addEvent()
+    {
+        // イベント追加のロジックをここに実装
+        // エラーハンドリングも同様に行う
     }
 }

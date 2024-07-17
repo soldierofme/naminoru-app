@@ -73,10 +73,14 @@ Route::middleware('auth')->group(function () {
     Route::post('/health-data', [HealthDataController::class, 'store'])->name('health-data.store');
 
     // Google Calendar Routes
-    Route::get('google/redirect', [GoogleCalendarController::class, 'redirectToGoogle'])->name('google.redirect');
-    Route::get('google/callback', [GoogleCalendarController::class, 'handleGoogleCallback'])->name('google.callback');
-    Route::get('google/add-event', [GoogleCalendarController::class, 'addEvent'])->name('add-event');
-
+// Google Calendar Routes
+Route::prefix('google-calendar')->name('google-calendar.')->group(function () {
+    Route::get('connect', [GoogleCalendarController::class, 'connect'])->name('connect');
+    Route::get('callback', [GoogleCalendarController::class, 'callback'])->name('callback');
+    Route::get('events', [GoogleCalendarController::class, 'getEvents'])->name('events');
+    Route::get('add-event', [GoogleCalendarController::class, 'addEvent'])->name('add-event');
+});
+    
     /* ImageUpload
      * Route::get('/image', [ImageUploadController::class, 'index'])->name('image.index');
      * Route::get('/image/create', [ImageUploadController::class, 'create'])->name('image.create');
