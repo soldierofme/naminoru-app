@@ -61,7 +61,8 @@ class CalendarController extends Controller
 
         return view('calendar', [
             'calendar' => $calendar,
-            'currentMonth' => $carbon,
+            'currentMonth' => $carbon->format('F'), // 月の名前
+            'currentYear' => $carbon->year, // 年
             'previousMonth' => $carbon->copy()->subMonth()->format('Y-m'),
             'nextMonth' => $carbon->copy()->addMonth()->format('Y-m'),
         ]);
