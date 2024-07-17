@@ -68,6 +68,34 @@ class CalendarController extends Controller
         ]);
     }
 
+    public function showDay(Request $request, $date)
+    {
+        $carbon = Carbon::createFromFormat('Y-m-d', $date);
+
+        $appointments = HospitalAppointment::whereDate('appointment_date', $date)
+            ->with('familyMember')
+            ->get();
+
+        // Googleカレンダーのイベントを取得
+        $googleEvents = $this->getGoogleCalendarEvents($carbon->startOfDay(), $carbon->endOfDay());
+
+        // Googleカレンダーのイベントを追加
+        if (isset($googleEvents[$date])) {
+            foreach ($googleEvents[$date] as $event) {
+                $appointments->push((object)[
+                    'familyMember' => (object)['name' => 'Google Calendar'],
+                    'hospital_name' => $event['summary'],
+                    'is_google_event' => true
+                ]);
+            }
+        }
+
+        return view('day', [
+            'date' => $carbon->format('Y-m-d'),
+            'appointments' => $appointments,
+        ]);
+    }
+
     protected function getGoogleCalendarEvents(Carbon $start, Carbon $end)
     {
         try {

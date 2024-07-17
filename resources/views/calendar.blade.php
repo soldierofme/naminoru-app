@@ -30,21 +30,23 @@
 
                         @foreach($calendar as $day)
                             <div class="aspect-square">
-                                <div class="h-full flex flex-col p-2 {{ $day['isCurrentMonth'] ? 'bg-white' : 'bg-blue-50' }} rounded-lg shadow-sm transition duration-150 ease-in-out hover:shadow-md overflow-hidden" data-date="{{ $day['date'] }}">
-                                    <div class="text-right {{ $day['isCurrentMonth'] ? 'text-blue-800' : 'text-blue-400' }} font-medium mb-1">
-                                        {{ $day['day'] }}
-                                    </div>
-                                    @if($day['isCurrentMonth'] && $day['appointments']->isNotEmpty())
-                                        <div class="flex-grow overflow-y-auto">
-                                            @foreach($day['appointments'] as $appointment)
-                                                <div class="{{ isset($appointment->is_google_event) ? 'bg-green-200 text-green-800' : 'bg-blue-200 text-blue-800' }} rounded px-2 py-1 mb-1 text-xs leading-tight">
-                                                    <div class="font-semibold truncate">{{ $appointment->familyMember->name }}</div>
-                                                    <div class="truncate">{{ $appointment->hospital_name }}</div>
-                                                </div>
-                                            @endforeach
+                                <a href="{{ route('calendar.showDay', ['date' => $day['date']]) }}">
+                                    <div class="h-full flex flex-col p-2 {{ $day['isCurrentMonth'] ? 'bg-white' : 'bg-blue-50' }} rounded-lg shadow-sm transition duration-150 ease-in-out hover:shadow-md overflow-hidden" data-date="{{ $day['date'] }}">
+                                        <div class="text-right {{ $day['isCurrentMonth'] ? 'text-blue-800' : 'text-blue-400' }} font-medium mb-1">
+                                            {{ $day['day'] }}
                                         </div>
-                                    @endif
-                                </div>
+                                        @if($day['isCurrentMonth'] && $day['appointments']->isNotEmpty())
+                                            <div class="flex-grow overflow-y-auto">
+                                                @foreach($day['appointments'] as $appointment)
+                                                    <div class="{{ isset($appointment->is_google_event) ? 'bg-green-200 text-green-800' : 'bg-blue-200 text-blue-800' }} rounded px-2 py-1 mb-1 text-xs leading-tight">
+                                                        <div class="font-semibold truncate">{{ $appointment->familyMember->name }}</div>
+                                                        <div class="truncate">{{ $appointment->hospital_name }}</div>
+                                                    </div>
+                                                @endforeach
+                                            </div>
+                                        @endif
+                                    </div>
+                                </a>
                             </div>
                         @endforeach
                     </div>
