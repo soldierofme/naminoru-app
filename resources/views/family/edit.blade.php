@@ -38,8 +38,35 @@
                             <input type="number" step="0.1" name="temperature" id="temperature" value="{{ old('temperature', $familyMember->temperature) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
                         </div>
                         <div>
-                            <label for="next_hospital_visit" class="block text-sm font-medium text-gray-700">次回病院</label>
-                            <input type="date" name="next_hospital_visit" id="next_hospital_visit" value="{{ old('next_hospital_visit', $familyMember->next_hospital_visit) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
+                            <label class="block text-sm font-medium text-gray-700">病院と予約日</label>
+                            <div class="mt-1 space-y-2" id="hospital-appointment-container">
+                                @forelse ($familyMember->hospitalAppointments as $appointment)
+                                    <div class="flex items-center space-x-2 mt-1">
+                                        <select name="hospital_names[]" class="rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
+                                            <option value="">病院を選択してください</option>
+                                            <option value="ポニー小児科" {{ $appointment->hospital_name == 'ポニー小児科' ? 'selected' : '' }}>ポニー小児科</option>
+                                            <option value="緑小児歯科" {{ $appointment->hospital_name == '緑小児歯科' ? 'selected' : '' }}>緑小児歯科</option>
+                                            <option value="さくら耳鼻科" {{ $appointment->hospital_name == 'さくら耳鼻科' ? 'selected' : '' }}>さくら耳鼻科</option>
+                                            <option value="オンラインクリニクス" {{ $appointment->hospital_name == 'オンラインクリニクス' ? 'selected' : '' }}>オンラインクリニクス</option>
+                                        </select>
+                                        <input type="date" name="hospital_dates[]" value="{{ old('hospital_dates.' . $loop->index, $appointment->appointment_date) }}" class="rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
+                                    </div>
+                                @empty
+                                    <div class="flex items-center space-x-2">
+                                        <select name="hospital_names[]" class="rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
+                                            <option value="">病院を選択してください</option>
+                                            <option value="ポニー小児科">ポニー小児科</option>
+                                            <option value="緑小児歯科">緑小児歯科</option>
+                                            <option value="さくら耳鼻科">さくら耳鼻科</option>
+                                            <option value="オンラインクリニクス">オンラインクリニクス</option>
+                                        </select>
+                                        <input type="date" name="hospital_dates[]" class="rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
+                                    </div>
+                                @endforelse
+                            </div>
+                            <button type="button" class="mt-2 text-sm text-blue-600 hover:text-blue-800" onclick="addHospitalAppointmentField()">
+                                + さらに病院を追加
+                            </button>
                         </div>
                         <div>
                             <label for="weight_height_bmi" class="block text-sm font-medium text-gray-700">体重・身長・BMI</label>
@@ -75,7 +102,7 @@
                             <label class="block text-sm font-medium text-gray-700">書類アップロード</label>
                             <div class="mt-1 space-y-2" id="document-upload-container">
                                 @forelse ($familyMember->documents as $document)
-                                    <div class="flex items-center space-x-2">
+                                    <div class="flex items-center space-x-2 mt-1">
                                         <select name="document_types[]" class="rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
                                             <option value="receipt" {{ $document->document_type == 'receipt' ? 'selected' : '' }}>領収書</option>
                                             <option value="prescription" {{ $document->document_type == 'prescription' ? 'selected' : '' }}>処方箋</option>
@@ -92,49 +119,80 @@
                                         ">
                                     </div>
                                 @empty
-                                    <p class="text-sm text-gray-500">ドキュメントはありません</p>
-                                @endforelse
-                            </div>
-                            <button type="button" class="mt-2 text-sm text-blue-600 hover:text-blue-800" onclick="addDocumentUploadField()">
-                                + さらに書類を追加
-                            </button>
+                                    <div class="flex items-center space-x-2">
+                                        <select name="document_types[]" class="rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
+                                            <option value="receipt">領収書</option>
+                                            <option value="prescription">処方箋</option>
+                                            <option value="allergy">アレルギー</option>
+                                            <option value="medical_statement">診療明細</option>
+                                            <option value="other">その他</option>
+                                        </select>
+                                        <input type="file" name="documents[]" class="block w-full text-sm text-gray-500
+                                        file:mr-4 file:py-2 file:px-4
+                                        file:rounded-full file:border-0
+                                        file:text-sm file:font-semibold
+                                        file:bg-blue-50 file:text-blue-700
+                                        hover:file:bg-blue-100
+                                    ">
+                                </div>
+                            @endforelse
                         </div>
+                        <button type="button" class="mt-2 text-sm text-blue-600 hover:text-blue-800" onclick="addDocumentUploadField()">
+                            + さらに書類を追加
+                        </button>
                     </div>
-                    <button type="submit" class="mt-4 inline-flex items-center px-4 py-2 bg-blue-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-blue-700 active:bg-blue-900 focus:outline-none focus:border-blue-900 focus:ring focus:ring-blue-300 disabled:opacity-25 transition">
-                        更新する
-                    </button>
-                    <a href="{{ route('family.index') }}" class="mt-4 inline-flex items-center px-4 py-2 bg-gray-500 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700 active:bg-gray-900 focus:outline-none focus:border-gray-900 focus:ring focus:ring-gray-300 disabled:opacity-25 transition">
-                        キャンセル
-                    </a>
-                </form>
-            </div>
+                </div>
+                <button type="submit" class="mt-4 inline-flex items-center px-4 py-2 bg-blue-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-blue-700 active:bg-blue-900 focus:outline-none focus:border-blue-900 focus:ring focus:ring-blue-300 disabled:opacity-25 transition">
+                    更新する
+                </button>
+                <a href="{{ route('family.index') }}" class="mt-4 inline-flex items-center px-4 py-2 bg-gray-500 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700 active:bg-gray-900 focus:outline-none focus:border-gray-900 focus:ring focus:ring-gray-300 disabled:opacity-25 transition">
+                    キャンセル
+                </a>
+            </form>
         </div>
     </div>
+</div>
 
-    <script>
-    function addDocumentUploadField() {
-        const container = document.getElementById('document-upload-container');
-        const newField = document.createElement('div');
-        newField.classList.add('flex', 'items-center', 'space-x-2');
-        newField.innerHTML = `
-            <select name="document_types[]" class="rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
-                <option value="receipt">領収書</option>
-                <option value="prescription">処方箋</option>
-                <option value="allergy">アレルギー</option>
-                <option value="medical_statement">診療明細</option>
-                <option value="other">その他</option>
-            </select>
-            <input type="file" name="documents[]" class="block w-full text-sm text-gray-500
-                file:mr-4 file:py-2 file:px-4
-                file:rounded-full file:border-0
-                file:text-sm file:font-semibold
-                file:bg-blue-50 file:text-blue-700
-                hover:file:bg-blue-100
-            ">
-        `;
-        container.appendChild(newField);
-    }
-    </script>
+<script>
+function addDocumentUploadField() {
+    const container = document.getElementById('document-upload-container');
+    const newField = document.createElement('div');
+    newField.classList.add('flex', 'items-center', 'space-x-2', 'mt-2');
+    newField.innerHTML = `
+        <select name="document_types[]" class="rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
+            <option value="receipt">領収書</option>
+            <option value="prescription">処方箋</option>
+            <option value="allergy">アレルギー</option>
+            <option value="medical_statement">診療明細</option>
+            <option value="other">その他</option>
+        </select>
+        <input type="file" name="documents[]" class="block w-full text-sm text-gray-500
+            file:mr-4 file:py-2 file:px-4
+            file:rounded-full file:border-0
+            file:text-sm file:font-semibold
+            file:bg-blue-50 file:text-blue-700
+            hover:file:bg-blue-100
+        ">
+    `;
+    container.appendChild(newField);
+}
+
+function addHospitalAppointmentField() {
+    const container = document.getElementById('hospital-appointment-container');
+    const newField = document.createElement('div');
+    newField.classList.add('flex', 'items-center', 'space-x-2', 'mt-2');
+    newField.innerHTML = `
+        <select name="hospital_names[]" class="rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
+            <option value="">病院を選択してください</option>
+            <option value="ポニー小児科">ポニー小児科</option>
+            <option value="緑小児歯科">緑小児歯科</option>
+            <option value="さくら耳鼻科">さくら耳鼻科</option>
+            <option value="オンラインクリニクス">オンラインクリニクス</option>
+        </select>
+        <input type="date" name="hospital_dates[]" class="rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
+    `;
+    container.appendChild(newField);
+}
+</script>
 </x-app-layout>
-
 

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\FamilyMember;
+use App\Models\HospitalAppointment;
 use App\Models\Medication;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -17,7 +18,7 @@ class FamilyMemberController extends Controller
      */
     public function index()
     {
-        $familyMembers = FamilyMember::with('medications', 'documents')->get();
+        $familyMembers = FamilyMember::with('medications', 'documents', 'hospitalAppointments')->get();
         $medications = Medication::all();
         return view('family.index', compact('familyMembers', 'medications'));
     }
@@ -45,7 +46,6 @@ class FamilyMemberController extends Controller
             'name' => 'required|string|max:255',
             'birth_date' => 'nullable|date',
             'temperature' => 'nullable|numeric',
-            'next_hospital_visit' => 'nullable|date',
             'weight_height_bmi' => 'nullable|string',
             'current_condition' => 'nullable|string',
             'uploaded_files' => 'nullable|string',
@@ -54,6 +54,8 @@ class FamilyMemberController extends Controller
             'icon' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
             'documents.*' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
             'document_types.*' => 'nullable|string',
+            'hospital_names.*' => 'nullable|string',
+            'hospital_dates.*' => 'nullable|date',
         ]);
 
         if ($request->hasFile('icon')) {
@@ -76,6 +78,18 @@ class FamilyMemberController extends Controller
                     'file_name' => $fileName,
                     'document_type' => $request->document_types[$key] ?? 'other',
                 ]);
+            }
+        }
+
+        if ($request->has('hospital_names')) {
+            foreach ($request->hospital_names as $key => $hospitalName) {
+                if (!empty($hospitalName) && !empty($request->hospital_dates[$key])) {
+                    HospitalAppointment::create([
+                        'family_member_id' => $familyMember->id,
+                        'hospital_name' => $hospitalName,
+                        'appointment_date' => $request->hospital_dates[$key],
+                    ]);
+                }
             }
         }
 
@@ -118,7 +132,6 @@ class FamilyMemberController extends Controller
             'name' => 'required|string|max:255',
             'birth_date' => 'nullable|date',
             'temperature' => 'nullable|numeric',
-            'next_hospital_visit' => 'nullable|date',
             'weight_height_bmi' => 'nullable|string',
             'current_condition' => 'nullable|string',
             'uploaded_files' => 'nullable|string',
@@ -127,6 +140,8 @@ class FamilyMemberController extends Controller
             'medications' => 'array|nullable',
             'documents.*' => 'nullable|file|mimes:jpg,jpeg,png,pdf|max:2048',
             'document_types.*' => 'nullable|string',
+            'hospital_names.*' => 'nullable|string',
+            'hospital_dates.*' => 'nullable|date',
         ]);
 
         if ($request->hasFile('icon')) {
@@ -153,6 +168,19 @@ class FamilyMemberController extends Controller
             }
         }
 
+        if ($request->has('hospital_names')) {
+            $familyMember->hospitalAppointments()->delete(); // 現在の病院予約を削除
+            foreach ($request->hospital_names as $key => $hospitalName) {
+                if (!empty($hospitalName) && !empty($request->hospital_dates[$key])) {
+                    HospitalAppointment::create([
+                        'family_member_id' => $familyMember->id,
+                        'hospital_name' => $hospitalName,
+                        'appointment_date' => $request->hospital_dates[$key],
+                    ]);
+                }
+            }
+        }
+
         return redirect()->route('family.index')->with('success', '家族メンバーが更新されました。');
     }
 
@@ -169,6 +197,8 @@ class FamilyMemberController extends Controller
         }
 
         $familyMember->medications()->detach();
+        $familyMember->documents()->delete();
+        $familyMember->hospitalAppointments()->delete();
         $familyMember->delete();
 
         return redirect()->route('family.index')->with('success', '家族メンバーが削除されました。');
@@ -180,7 +210,10 @@ class FamilyMemberController extends Controller
         $message .= "名前: {$familyMember->name}\n";
         $message .= "生年月日: {$familyMember->birth_date}\n";
         $message .= "体温: {$familyMember->temperature}°C\n";
-        $message .= "次回病院: {$familyMember->next_hospital_visit}\n";
+        $message .= "病院予約日と病院名:\n";
+        foreach ($familyMember->hospitalAppointments as $appointment) {
+            $message .= "- {$appointment->hospital_name}: {$appointment->appointment_date}\n";
+        }
         $message .= "体重・身長・BMI: {$familyMember->weight_height_bmi}\n";
         $message .= "現在の状態: {$familyMember->current_condition}\n";
         $message .= "薬: " . $familyMember->medications->pluck('name')->implode(', ') . "\n";

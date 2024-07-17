@@ -44,4 +44,8 @@ class FamilyMember extends Model
     {
         return $this->hasMany(Document::class);
     }
+    public function hospitalAppointments()
+    {
+        return $this->hasMany(HospitalAppointment::class);
+    }
 }

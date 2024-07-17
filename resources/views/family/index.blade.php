@@ -19,7 +19,12 @@
                             <div class="flex-grow">
                                 <p class="font-bold text-lg text-gray-800 mb-2">{{ $member->name }}</p>
                                 <p class="text-sm text-gray-600">体温: <span class="font-medium">{{ $member->temperature }}°C</span></p>
-                                <p class="text-sm text-gray-600">次回病院: <span class="font-medium">{{ $member->next_hospital_visit }}</span></p>
+                                <p class="text-sm text-gray-600">病院予約日と病院名:</p>
+                                @foreach($member->hospitalAppointments as $appointment)
+                                    <p class="text-sm text-gray-600 ml-4">
+                                        - {{ $appointment->hospital_name }}: <span class="font-medium">{{ $appointment->appointment_date }}</span>
+                                    </p>
+                                @endforeach
                                 <p class="text-sm text-gray-600">生年月日: <span class="font-medium">{{ $member->birth_date }}</span></p>
                                 <p class="text-sm text-gray-600">体重・身長・BMI: <span class="font-medium">{{ $member->weight_height_bmi }}</span></p>
                                 <p class="text-sm text-gray-600">薬:
@@ -97,8 +102,22 @@
                             <input type="number" step="0.1" name="temperature" id="temperature" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
                         </div>
                         <div>
-                            <label for="next_hospital_visit" class="block text-sm font-medium text-gray-700">次回病院</label>
-                            <input type="date" name="next_hospital_visit" id="next_hospital_visit" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
+                            <label class="block text-sm font-medium text-gray-700">病院と予約日</label>
+                            <div class="mt-1 space-y-2" id="hospital-appointment-container">
+                                <div class="flex items-center space-x-2">
+                                    <select name="hospital_names[]" class="rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
+                                        <option value="">病院を選択してください</option>
+                                        <option value="ポニー小児科">ポニー小児科</option>
+                                        <option value="緑小児歯科">緑小児歯科</option>
+                                        <option value="さくら耳鼻科">さくら耳鼻科</option>
+                                        <option value="オンラインクリニクス">オンラインクリニクス</option>
+                                    </select>
+                                    <input type="date" name="hospital_dates[]" class="rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
+                                </div>
+                            </div>
+                            <button type="button" class="mt-2 text-sm text-blue-600 hover:text-blue-800" onclick="addHospitalAppointmentField()">
+                                + さらに病院を追加
+                            </button>
                         </div>
                         <div>
                             <label for="weight_height_bmi" class="block text-sm font-medium text-gray-700">体重・身長・BMI</label>
@@ -183,6 +202,23 @@
                 file:bg-blue-50 file:text-blue-700
                 hover:file:bg-blue-100
             ">
+        `;
+        container.appendChild(newField);
+    }
+
+    function addHospitalAppointmentField() {
+        const container = document.getElementById('hospital-appointment-container');
+        const newField = document.createElement('div');
+        newField.classList.add('flex', 'items-center', 'space-x-2', 'mt-2');
+        newField.innerHTML = `
+            <select name="hospital_names[]" class="rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
+                <option value="">病院を選択してください</option>
+                <option value="ポニー小児科">ポニー小児科</option>
+                <option value="緑小児歯科">緑小児歯科</option>
+                <option value="さくら耳鼻科">さくら耳鼻科</option>
+                <option value="オンラインクリニクス">オンラインクリニクス</option>
+            </select>
+            <input type="date" name="hospital_dates[]" class="rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
         `;
         container.appendChild(newField);
     }
