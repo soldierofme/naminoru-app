@@ -6,80 +6,93 @@
                 
                 <div class="space-y-8">
                     @foreach($familyMembers as $member)
-                        <div class="bg-gradient-to-r from-blue-100 to-blue-50 p-6 rounded-lg shadow-md hover:shadow-lg transition duration-300">
-                            <div class="flex items-start">
-                                <div class="flex-shrink-0 mr-6">
-                                    @if($member->icon)
-                                        <img src="{{ asset('storage/' . $member->icon) }}" alt="{{ $member->name }}" class="h-20 w-20 rounded-full object-cover border-4 border-white shadow">
-                                    @else
-                                        <div class="h-20 w-20 rounded-full bg-blue-300 flex items-center justify-center border-4 border-white shadow">
-                                            <span class="text-2xl font-semibold text-white">{{ substr($member->name, 0, 1) }}</span>
-                                        </div>
-                                    @endif
+                    <div class="bg-white shadow-lg rounded-lg overflow-hidden border border-blue-200 hover:shadow-xl transition duration-300">
+                        <div class="bg-gradient-to-r from-blue-500 to-blue-600 p-4">
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0 mr-4">
+                                    <img src="{{ asset('storage/' . $member->icon) }}" alt="{{ $member->name }}" class="h-24 w-24 rounded-full object-cover border-4 border-white shadow">
                                 </div>
-                                <div class="flex-grow">
-                                    <p class="font-bold text-2xl text-blue-800 mb-3">{{ $member->name }}</p>
-                                    <div class="grid grid-cols-2 gap-4 text-sm">
-                                        <p class="text-blue-700">体温: <span class="font-medium">{{ $member->temperature }}°C</span></p>
-                                        <p class="text-blue-700">生年月日: <span class="font-medium">{{ $member->birth_date }}</span></p>
-                                        <p class="text-blue-700">体重・身長・BMI: <span class="font-medium">{{ $member->weight_height_bmi }}</span></p>
-                                        <p class="text-blue-700">薬:
-                                            <span class="font-medium">
-                                                @if($member->medications->isNotEmpty())
-                                                    {{ $member->medications->pluck('name')->implode(', ') }}
-                                                @else
-                                                    なし
-                                                @endif
-                                            </span>
-                                        </p>
-                                        <p class="text-blue-700">現在の状態: <span class="font-medium">{{ $member->current_condition }}</span></p>
-                                        <p class="text-blue-700">予防接種記録: <span class="font-medium">{{ $member->preventive_care_record }}</span></p>
-                                    </div>
-                                    <div class="mt-4">
-                                        <p class="text-blue-700 font-medium mb-2">病院予約:</p>
-                                        @foreach($member->hospitalAppointments as $appointment)
-                                            <p class="text-sm text-blue-600 ml-4">
-                                                - {{ $appointment->hospital_name }}: <span class="font-medium">{{ $appointment->appointment_date }}</span>
-                                            </p>
-                                        @endforeach
-                                    </div>
-                                    <div class="mt-4">
-                                        <p class="text-blue-700 font-medium mb-2">アップロードされたドキュメント:</p>
-                                        @forelse($member->documents as $document)
-                                            <div class="flex items-center space-x-2 mt-1">
-                                                <a href="{{ asset('storage/' . $document->file_path) }}" target="_blank" class="text-blue-600 hover:underline">
-                                                    {{ $document->file_name }} ({{ ucfirst($document->document_type) }})
-                                                </a>
-                                            </div>
-                                        @empty
-                                            <p class="text-sm text-blue-500">ドキュメントはありません</p>
-                                        @endforelse
-                                    </div>
+                                <div>
+                                    <h2 class="text-3xl font-bold text-white">{{ $member->name }}</h2>
+                                    <p class="text-blue-100">生年月日: {{ $member->birth_date }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="p-6 space-y-4">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-blue-50 p-3 rounded-lg">
+                                    <p class="text-sm text-blue-600 font-semibold">体温</p>
+                                    <p class="text-lg text-blue-800">{{ $member->temperature }}°C</p>
+                                </div>
+                                <div class="bg-blue-50 p-3 rounded-lg">
+                                    <p class="text-sm text-blue-600 font-semibold">体重・身長・BMI</p>
+                                    <p class="text-lg text-blue-800">{{ $member->weight_height_bmi }}</p>
                                 </div>
                             </div>
                             
-                            <!-- 編集、削除、共有アイコン -->
-                            <div class="mt-6 flex justify-end space-x-4">
-                                <a href="{{ route('family.edit', $member->id) }}" class="text-blue-500 hover:text-blue-700 transition duration-150 ease-in-out">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-                                    </svg>
-                                </a>
-                                <form action="{{ route('family.destroy', $member->id) }}" method="POST" onsubmit="return confirm('本当に削除しますか？');">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="text-red-500 hover:text-red-700 transition duration-150 ease-in-out">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                                        </svg>
-                                    </button>
-                                </form>
-                                <a href="{{ route('family.share', $member->id) }}" class="text-green-500 hover:text-green-700 transition duration-150 ease-in-out" target="_blank">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
-                                    </svg>
-                                </a>
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <p class="text-sm text-blue-600 font-semibold mb-2">薬</p>
+                                <p class="text-blue-800">{{ $member->medications->isNotEmpty() ? $member->medications->pluck('name')->implode(', ') : 'なし' }}</p>
                             </div>
+                            
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <p class="text-sm text-blue-600 font-semibold mb-2">現在の状態</p>
+                                <p class="text-blue-800">{{ $member->current_condition ?: '記録なし' }}</p>
+                            </div>
+                            
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <p class="text-sm text-blue-600 font-semibold mb-2">予防接種記録</p>
+                                <p class="text-blue-800">{{ $member->preventive_care_record ?: '記録なし' }}</p>
+                            </div>
+                            
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <p class="text-sm text-blue-600 font-semibold mb-2">病院予約</p>
+                                @forelse($member->hospitalAppointments as $appointment)
+                                    <p class="text-blue-800">{{ $appointment->hospital_name }}: {{ $appointment->appointment_date }}</p>
+                                @empty
+                                    <p class="text-blue-800">予約なし</p>
+                                @endforelse
+                            </div>
+                            
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <p class="text-sm text-blue-600 font-semibold mb-2">アップロードされたドキュメント</p>
+                                @forelse($member->documents as $document)
+                                    <a href="{{ asset('storage/' . $document->file_path) }}" target="_blank" class="block text-blue-600 hover:underline">
+                                        {{ $document->file_name }} ({{ ucfirst($document->document_type) }})
+                                    </a>
+                                @empty
+                                    <p class="text-blue-800">ドキュメントなし</p>
+                                @endforelse
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gray-100 px-6 py-4 flex justify-end space-x-4">
+                            <a href="{{ route('family.edit', $member->id) }}" class="text-blue-500 hover:text-blue-700 transition duration-150 ease-in-out">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                                </svg>
+                            </a>
+                            <form action="{{ route('family.destroy', $member->id) }}" method="POST" onsubmit="return confirm('本当に削除しますか？');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="text-red-500 hover:text-red-700 transition duration-150 ease-in-out">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                    </svg>
+                                </button>
+                            </form>
+                            <a href="{{ route('family.share', $member->id) }}" class="text-green-500 hover:text-green-700 transition duration-150 ease-in-out" target="_blank">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                                </svg>
+                            </a>
+             
+                        </div>
+                    </div>
+                            
+                            <!-- 編集、削除、共有アイコン -->
+             
                         </div>
                     @endforeach
                 </div>
