@@ -38,14 +38,24 @@
                             <label class="block text-gray-700 text-sm font-bold mb-2" for="weight_height_bmi">体重・身長・BMI</label>
                             <input type="text" name="weight_height_bmi" id="weight_height_bmi" value="{{ old('weight_height_bmi', $familyMember->weight_height_bmi) }}" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
                         </div>
+                        
+                        <!-- 薬の選択 -->
                         <div class="mb-4">
-                            <label class="block text-gray-700 text-sm font-bold mb-2" for="current_medication">現在の薬</label>
-                            <input type="text" name="current_medication" id="current_medication" value="{{ old('current_medication', $familyMember->current_medication) }}" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
+                            <label class="block text-gray-700 text-sm font-bold mb-2">薬</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2">
+                                @foreach($medications as $medication)
+                                    <div>
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="medications[]" value="{{ $medication->id }}"
+                                                   class="form-checkbox h-5 w-5 text-blue-600"
+                                                   {{ $familyMember->medications->contains($medication->id) ? 'checked' : '' }}>
+                                            <span class="ml-2 text-gray-700">{{ $medication->name }}</span>
+                                        </label>
+                                    </div>
+                                @endforeach
+                            </div>
                         </div>
-                        <div class="mb-4">
-                            <label class="block text-gray-700 text-sm font-bold mb-2" for="past_medication">過去の薬</label>
-                            <input type="text" name="past_medication" id="past_medication" value="{{ old('past_medication', $familyMember->past_medication) }}" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">
-                        </div>
+                        
                         <div class="mb-4">
                             <label class="block text-gray-700 text-sm font-bold mb-2" for="current_condition">現在の状態</label>
                             <textarea name="current_condition" id="current_condition" class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline">{{ old('current_condition', $familyMember->current_condition) }}</textarea>

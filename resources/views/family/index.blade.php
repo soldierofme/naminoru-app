@@ -5,50 +5,57 @@
                 <h2 class="text-2xl font-bold mb-4">家族データ一覧</h2>
                 
                 @foreach($familyMembers as $member)
-    <div class="mb-4 p-4 border border-gray-200 rounded-lg shadow-sm relative bg-white">
-        <div class="flex items-start">
-            <div class="flex-shrink-0 mr-4">
-                @if($member->icon)
-                    <img src="{{ asset('storage/' . $member->icon) }}" alt="{{ $member->name }}" class="h-12 w-12 rounded-full object-cover">
-                @else
-                    <div class="h-12 w-12 rounded-full bg-gray-300 flex items-center justify-center">
-                        <span class="text-xl font-semibold text-gray-600">{{ substr($member->name, 0, 1) }}</span>
+                    <div class="mb-4 p-4 border border-gray-200 rounded-lg shadow-sm relative bg-white">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0 mr-4">
+                                @if($member->icon)
+                                    <img src="{{ asset('storage/' . $member->icon) }}" alt="{{ $member->name }}" class="h-12 w-12 rounded-full object-cover">
+                                @else
+                                    <div class="h-12 w-12 rounded-full bg-gray-300 flex items-center justify-center">
+                                        <span class="text-xl font-semibold text-gray-600">{{ substr($member->name, 0, 1) }}</span>
+                                    </div>
+                                @endif
+                            </div>
+                            <div class="flex-grow">
+                                <p class="font-bold text-lg text-gray-800 mb-2">{{ $member->name }}</p>
+                                <p class="text-sm text-gray-600">体温: <span class="font-medium">{{ $member->temperature }}°C</span></p>
+                                <p class="text-sm text-gray-600">次回病院: <span class="font-medium">{{ $member->next_hospital_visit }}</span></p>
+                                <p class="text-sm text-gray-600">生年月日: <span class="font-medium">{{ $member->birth_date }}</span></p>
+                                <p class="text-sm text-gray-600">体重・身長・BMI: <span class="font-medium">{{ $member->weight_height_bmi }}</span></p>
+                                <p class="text-sm text-gray-600">薬:
+                                    <span class="font-medium">
+                                        @if($member->medications->isNotEmpty())
+                                            {{ $member->medications->pluck('name')->implode(', ') }}
+                                        @else
+                                            なし
+                                        @endif
+                                    </span>
+                                </p>
+                                <p class="text-sm text-gray-600">現在の状態: <span class="font-medium">{{ $member->current_condition }}</span></p>
+                                <p class="text-sm text-gray-600">アップロードファイル: <span class="font-medium">{{ $member->uploaded_files }}</span></p>
+                                <p class="text-sm text-gray-600">予防接種記録: <span class="font-medium">{{ $member->preventive_care_record }}</span></p>
+                            </div>
+                        </div>
+                        
+                        <!-- 編集と削除アイコン -->
+                        <div class="absolute bottom-2 right-2 flex space-x-2">
+                            <a href="{{ route('family.edit', $member->id) }}" class="text-blue-500 hover:text-blue-700 transition duration-150 ease-in-out">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                                </svg>
+                            </a>
+                            <form action="{{ route('family.destroy', $member->id) }}" method="POST" onsubmit="return confirm('本当に削除しますか？');">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="text-red-500 hover:text-red-700 transition duration-150 ease-in-out">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                    </svg>
+                                </button>
+                            </form>
+                        </div>
                     </div>
-                @endif
-            </div>
-            <div class="flex-grow">
-                <p class="font-bold text-lg text-gray-800 mb-2">{{ $member->name }}</p>
-                <p class="text-sm text-gray-600">体温: <span class="font-medium">{{ $member->temperature }}°C</span></p>
-                <p class="text-sm text-gray-600">次回病院: <span class="font-medium">{{ $member->next_hospital_visit }}</span></p>
-                <p class="text-sm text-gray-600">生年月日: <span class="font-medium">{{ $member->birth_date }}</span></p>
-                <p class="text-sm text-gray-600">体重・身長・BMI: <span class="font-medium">{{ $member->weight_height_bmi }}</span></p>
-                <p class="text-sm text-gray-600">現在の薬: <span class="font-medium">{{ $member->current_medication }}</span></p>
-                <p class="text-sm text-gray-600">過去の薬: <span class="font-medium">{{ $member->past_medication }}</span></p>
-                <p class="text-sm text-gray-600">現在の状態: <span class="font-medium">{{ $member->current_condition }}</span></p>
-                <p class="text-sm text-gray-600">アップロードファイル: <span class="font-medium">{{ $member->uploaded_files }}</span></p>
-                <p class="text-sm text-gray-600">予防接種記録: <span class="font-medium">{{ $member->preventive_care_record }}</span></p>
-            </div>
-        </div>
-        
-        <!-- 編集と削除アイコン -->
-        <div class="absolute bottom-2 right-2 flex space-x-2">
-            <a href="{{ route('family.edit', $member->id) }}" class="text-blue-500 hover:text-blue-700 transition duration-150 ease-in-out">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
-                </svg>
-            </a>
-            <form action="{{ route('family.destroy', $member->id) }}" method="POST" onsubmit="return confirm('本当に削除しますか？');">
-                @csrf
-                @method('DELETE')
-                <button type="submit" class="text-red-500 hover:text-red-700 transition duration-150 ease-in-out">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                    </svg>
-                </button>
-            </form>
-        </div>
-    </div>
-@endforeach
+                @endforeach
 
                 <!-- 新規家族メンバー追加フォーム -->
                 <form action="{{ route('family.store') }}" method="POST" enctype="multipart/form-data" class="mt-6">
@@ -79,16 +86,21 @@
                             <input type="text" name="weight_height_bmi" id="weight_height_bmi" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
                         </div>
                         <div>
-                            <label for="current_medication" class="block text-sm font-medium text-gray-700">現在の薬</label>
-                            <input type="text" name="current_medication" id="current_medication" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
-                        </div>
-                        <div>
-                            <label for="past_medication" class="block text-sm font-medium text-gray-700">過去の薬</label>
-                            <input type="text" name="past_medication" id="past_medication" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
+                            <label class="block text-sm font-medium text-gray-700">薬</label>
+                            <div class="mt-1 grid grid-cols-2 gap-2">
+                                @foreach($medications as $medication)
+                                    <div>
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="medications[]" value="{{ $medication->id }}" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
+                                            <span class="ml-2">{{ $medication->name }}</span>
+                                        </label>
+                                    </div>
+                                @endforeach
+                            </div>
                         </div>
                         <div>
                             <label for="current_condition" class="block text-sm font-medium text-gray-700">現在の状態</label>
-                            <input type="text" name="current_condition" id="current_condition" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
+                            <textarea name="current_condition" id="current_condition" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"></textarea>
                         </div>
                         <div>
                             <label for="uploaded_files" class="block text-sm font-medium text-gray-700">アップロードファイル</label>
@@ -96,7 +108,7 @@
                         </div>
                         <div>
                             <label for="preventive_care_record" class="block text-sm font-medium text-gray-700">予防接種記録</label>
-                            <input type="text" name="preventive_care_record" id="preventive_care_record" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
+                            <textarea name="preventive_care_record" id="preventive_care_record" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"></textarea>
                         </div>
                     </div>
                     <button type="submit" class="mt-4 inline-flex items-center px-4 py-2 bg-blue-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-blue-700 active:bg-blue-900 focus:outline-none focus:border-blue-900 focus:ring focus:ring-blue-300 disabled:opacity-25 transition">

@@ -34,5 +34,8 @@ class FamilyMember extends Model
     ];
     
     protected $dates = ['birth_date', 'next_hospital_visit'];
-    
+    public function medications()
+    {
+        return $this->belongsToMany(Medication::class);
+    }
 }
