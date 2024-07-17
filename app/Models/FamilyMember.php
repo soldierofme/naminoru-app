@@ -5,12 +5,12 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+
 class FamilyMember extends Model
 {
     use HasFactory;
     protected $fillable = [
         'name',
-        'icon',
         'birth_date',
         'temperature',
         'next_hospital_visit',
@@ -20,11 +20,17 @@ class FamilyMember extends Model
         'current_condition',
         'uploaded_files',
         'preventive_care_record',
+        'icon',
+        'last_name',
+        'first_name',
+        'last_name_kana',
+        'first_name_kana',
         'gender',
         'blood_type',
         'rh_factor',
         'height',
-        'weight'
+        'weight',
+        'bmi',
     ];
     
     protected $dates = ['birth_date', 'next_hospital_visit'];
