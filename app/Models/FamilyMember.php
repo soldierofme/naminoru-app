@@ -5,10 +5,10 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-
 class FamilyMember extends Model
 {
     use HasFactory;
+
     protected $fillable = [
         'name',
         'birth_date',
@@ -34,8 +34,14 @@ class FamilyMember extends Model
     ];
     
     protected $dates = ['birth_date', 'next_hospital_visit'];
+
     public function medications()
     {
         return $this->belongsToMany(Medication::class);
+    }
+
+    public function documents()
+    {
+        return $this->hasMany(Document::class);
     }
 }

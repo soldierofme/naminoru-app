@@ -34,6 +34,20 @@
                                 <p class="text-sm text-gray-600">現在の状態: <span class="font-medium">{{ $member->current_condition }}</span></p>
                                 <p class="text-sm text-gray-600">アップロードファイル: <span class="font-medium">{{ $member->uploaded_files }}</span></p>
                                 <p class="text-sm text-gray-600">予防接種記録: <span class="font-medium">{{ $member->preventive_care_record }}</span></p>
+
+                                <!-- アップロードされたドキュメント表示部分 -->
+                                <div class="mt-2">
+                                    <p class="text-sm font-medium text-gray-700">アップロードされたドキュメント:</p>
+                                    @forelse($member->documents as $document)
+                                        <div class="flex items-center space-x-2 mt-1">
+                                            <a href="{{ asset('storage/' . $document->file_path) }}" target="_blank" class="text-blue-600 hover:underline">
+                                                {{ $document->file_name }} ({{ ucfirst($document->document_type) }})
+                                            </a>
+                                        </div>
+                                    @empty
+                                        <p class="text-sm text-gray-500">ドキュメントはありません</p>
+                                    @endforelse
+                                </div>
                             </div>
                         </div>
                         
@@ -115,6 +129,28 @@
                             <label for="preventive_care_record" class="block text-sm font-medium text-gray-700">予防接種記録</label>
                             <textarea name="preventive_care_record" id="preventive_care_record" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50"></textarea>
                         </div>
+                        <!-- ドキュメントアップロード部分 -->
+                        <div class="col-span-2">
+                            <label class="block text-sm font-medium text-gray-700">ドキュメントアップロード</label>
+                            <div class="mt-1 space-y-2" id="document-upload-container">
+                                <div class="flex items-center space-x-2">
+                                    <select name="document_types[]" class="rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
+                                        <option value="receipt">領収書</option>
+                                        <option value="prescription">処方箋</option>
+                                    </select>
+                                    <input type="file" name="documents[]" class="block w-full text-sm text-gray-500
+                                        file:mr-4 file:py-2 file:px-4
+                                        file:rounded-full file:border-0
+                                        file:text-sm file:font-semibold
+                                        file:bg-blue-50 file:text-blue-700
+                                        hover:file:bg-blue-100
+                                    ">
+                                </div>
+                            </div>
+                            <button type="button" class="mt-2 text-sm text-blue-600 hover:text-blue-800" onclick="addDocumentUploadField()">
+                                + さらにドキュメントを追加
+                            </button>
+                        </div>
                     </div>
                     <button type="submit" class="mt-4 inline-flex items-center px-4 py-2 bg-blue-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-blue-700 active:bg-blue-900 focus:outline-none focus:border-blue-900 focus:ring focus:ring-blue-300 disabled:opacity-25 transition">
                         追加
@@ -123,4 +159,14 @@
             </div>
         </div>
     </div>
+
+    <script>
+    function addDocumentUploadField() {
+        const container = document.getElementById('document-upload-container');
+        const newField = container.children[0].cloneNode(true);
+        newField.querySelector('select').selectedIndex = 0;
+        newField.querySelector('input[type="file"]').value = '';
+        container.appendChild(newField);
+    }
+    </script>
 </x-app-layout>
