@@ -29,11 +29,23 @@
                         @endforeach
 
                         @foreach($calendar as $day)
+                            @php
+                                $isToday = $day['date'] === now()->format('Y-m-d');
+                                $cellClasses = $day['isCurrentMonth'] 
+                                    ? 'bg-white' 
+                                    : 'bg-blue-50';
+                                $cellClasses .= $isToday 
+                                    ? ' bg-yellow-100 border-2 border-yellow-300' 
+                                    : '';
+                            @endphp
                             <div class="aspect-square">
                                 <a href="{{ route('calendar.showDay', ['date' => $day['date']]) }}">
-                                    <div class="h-full flex flex-col p-2 {{ $day['isCurrentMonth'] ? 'bg-white' : 'bg-blue-50' }} rounded-lg shadow-sm transition duration-150 ease-in-out hover:shadow-md overflow-hidden" data-date="{{ $day['date'] }}">
+                                    <div class="h-full flex flex-col p-2 {{ $cellClasses }} rounded-lg shadow-sm transition duration-150 ease-in-out hover:shadow-md overflow-hidden" data-date="{{ $day['date'] }}">
                                         <div class="text-right {{ $day['isCurrentMonth'] ? 'text-blue-800' : 'text-blue-400' }} font-medium mb-1">
                                             {{ $day['day'] }}
+                                            @if($isToday)
+                                                <span class="sr-only">(今日)</span>
+                                            @endif
                                         </div>
                                         @if($day['isCurrentMonth'] && $day['appointments']->isNotEmpty())
                                             <div class="flex-grow overflow-y-auto">
