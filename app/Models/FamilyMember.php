@@ -10,30 +10,52 @@ class FamilyMember extends Model
     use HasFactory;
 
     protected $fillable = [
-        'name',
-        'birth_date',
-        'temperature',
-        'next_hospital_visit',
-        'weight_height_bmi',
-        'current_medication',
-        'past_medication',
-        'current_condition',
-        'uploaded_files',
-        'preventive_care_record',
-        'icon',
         'last_name',
         'first_name',
         'last_name_kana',
         'first_name_kana',
+        'birth_date',
         'gender',
         'blood_type',
         'rh_factor',
         'height',
         'weight',
-        'bmi',
+        'next_hospital_visit',
+        'current_medication',
+        'past_medication',
+        'current_condition',
+        'preventive_care_record',
+        'icon',
     ];
-    
+
     protected $dates = ['birth_date', 'next_hospital_visit'];
+
+    protected $casts = [
+        'height' => 'float',
+        'weight' => 'float',
+    ];
+
+    // BMIを動的に計算するアクセサ
+    public function getBmiAttribute()
+    {
+        if ($this->height && $this->weight) {
+            $heightInMeters = $this->height / 100;
+            return round($this->weight / ($heightInMeters * $heightInMeters), 2);
+        }
+        return null;
+    }
+
+    // フルネームを返すアクセサ
+    public function getNameAttribute()
+    {
+        return $this->last_name . ' ' . $this->first_name;
+    }
+
+    // 年齢を計算するアクセサ
+    public function getAgeAttribute()
+    {
+        return $this->birth_date ? $this->birth_date->age : null;
+    }
 
     public function medications()
     {
@@ -44,8 +66,14 @@ class FamilyMember extends Model
     {
         return $this->hasMany(Document::class);
     }
+
     public function hospitalAppointments()
     {
         return $this->hasMany(HospitalAppointment::class);
+    }
+
+    public function familyHealthData()
+    {
+        return $this->hasMany(FamilyHealthData::class);
     }
 }

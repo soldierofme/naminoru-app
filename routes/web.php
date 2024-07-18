@@ -10,49 +10,43 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\GoogleCalendarController;
-use App\Http\Controllers\ImageUploadController;
 use App\Http\Controllers\FamilyMemberController;
+use App\Http\Controllers\HealthAnalysisController;
 
-Route::get('/calendar', [CalendarController::class, 'index'])->name('calendar.index');
-Route::get('/calendar/{date}', [CalendarController::class, 'showDay'])->name('calendar.showDay');
-
-// Family routes
-Route::get('/family/{familyMember}/share', [FamilyMemberController::class, 'share'])->name('family.share');
-Route::get('/family', [FamilyMemberController::class, 'index'])->name('family.index');
-Route::post('/family', [FamilyMemberController::class, 'store'])->name('family.store');
-Route::get('/family/{familyMember}/edit', [FamilyMemberController::class, 'edit'])->name('family.edit');
-Route::put('/family/{familyMember}', [FamilyMemberController::class, 'update'])->name('family.update');
-Route::delete('/family/{familyMember}', [FamilyMemberController::class, 'destroy'])->name('family.destroy');
-
+// Public routes
 Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+Route::middleware(['auth', 'verified'])->group(function () {
+    // Dashboard
+    Route::get('/dashboard', [DashboardController::class, 'show'])->name('dashboard');
 
-Route::middleware('auth')->group(function () {
+    // Calendar
+    Route::get('/calendar', [CalendarController::class, 'index'])->name('calendar.index');
+    Route::get('/calendar/{date}', [CalendarController::class, 'showDay'])->name('calendar.showDay');
+
+    // Family
+    Route::resource('family', FamilyMemberController::class);
+    Route::get('/family/{familyMember}/share', [FamilyMemberController::class, 'share'])->name('family.share');
+
     // Profile
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    // Chatbot
     Route::get('/chatbot', [DialogflowController::class, 'showChatbot'])->name('chatbot');
-
-    // Dialogflow webhook
     Route::post('/webhook', [DialogflowController::class, 'webhook'])->name('dialogflow.webhook');
-
-    // Dashboard
-    Route::get('/dashboard', [DashboardController::class, 'show'])->name('dashboard');
 
     // Input
     Route::get('/input', [InputController::class, 'show'])->name('input.show');
 
     // Health Data
     Route::resource('health-data', HealthDataController::class);
-    Route::get('/health-data', [HealthDataController::class, 'index'])->name('health-data.index');
-    Route::get('/health-data/create', [HealthDataController::class, 'create'])->name('health-data.create');
-    Route::post('/health-data', [HealthDataController::class, 'store'])->name('health-data.store');
+
+    // Health Analysis
+    Route::get('/health-analysis', [HealthAnalysisController::class, 'index'])->name('health-analysis');
 
     // Settings
     Route::get('/settings', [SettingsController::class, 'index'])->name('settings');
@@ -61,7 +55,7 @@ Route::middleware('auth')->group(function () {
     // Home
     Route::get('/home', [HomeController::class, 'index'])->name('home');
 
-    // Google Calendar Routes
+    // Google Calendar
     Route::prefix('google-calendar')->name('google-calendar.')->group(function () {
         Route::get('connect', [GoogleCalendarController::class, 'connect'])->name('connect');
         Route::get('callback', [GoogleCalendarController::class, 'callback'])->name('callback');
