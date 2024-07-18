@@ -2,7 +2,7 @@
     <div class="py-12 bg-blue-50">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg p-8">
-                <h2 class="text-3xl font-bold mb-8 text-blue-800">家族データ一覧</h2>
+                <h2 class="text-3xl font-bold mb-8 text-blue-800">My Family Data List</h2>
                 
                 <div class="space-y-8">
                     @foreach($familyMembers as $member)
@@ -87,18 +87,18 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
                                 </svg>
                             </a>
-             
                         </div>
                     </div>
-                            
-                            <!-- 編集、削除、共有アイコン -->
-             
-                        </div>
                     @endforeach
                 </div>
 
+                <!-- プラスボタン -->
+                <button id="showFormButton" class="mt-8 bg-blue-500 text-white py-2 px-4 rounded-full hover:bg-blue-600 focus:outline-none focus:bg-blue-700">
+                    + 新規家族メンバー追加
+                </button>
+
                 <!-- 新規家族メンバー追加フォーム -->
-                <form action="{{ route('family.store') }}" method="POST" enctype="multipart/form-data" class="mt-12 bg-white p-8 rounded-lg shadow-md">
+                <form id="newFamilyMemberForm" action="{{ route('family.store') }}" method="POST" enctype="multipart/form-data" class="mt-12 bg-white p-8 rounded-lg shadow-md hidden">
                     <h3 class="text-2xl font-bold mb-6 text-blue-800">新規家族メンバー追加</h3>
                     @csrf
                     <div class="grid grid-cols-2 gap-6">
@@ -192,55 +192,65 @@
                         </div>
                     </div>
                     <button type="submit" class="mt-4 inline-flex items-center px-4 py-2 bg-blue-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-blue-700 active:bg-blue-900 focus:outline-none focus:border-blue-900 focus:ring focus:ring-blue-300 disabled:opacity-25 transition">
-                        更新する
+                        追加する
                     </button>
-                    <a href="{{ route('family.index') }}" class="mt-4 inline-flex items-center px-4 py-2 bg-gray-500 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700 active:bg-gray-900 focus:outline-none focus:border-gray-900 focus:ring focus:ring-gray-300 disabled:opacity-25 transition">
+                    <button type="button" id="hideFormButton" class="mt-4 inline-flex items-center px-4 py-2 bg-gray-500 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700 active:bg-gray-900 focus:outline-none focus:border-gray-900 focus:ring focus:ring-gray-300 disabled:opacity-25 transition">
                         キャンセル
-                    </a>
+                    </button>
                 </form>
             </div>
         </div>
     </div>
-</div>
-<script>
-    function addDocumentUploadField() {
-        const container = document.getElementById('document-upload-container');
-        const newField = document.createElement('div');
-        newField.classList.add('flex', 'items-center', 'space-x-2', 'mt-2');
-        newField.innerHTML = `
-            <select name="document_types[]" class="rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
-                <option value="receipt">領収書</option>
-                <option value="prescription">処方箋</option>
-                <option value="allergy">アレルギー</option>
-                <option value="medical_statement">診療明細</option>
-                <option value="other">その他</option>
-            </select>
-            <input type="file" name="documents[]" class="block w-full text-sm text-gray-500
-                file:mr-4 file:py-2 file:px-4
-                file:rounded-full file:border-0
-                file:text-sm file:font-semibold
-                file:bg-blue-50 file:text-blue-700
-                hover:file:bg-blue-100
-            ">
-        `;
-        container.appendChild(newField);
-    }
-    
-    function addHospitalAppointmentField() {
-        const container = document.getElementById('hospital-appointment-container');
-        const newField = document.createElement('div');
-        newField.classList.add('flex', 'items-center', 'space-x-2', 'mt-2');
-        newField.innerHTML = `
-            <select name="hospital_names[]" class="rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
-                <option value="">病院を選択してください</option>
-                <option value="ポニー小児科">ポニー小児科</option>
-                <option value="緑小児歯科">緑小児歯科</option>
-                <option value="さくら耳鼻科">さくら耳鼻科</option>
-                <option value="オンラインクリニクス">オンラインクリニクス</option>
-            </select>
-            <input type="date" name="hospital_dates[]" class="rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
-        `;
-        container.appendChild(newField);
-    }
-</script>
+
+    <script>
+        function addDocumentUploadField() {
+            const container = document.getElementById('document-upload-container');
+            const newField = document.createElement('div');
+            newField.classList.add('flex', 'items-center', 'space-x-2', 'mt-2');
+            newField.innerHTML = `
+                <select name="document_types[]" class="rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
+                    <option value="receipt">領収書</option>
+                    <option value="prescription">処方箋</option>
+                    <option value="allergy">アレルギー</option>
+                    <option value="medical_statement">診療明細</option>
+                    <option value="other">その他</option>
+                </select>
+                <input type="file" name="documents[]" class="block w-full text-sm text-gray-500
+                    file:mr-4 file:py-2 file:px-4
+                    file:rounded-full file:border-0
+                    file:text-sm file:font-semibold
+                    file:bg-blue-50 file:text-blue-700
+                    hover:file:bg-blue-100
+                ">
+            `;
+            container.appendChild(newField);
+        }
+        
+        function addHospitalAppointmentField() {
+            const container = document.getElementById('hospital-appointment-container');
+            const newField = document.createElement('div');
+            newField.classList.add('flex', 'items-center', 'space-x-2', 'mt-2');
+            newField.innerHTML = `
+                <select name="hospital_names[]" class="rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
+                    <option value="">病院を選択してください</option>
+                    <option value="ポニー小児科">ポニー小児科</option>
+                    <option value="緑小児歯科">緑小児歯科</option>
+                    <option value="さくら耳鼻科">さくら耳鼻科</option>
+                    <option value="オンラインクリニクス">オンラインクリニクス</option>
+                </select>
+                <input type="date" name="hospital_dates[]" class="rounded-md border-gray-300 shadow-sm focus:border-indigo-300 focus:ring focus:ring-indigo-200 focus:ring-opacity-50">
+            `;
+            container.appendChild(newField);
+        }
+
+        document.getElementById('showFormButton').addEventListener('click', function() {
+            document.getElementById('newFamilyMemberForm').classList.remove('hidden');
+            this.classList.add('hidden');
+        });
+
+        document.getElementById('hideFormButton').addEventListener('click', function() {
+            document.getElementById('newFamilyMemberForm').classList.add('hidden');
+            document.getElementById('showFormButton').classList.remove('hidden');
+        });
+    </script>
 </x-app-layout>

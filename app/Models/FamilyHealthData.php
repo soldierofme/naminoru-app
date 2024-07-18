@@ -18,6 +18,8 @@ class FamilyHealthData extends Model
         'sleep_duration',
         'menstrual_cycle_start',
         'date',
+        'name',
+
     ];
 
 

@@ -26,6 +26,7 @@ class FamilyMember extends Model
         'current_condition',
         'preventive_care_record',
         'icon',
+        'name',
     ];
 
     protected $dates = ['birth_date', 'next_hospital_visit'];
