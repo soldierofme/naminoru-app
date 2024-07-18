@@ -22,6 +22,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Dashboard
     Route::get('/dashboard', [DashboardController::class, 'show'])->name('dashboard');
 
+    // Home
+    Route::get('/home', [HomeController::class, 'index'])->name('home');
+
     // Calendar
     Route::get('/calendar', [CalendarController::class, 'index'])->name('calendar.index');
     Route::get('/calendar/{date}', [CalendarController::class, 'showDay'])->name('calendar.showDay');
@@ -40,7 +43,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/webhook', [DialogflowController::class, 'webhook'])->name('dialogflow.webhook');
 
     // Input
-    Route::get('/input', [InputController::class, 'show'])->name('input.show');
+    Route::get('/input', [InputController::class, 'show'])->name('input');
 
     // Health Data
     Route::resource('health-data', HealthDataController::class);
@@ -51,9 +54,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Settings
     Route::get('/settings', [SettingsController::class, 'index'])->name('settings');
     Route::post('/settings', [SettingsController::class, 'update'])->name('settings.update');
-
-    // Home
-    Route::get('/home', [HomeController::class, 'index'])->name('home');
 
     // Google Calendar
     Route::prefix('google-calendar')->name('google-calendar.')->group(function () {
