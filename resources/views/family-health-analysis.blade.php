@@ -39,7 +39,32 @@
                     <h3 class="text-2xl font-light mb-4 text-blue-700">最新の健康データ</h3>
                     <div class="overflow-x-auto">
                         <table class="min-w-full divide-y divide-blue-200">
-                            <!-- テーブルの内容は以前と同じ -->
+                            <thead class="bg-blue-100">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-blue-700 uppercase tracking-wider">家族</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-blue-700 uppercase tracking-wider">日付</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-blue-700 uppercase tracking-wider">歩数</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-blue-700 uppercase tracking-wider">体重 (kg)</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-blue-700 uppercase tracking-wider">身長 (cm)</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-blue-700 uppercase tracking-wider">BMI</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-blue-700 uppercase tracking-wider">睡眠時間</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-blue-700 uppercase tracking-wider">心拍数</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-blue-200">
+                                @foreach ($latestData as $data)
+                                    <tr>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ $data->family_member }}</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $data->date }}</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $data->steps }}</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $data->weight }}</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $data->height }}</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $data->bmi }}</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $data->sleep_hours }}</td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $data->heart_rate }}</td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
                         </table>
                     </div>
                 </div>
@@ -50,7 +75,17 @@
                 <div class="p-6">
                     <h3 class="text-2xl font-light mb-4 text-blue-700">平均健康データ</h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                        <!-- 平均データの内容は以前と同じ -->
+                        @foreach ($averageData as $data)
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-lg text-blue-700 mb-2">{{ $data->family_member }}</h4>
+                                <p class="text-sm text-gray-600">平均歩数: <span class="font-medium">{{ round($data->avg_steps) }}</span></p>
+                                <p class="text-sm text-gray-600">平均体重: <span class="font-medium">{{ round($data->avg_weight, 1) }} kg</span></p>
+                                <p class="text-sm text-gray-600">平均身長: <span class="font-medium">{{ round($data->avg_height, 1) }} cm</span></p>
+                                <p class="text-sm text-gray-600">平均BMI: <span class="font-medium">{{ round($data->avg_bmi, 1) }}</span></p>
+                                <p class="text-sm text-gray-600">平均睡眠時間: <span class="font-medium">{{ round($data->avg_sleep, 1) }} 時間</span></p>
+                                <p class="text-sm text-gray-600">平均心拍数: <span class="font-medium">{{ round($data->avg_heart_rate) }} bpm</span></p>
+                            </div>
+                        @endforeach
                     </div>
                 </div>
             </div>
