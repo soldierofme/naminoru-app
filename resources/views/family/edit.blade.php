@@ -39,9 +39,11 @@
                                     @endif
                                 </div>
                                 <div>
-                                    <label for="birth_date" class="block text-sm font-medium text-blue-700">生年月日</label>
-                                    <input type="date" name="birth_date" id="birth_date" value="{{ old('birth_date', $familyMember->birth_date) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
-                                    <span id="age" class="ml-2 text-blue-800"></span>
+                            
+                                        <label for="birth_date" class="block text-sm font-medium text-blue-700">生年月日</label>
+                                        <input type="text" name="birth_date" id="birth_date" value="{{ old('birth_date', $familyMember->birth_date ?? '') }}" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50" placeholder="YYYY/MM/DD">
+
+                                    
                                 </div>
                                 <div>
                                     <label for="temperature" class="block text-sm font-medium text-blue-700">体温</label>
@@ -275,5 +277,53 @@
             }
             document.getElementById('age').innerText = `${age}歳`;
         });
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const birthDateInput = document.getElementById('birth_date');
+        
+        birthDateInput.addEventListener('input', function(e) {
+            let value = e.target.value;
+
+            // 全角数字を半角数字に変換
+            value = value.replace(/[０-９]/g, function(s) {
+                return String.fromCharCode(s.charCodeAt(0) - 0xFEE0);
+            });
+
+            // 自動補完 (YYYY/MM/DD形式)
+            if (/^\d{4}$/.test(value)) {
+                value = value + '/';
+            } else if (/^\d{4}\/\d{2}$/.test(value)) {
+                value = value + '/';
+            }
+
+            e.target.value = value;
+        });
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const birthDateInput = document.getElementById('birth_date');
+        
+        birthDateInput.addEventListener('input', function(e) {
+            let value = e.target.value;
+
+            // 全角数字を半角数字に変換
+            value = value.replace(/[０-９]/g, function(s) {
+                return String.fromCharCode(s.charCodeAt(0) - 0xFEE0);
+            });
+
+            // 自動補完 (YYYY/MM/DD形式)
+            if (/^\d{4}$/.test(value)) {
+                value = value + '/';
+            } else if (/^\d{4}\/\d{2}$/.test(value)) {
+                value = value + '/';
+            }
+
+            e.target.value = value;
+        });
+    });
+
+
+
+
     </script>
 </x-app-layout>

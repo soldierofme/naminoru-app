@@ -129,9 +129,11 @@
                                     hover:file:bg-blue-100">
                             </div>
                             <div>
-                                <label for="birth_date" class="block text-sm font-medium text-blue-700">生年月日</label>
-                                <input type="date" name="birth_date" id="birth_date" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
-                                <span id="age" class="ml-2 text-blue-800"></span>
+                                <div>
+                                    <label for="birth_date" class="block text-sm font-medium text-blue-700">生年月日</label>
+                                    <input type="text" name="birth_date" id="birth_date" value="{{ old('birth_date', $familyMember->birth_date ?? '') }}" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50" placeholder="YYYY/MM/DD">
+                                </div>
+                                
                             </div>
                             <div>
                                 <label for="temperature" class="block text-sm font-medium text-blue-700">体温</label>
