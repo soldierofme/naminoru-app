@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\DummyFamilyHealthData;
-use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class FamilyHealthAnalysisController extends Controller
 {
@@ -26,9 +26,14 @@ class FamilyHealthAnalysisController extends Controller
             AVG(sleep_hours) as avg_sleep, 
             AVG(heart_rate) as avg_heart_rate
         ')
-            ->groupBy('family_member')
-            ->get();
+        ->groupBy('family_member')
+        ->get();
 
-        return view('family-health-analysis', compact('familyMembers', 'latestData', 'averageData'));
+        $bmiTrend = DummyFamilyHealthData::select('family_member', 'date', 'bmi')
+            ->orderBy('date')
+            ->get()
+            ->groupBy('family_member');
+
+        return view('family-health-analysis', compact('familyMembers', 'latestData', 'averageData', 'bmiTrend'));
     }
 }
