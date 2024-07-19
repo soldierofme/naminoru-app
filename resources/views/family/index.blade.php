@@ -7,14 +7,14 @@
                 <div class="space-y-8">
                     @foreach($familyMembers as $member)
                     <div class="bg-white shadow-lg rounded-lg overflow-hidden border border-blue-200 hover:shadow-xl transition duration-300">
-                        <div class="bg-gradient-to-r from-blue-500 to-blue-600 p-4">
+                        <div class="bg-blue-100 p-4"> <!-- ここを変更 -->
                             <div class="flex items-center">
                                 <div class="flex-shrink-0 mr-4">
                                     <img src="{{ asset('storage/' . $member->icon) }}" alt="{{ $member->name }}" class="h-24 w-24 rounded-full object-cover border-4 border-white shadow">
                                 </div>
                                 <div>
-                                    <h2 class="text-3xl font-bold text-white">{{ $member->name }}</h2>
-                                    <p class="text-blue-100">生年月日: {{ $member->birth_date }}</p>
+                                    <h2 class="text-3xl font-bold text-blue-800">{{ $member->name }}</h2>
+                                    <p class="text-blue-600">生年月日: {{ $member->birth_date }}</p>
                                 </div>
                             </div>
                         </div>
