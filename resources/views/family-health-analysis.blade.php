@@ -89,6 +89,21 @@
                     </div>
                 </div>
             </div>
+
+            <!-- アドバイスセクション -->
+            <div class="bg-white overflow-hidden shadow-lg rounded-lg">
+                <div class="p-6">
+                    <h3 class="text-2xl font-light mb-4 text-blue-700">パーソナライズドアドバイス</h3>
+                    <div class="space-y-4">
+                        @foreach ($advice as $member => $adv)
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <h4 class="font-semibold text-lg text-blue-700 mb-2">{{ $member }}</h4>
+                                <p class="text-sm text-gray-600 whitespace-pre-line">{{ $adv }}</p>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
