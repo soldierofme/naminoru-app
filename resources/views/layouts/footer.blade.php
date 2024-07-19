@@ -1,6 +1,9 @@
 <footer class="bg-white border-t border-gray-200 fixed bottom-0 w-full">
     <div class="container mx-auto px-4">
         <div class="flex justify-between items-center py-2">
+            <x-nav-link :href="route('family-health-analysis')" :active="request()->routeIs('family-health-analysis')">
+                {{ __('Family Health Analysis') }}
+            </x-nav-link>
             <a href="#" class="flex flex-col items-center">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />

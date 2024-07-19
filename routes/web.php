@@ -12,6 +12,9 @@ use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\GoogleCalendarController;
 use App\Http\Controllers\ImageUploadController;
 use App\Http\Controllers\FamilyMemberController;
+use App\Http\Controllers\FamilyHealthAnalysisController; 
+
+Route::get('/family-health-analysis', [FamilyHealthAnalysisController::class, 'index'])->name('family-health-analysis');
 
 Route::get('/calendar', [CalendarController::class, 'index'])->name('calendar.index');
 Route::get('/calendar/{date}', [CalendarController::class, 'showDay'])->name('calendar.showDay');
