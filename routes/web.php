@@ -13,6 +13,9 @@ use App\Http\Controllers\ImageUploadController;
 use App\Http\Controllers\FamilyMemberController;
 use App\Http\Controllers\FamilyHealthAnalysisController; 
 use App\Http\Controllers\HealthDashboardController;
+use App\Http\Controllers\InputController;
+
+Route::get('/input', [InputController::class, 'show'])->name('input.show');
 
 Route::get('/health-dashboard', [HealthDashboardController::class, 'dashboard'])->name('health-dashboard');
 
