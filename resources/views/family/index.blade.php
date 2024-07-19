@@ -7,14 +7,14 @@
                 <div class="space-y-8">
                     @foreach($familyMembers as $member)
                     <div class="bg-white shadow-lg rounded-lg overflow-hidden border border-blue-200 hover:shadow-xl transition duration-300">
-                        <div class="bg-blue-100 p-4"> <!-- ここを変更 -->
+                        <div class="bg-gradient-to-r from-blue-500 to-blue-600 p-4">
                             <div class="flex items-center">
                                 <div class="flex-shrink-0 mr-4">
                                     <img src="{{ asset('storage/' . $member->icon) }}" alt="{{ $member->name }}" class="h-24 w-24 rounded-full object-cover border-4 border-white shadow">
                                 </div>
                                 <div>
-                                    <h2 class="text-3xl font-bold text-blue-800">{{ $member->name }}</h2>
-                                    <p class="text-blue-600">生年月日: {{ $member->birth_date }}</p>
+                                    <h2 class="text-3xl font-bold text-white">{{ $member->name }}</h2>
+                                    <p class="text-blue-100">生年月日: {{ $member->birth_date }}</p>
                                 </div>
                             </div>
                         </div>
@@ -87,8 +87,13 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
                                 </svg>
                             </a>
+             
                         </div>
                     </div>
+                            
+                            <!-- 編集、削除、共有アイコン -->
+             
+                        </div>
                     @endforeach
                 </div>
 
@@ -102,108 +107,106 @@
                 </div>
 
                 <!-- 新規家族メンバー追加フォーム -->
-                <div id="addMemberForm" class="mt-12 bg-white p-8 rounded-lg shadow-md hidden">
+                <form id="addMemberForm" action="{{ route('family.store') }}" method="POST" enctype="multipart/form-data" class="mt-12 bg-white p-8 rounded-lg shadow-md hidden">
                     <h3 class="text-2xl font-bold mb-6 text-blue-800">新規家族メンバー追加</h3>
-                    <form action="{{ route('family.store') }}" method="POST" enctype="multipart/form-data">
-                        @csrf
-                        <div class="grid grid-cols-2 gap-6">
-                            <div>
-                                <label for="name" class="block text-sm font-medium text-blue-700">名前</label>
-                                <input type="text" name="name" id="name" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                    @csrf
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-blue-700">名前</label>
+                            <input type="text" name="name" id="name" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                        </div>
+                        <div>
+                            <label for="icon" class="block text-sm font-medium text-blue-700">アイコン</label>
+                            <input type="file" name="icon" id="icon" class="mt-1 block w-full text-sm text-blue-500
+                                file:mr-4 file:py-2 file:px-4
+                                file:rounded-full file:border-0
+                                file:text-sm file:font-semibold
+                                file:bg-blue-50 file:text-blue-700
+                                hover:file:bg-blue-100">
+                        </div>
+                        <div>
+                            <label for="birth_date" class="block text-sm font-medium text-blue-700">生年月日</label>
+                            <input type="date" name="birth_date" id="birth_date" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                        </div>
+                        <div>
+                            <label for="temperature" class="block text-sm font-medium text-blue-700">体温</label>
+                            <input type="number" step="0.1" name="temperature" id="temperature" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                        </div>
+                        <div class="col-span-2">
+                            <label class="block text-sm font-medium text-blue-700">病院と予約日</label>
+                            <div class="mt-1 space-y-2" id="hospital-appointment-container">
+                                <div class="flex items-center space-x-2">
+                                    <select name="hospital_names[]" class="rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                                        <option value="">病院を選択してください</option>
+                                        <option value="ポニー小児科">ポニー小児科</option>
+                                        <option value="緑小児歯科">緑小児歯科</option>
+                                        <option value="さくら耳鼻科">さくら耳鼻科</option>
+                                        <option value="オンラインクリニクス">オンラインクリニクス</option>
+                                    </select>
+                                    <input type="date" name="hospital_dates[]" class="rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                                </div>
                             </div>
-                            <div>
-                                <label for="icon" class="block text-sm font-medium text-blue-700">アイコン</label>
-                                <input type="file" name="icon" id="icon" class="mt-1 block w-full text-sm text-blue-500
-                                    file:mr-4 file:py-2 file:px-4
-                                    file:rounded-full file:border-0
-                                    file:text-sm file:font-semibold
-                                    file:bg-blue-50 file:text-blue-700
-                                    hover:file:bg-blue-100">
-                            </div>
-                            <div>
-                                <label for="birth_date" class="block text-sm font-medium text-blue-700">生年月日</label>
-                                <input type="date" name="birth_date" id="birth_date" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
-                            </div>
-                            <div>
-                                <label for="temperature" class="block text-sm font-medium text-blue-700">体温</label>
-                                <input type="number" step="0.1" name="temperature" id="temperature" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
-                            </div>
-                            <div class="col-span-2">
-                                <label class="block text-sm font-medium text-blue-700">病院と予約日</label>
-                                <div class="mt-1 space-y-2" id="hospital-appointment-container">
-                                    <div class="flex items-center space-x-2">
-                                        <select name="hospital_names[]" class="rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
-                                            <option value="">病院を選択してください</option>
-                                            <option value="ポニー小児科">ポニー小児科</option>
-                                            <option value="緑小児歯科">緑小児歯科</option>
-                                            <option value="さくら耳鼻科">さくら耳鼻科</option>
-                                            <option value="オンラインクリニクス">オンラインクリニクス</option>
-                                        </select>
-                                        <input type="date" name="hospital_dates[]" class="rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                            <button type="button" class="mt-2 text-sm text-blue-600 hover:text-blue-800" onclick="addHospitalAppointmentField()">
+                                + さらに病院を追加
+                            </button>
+                        </div>
+                        <div>
+                            <label for="weight_height_bmi" class="block text-sm font-medium text-blue-700">体重・身長・BMI</label>
+                            <input type="text" name="weight_height_bmi" id="weight_height_bmi" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-blue-700">薬</label>
+                            <div class="mt-1 grid grid-cols-2 gap-2">
+                                @foreach($medications as $medication)
+                                    <div>
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="medications[]" value="{{ $medication->id }}" class="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                                            <span class="ml-2 text-sm text-blue-700">{{ $medication->name }}</span>
+                                        </label>
                                     </div>
-                                </div>
-                                <button type="button" class="mt-2 text-sm text-blue-600 hover:text-blue-800" onclick="addHospitalAppointmentField()">
-                                    + さらに病院を追加
-                                </button>
-                            </div>
-                            <div>
-                                <label for="weight_height_bmi" class="block text-sm font-medium text-blue-700">体重・身長・BMI</label>
-                                <input type="text" name="weight_height_bmi" id="weight_height_bmi" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
-                            </div>
-                            <div>
-                                <label class="block text-sm font-medium text-blue-700">薬</label>
-                                <div class="mt-1 grid grid-cols-2 gap-2">
-                                    @foreach($medications as $medication)
-                                        <div>
-                                            <label class="inline-flex items-center">
-                                                <input type="checkbox" name="medications[]" value="{{ $medication->id }}" class="rounded border-gray-300 text-blue-600 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
-                                                <span class="ml-2 text-sm text-blue-700">{{ $medication->name }}</span>
-                                            </label>
-                                        </div>
-                                    @endforeach
-                                </div>
-                            </div>
-                            <div>
-                                <label for="current_condition" class="block text-sm font-medium text-blue-700">現在の状態</label>
-                                <textarea name="current_condition" id="current_condition" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50"></textarea>
-                            </div>
-                            <div>
-                                <label for="preventive_care_record" class="block text-sm font-medium text-blue-700">予防接種記録</label>
-                                <textarea name="preventive_care_record" id="preventive_care_record" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50"></textarea>
-                            </div>
-                            <!-- ドキュメントアップロード部分 -->
-                            <div class="col-span-2">
-                                <label class="block text-sm font-medium text-blue-700">書類アップロード</label>
-                                <div class="mt-1 space-y-2" id="document-upload-container">
-                                    <div class="flex items-center space-x-2">
-                                        <select name="document_types[]" class="rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
-                                            <option value="receipt">領収書</option>
-                                            <option value="prescription">処方箋</option>
-                                            <option value="allergy">アレルギー</option>
-                                            <option value="medical_statement">診療明細</option>
-                                            <option value="other">その他</option>
-                                        </select>
-                                        <input type="file" name="documents[]" class="block w-full text-sm text-gray-500
-                                            file:mr-4 file:py-2 file:px-4
-                                            file:rounded-full file:border-0
-                                            file:text-sm file:font-semibold
-                                            file:bg-blue-50 file:text-blue-700
-                                            hover:file:bg-blue-100">
-                                    </div>
-                                </div>
-                                <button type="button" class="mt-2 text-sm text-blue-600 hover:text-blue-800" onclick="addDocumentUploadField()">
-                                    + さらに書類を追加
-                                </button>
+                                @endforeach
                             </div>
                         </div>
-                        <button type="submit" class="mt-4 inline-flex items-center px-4 py-2 bg-blue-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-blue-700 active:bg-blue-900 focus:outline-none focus:border-blue-900 focus:ring focus:ring-blue-300 disabled:opacity-25 transition">
-                            更新する
-                        </button>
-                        <a href="{{ route('family.index') }}" class="mt-4 inline-flex items-center px-4 py-2 bg-gray-500 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700 active:bg-gray-900 focus:outline-none focus:border-gray-900 focus:ring focus:ring-gray-300 disabled:opacity-25 transition">
-                            キャンセル
-                        </a>
-                    </form>
-                </div>
+                        <div>
+                            <label for="current_condition" class="block text-sm font-medium text-blue-700">現在の状態</label>
+                            <textarea name="current_condition" id="current_condition" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50"></textarea>
+                        </div>
+                        <div>
+                            <label for="preventive_care_record" class="block text-sm font-medium text-blue-700">予防接種記録</label>
+                            <textarea name="preventive_care_record" id="preventive_care_record" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50"></textarea>
+                        </div>
+                        <!-- ドキュメントアップロード部分 -->
+                        <div class="col-span-2">
+                            <label class="block text-sm font-medium text-blue-700">書類アップロード</label>
+                            <div class="mt-1 space-y-2" id="document-upload-container">
+                                <div class="flex items-center space-x-2">
+                                    <select name="document_types[]" class="rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                                        <option value="receipt">領収書</option>
+                                        <option value="prescription">処方箋</option>
+                                        <option value="allergy">アレルギー</option>
+                                        <option value="medical_statement">診療明細</option>
+                                        <option value="other">その他</option>
+                                    </select>
+                                    <input type="file" name="documents[]" class="block w-full text-sm text-gray-500
+                                        file:mr-4 file:py-2 file:px-4
+                                        file:rounded-full file:border-0
+                                        file:text-sm file:font-semibold
+                                        file:bg-blue-50 file:text-blue-700
+                                        hover:file:bg-blue-100">
+                                </div>
+                            </div>
+                            <button type="button" class="mt-2 text-sm text-blue-600 hover:text-blue-800" onclick="addDocumentUploadField()">
+                                + さらに書類を追加
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" class="mt-4 inline-flex items-center px-4 py-2 bg-blue-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-blue-700 active:bg-blue-900 focus:outline-none focus:border-blue-900 focus:ring focus:ring-blue-300 disabled:opacity-25 transition">
+                        更新する
+                    </button>
+                    <a href="{{ route('family.index') }}" class="mt-4 inline-flex items-center px-4 py-2 bg-gray-500 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700 active:bg-gray-900 focus:outline-none focus:border-gray-900 focus:ring focus:ring-gray-300 disabled:opacity-25 transition">
+                        キャンセル
+                    </a>
+                </form>
             </div>
         </div>
     </div>
@@ -230,7 +233,7 @@
             `;
             container.appendChild(newField);
         }
-
+        
         function addHospitalAppointmentField() {
             const container = document.getElementById('hospital-appointment-container');
             const newField = document.createElement('div');
