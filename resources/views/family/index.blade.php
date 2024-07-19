@@ -2,11 +2,11 @@
     <div class="py-12 bg-blue-50">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg p-8">
-                <h2 class="text-3xl font-bold mb-8 text-blue-800">Family data list</h2>
+                <h2 class="text-3xl font-bold mb-8 text-blue-800">家族データ一覧</h2>
                 
                 <div class="space-y-8">
                     @foreach($familyMembers as $member)
-                    <div class="bg-white shadow-lg rounded-lg overflow-hidden border border-blue-200 hover:shadow-xl transition duration-300">
+                    <div class="bg-white shadow-lg rounded-lg overflow-hidden border border-blue-200 hover:shadow-xl transition duration-300 mb-6">
                         <div class="bg-gradient-to-r from-blue-300 to-blue-300 p-4">
                             <div class="flex items-center">
                                 <div class="flex-shrink-0 mr-4">
@@ -128,6 +128,18 @@
                                 <label for="temperature" class="block text-sm font-medium text-blue-700">体温</label>
                                 <input type="number" step="0.1" name="temperature" id="temperature" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
                             </div>
+                            <div>
+                                <label for="height" class="block text-sm font-medium text-blue-700">身長 (cm)</label>
+                                <input type="number" step="0.1" name="height" id="height" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                            </div>
+                            <div>
+                                <label for="weight" class="block text-sm font-medium text-blue-700">体重 (kg)</label>
+                                <input type="number" step="0.1" name="weight" id="weight" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                            </div>
+                            <div>
+                                <label for="bmi" class="block text-sm font-medium text-blue-700">BMI</label>
+                                <input type="text" name="bmi" id="bmi" readonly class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50 bg-gray-100">
+                            </div>
                             <div class="col-span-2">
                                 <label class="block text-sm font-medium text-blue-700">病院と予約日</label>
                                 <div class="mt-1 space-y-2" id="hospital-appointment-container">
@@ -145,10 +157,6 @@
                                 <button type="button" class="mt-2 text-sm text-blue-600 hover:text-blue-800" onclick="addHospitalAppointmentField()">
                                     + さらに病院を追加
                                 </button>
-                            </div>
-                            <div>
-                                <label for="weight_height_bmi" class="block text-sm font-medium text-blue-700">体重・身長・BMI</label>
-                                <input type="text" name="weight_height_bmi" id="weight_height_bmi" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
                             </div>
                             <div>
                                 <label class="block text-sm font-medium text-blue-700">薬</label>
@@ -252,5 +260,22 @@
             const form = document.getElementById('addMemberForm');
             form.classList.toggle('hidden');
         });
+
+        // 身長と体重を入力するとBMIを自動計算する関数
+        function calculateBMI() {
+            const height = document.getElementById('height').value;
+            const weight = document.getElementById('weight').value;
+            if (height && weight) {
+                const heightInMeters = height / 100;
+                const bmi = (weight / (heightInMeters * heightInMeters)).toFixed(2);
+                document.getElementById('bmi').value = bmi;
+            } else {
+                document.getElementById('bmi').value = '';
+            }
+        }
+
+        // 身長と体重の入力フィールドにイベントリスナーを追加
+        document.getElementById('height').addEventListener('input', calculateBMI);
+        document.getElementById('weight').addEventListener('input', calculateBMI);
     </script>
 </x-app-layout>
