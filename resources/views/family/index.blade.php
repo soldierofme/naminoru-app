@@ -2,7 +2,7 @@
     <div class="py-12 bg-blue-50">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg p-8">
-                <h2 class="text-3xl font-bold mb-8 text-blue-800">Family data list</h2>
+                <h2 class="text-3xl font-bold mb-8 text-blue-800">家族データ一覧</h2>
                 
                 <div class="space-y-8">
                     @foreach($familyMembers as $member)
@@ -23,14 +23,17 @@
                             <div class="grid grid-cols-2 gap-4">
                                 <div class="bg-blue-50 p-3 rounded-lg">
                                     <p class="text-sm text-blue-600 font-semibold">体温</p>
+                                    <input type="range" min="35" max="42" step="0.1" value="{{ $member->temperature }}" class="w-full" disabled>
                                     <p class="text-lg text-blue-800">{{ $member->temperature }}°C</p>
                                 </div>
                                 <div class="bg-blue-50 p-3 rounded-lg">
                                     <p class="text-sm text-blue-600 font-semibold">体重</p>
+                                    <input type="range" min="0" max="200" step="0.1" value="{{ $member->weight }}" class="w-full" disabled>
                                     <p class="text-lg text-blue-800">{{ $member->weight }} kg</p>
                                 </div>
                                 <div class="bg-blue-50 p-3 rounded-lg">
                                     <p class="text-sm text-blue-600 font-semibold">身長</p>
+                                    <input type="range" min="0" max="200" step="0.1" value="{{ $member->height }}" class="w-full" disabled>
                                     <p class="text-lg text-blue-800">{{ $member->height }} cm</p>
                                 </div>
                                 <div class="bg-blue-50 p-3 rounded-lg">
@@ -133,17 +136,19 @@
                                 <input type="date" name="birth_date" id="birth_date" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
                             </div>
                             <div>
-                                <label for="temperatureSlider" class="block text-sm font-medium text-blue-700">体温</label>
-                                <input type="range" id="temperatureSlider" name="temperatureSlider" min="35" max="42" step="0.1" value="36.5" oninput="updateTemperatureInput(this.value)">
-                                <input type="number" step="0.1" name="temperature" id="temperature" value="36.5" readonly class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                                <label for="temperature" class="block text-sm font-medium text-blue-700">体温</label>
+                                <input type="range" min="35" max="42" step="0.1" name="temperature" id="temperature" value="36.5" class="w-full" oninput="updateTemperatureInput(this.value)">
+                                <input type="number" step="0.1" name="temperature" id="temperatureInput" value="36.5" readonly class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50 bg-gray-100">
                             </div>
                             <div>
                                 <label for="height" class="block text-sm font-medium text-blue-700">身長 (cm)</label>
-                                <input type="number" step="0.1" name="height" id="height" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                                <input type="range" min="0" max="200" step="0.1" name="height" id="height" class="w-full" oninput="updateHeightInput(this.value)">
+                                <input type="number" step="0.1" name="height" id="heightInput" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
                             </div>
                             <div>
                                 <label for="weight" class="block text-sm font-medium text-blue-700">体重 (kg)</label>
-                                <input type="number" step="0.1" name="weight" id="weight" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                                <input type="range" min="0" max="200" step="0.1" name="weight" id="weight" class="w-full" oninput="updateWeightInput(this.value)">
+                                <input type="number" step="0.1" name="weight" id="weightInput" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
                             </div>
                             <div>
                                 <label for="bmi" class="block text-sm font-medium text-blue-700">BMI</label>
@@ -225,10 +230,6 @@
         </div>
     </div>
     <script>
-        function updateTemperatureInput(value) {
-            document.getElementById('temperature').value = value;
-        }
-
         function addDocumentUploadField() {
             const container = document.getElementById('document-upload-container');
             const newField = document.createElement('div');
@@ -276,8 +277,8 @@
 
         // 身長と体重を入力するとBMIを自動計算する関数
         function calculateBMI() {
-            const height = document.getElementById('height').value;
-            const weight = document.getElementById('weight').value;
+            const height = document.getElementById('heightInput').value;
+            const weight = document.getElementById('weightInput').value;
             if (height && weight) {
                 const heightInMeters = height / 100;
                 const bmi = (weight / (heightInMeters * heightInMeters)).toFixed(2);
@@ -287,8 +288,28 @@
             }
         }
 
-        // 身長と体重の入力フィールドにイベントリスナーを追加
-        document.getElementById('height').addEventListener('input', calculateBMI);
-        document.getElementById('weight').addEventListener('input', calculateBMI);
+        // スライダーの値を隣の数値入力フィールドに反映する関数
+        function updateTemperatureInput(value) {
+            document.getElementById('temperatureInput').value = value;
+        }
+
+        function updateHeightInput(value) {
+            document.getElementById('heightInput').value = value;
+            calculateBMI();
+        }
+
+        function updateWeightInput(value) {
+            document.getElementById('weightInput').value = value;
+            calculateBMI();
+        }
+
+        // 身長と体重のスライダーにイベントリスナーを追加
+        document.getElementById('height').addEventListener('input', function() {
+            updateHeightInput(this.value);
+        });
+
+        document.getElementById('weight').addEventListener('input', function() {
+            updateWeightInput(this.value);
+        });
     </script>
 </x-app-layout>
