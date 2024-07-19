@@ -25,12 +25,13 @@
                         @if (Route::has('login'))
                         <nav class="flex flex space-x-4" style="position: relative; z-index: 10;">
                                 @auth
-                                    <a
-                                        href="{{ url('/dashboard') }}"
-                                        class="rounded-md px-3 py-2 text-black ring-1 ring-transparent transition hover:text-black/70 focus:outline-none focus-visible:ring-[#FF2D20] dark:text-white dark:hover:text-white/80 dark:focus-visible:ring-white"
-                                    >
-                                        Dashboard
-                                    </a>
+                                <a
+                                href="{{ url('/health-dashboard') }}"
+                                class="text-blue-500 hover:text-gray-500 transition rounded-md px-3 py-2 ring-1 ring-transparent focus:outline-none focus-visible:ring-blue-300"
+                            >
+                                Dashboard
+                            </a>
+                            
                                 @else
                                     <a
                                         href="{{ route('login') }}"
