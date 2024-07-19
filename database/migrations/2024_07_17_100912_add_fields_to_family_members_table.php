@@ -1,5 +1,4 @@
 <?php
-
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
@@ -10,8 +9,10 @@ return new class extends Migration
     {
         Schema::table('family_members', function (Blueprint $table) {
             $table->float('temperature')->nullable();
+            $table->float('weight')->nullable();  // 体重カラム
+            $table->float('height')->nullable();  // 身長カラム
+            $table->float('bmi')->nullable();     // BMIカラム
             $table->date('next_hospital_visit')->nullable();
-            $table->string('weight_height_bmi')->nullable();
             $table->string('current_medication')->nullable();
             $table->string('past_medication')->nullable();
             $table->string('current_condition')->nullable();
@@ -26,8 +27,10 @@ return new class extends Migration
         Schema::table('family_members', function (Blueprint $table) {
             $table->dropColumn([
                 'temperature',
+                'weight',       // 体重カラム
+                'height',       // 身長カラム
+                'bmi',          // BMIカラム
                 'next_hospital_visit',
-                'weight_height_bmi',
                 'current_medication',
                 'past_medication',
                 'current_condition',

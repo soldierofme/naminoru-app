@@ -2,7 +2,7 @@
     <div class="py-12 bg-blue-50">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg p-8">
-                <h2 class="text-3xl font-bold mb-8 text-blue-800">家族データ一覧</h2>
+                <h2 class="text-3xl font-bold mb-8 text-blue-800">Family data list</h2>
                 
                 <div class="space-y-8">
                     @foreach($familyMembers as $member)
@@ -26,8 +26,16 @@
                                     <p class="text-lg text-blue-800">{{ $member->temperature }}°C</p>
                                 </div>
                                 <div class="bg-blue-50 p-3 rounded-lg">
-                                    <p class="text-sm text-blue-600 font-semibold">体重・身長・BMI</p>
-                                    <p class="text-lg text-blue-800">{{ $member->weight_height_bmi }}</p>
+                                    <p class="text-sm text-blue-600 font-semibold">体重</p>
+                                    <p class="text-lg text-blue-800">{{ $member->weight }} kg</p>
+                                </div>
+                                <div class="bg-blue-50 p-3 rounded-lg">
+                                    <p class="text-sm text-blue-600 font-semibold">身長</p>
+                                    <p class="text-lg text-blue-800">{{ $member->height }} cm</p>
+                                </div>
+                                <div class="bg-blue-50 p-3 rounded-lg">
+                                    <p class="text-sm text-blue-600 font-semibold">BMI</p>
+                                    <p class="text-lg text-blue-800">{{ $member->bmi }}</p>
                                 </div>
                             </div>
                             

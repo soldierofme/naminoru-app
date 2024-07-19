@@ -46,7 +46,9 @@ class FamilyMemberController extends Controller
             'name' => 'required|string|max:255',
             'birth_date' => 'nullable|date',
             'temperature' => 'nullable|numeric',
-            'weight_height_bmi' => 'nullable|string',
+            'weight' => 'nullable|numeric',  // 体重のバリデーション
+            'height' => 'nullable|numeric',  // 身長のバリデーション
+            'bmi' => 'nullable|numeric',     // BMIのバリデーション
             'current_condition' => 'nullable|string',
             'uploaded_files' => 'nullable|string',
             'preventive_care_record' => 'nullable|string',
@@ -61,6 +63,12 @@ class FamilyMemberController extends Controller
         if ($request->hasFile('icon')) {
             $iconPath = $request->file('icon')->store('family-icons', 'public');
             $validatedData['icon'] = $iconPath;
+        }
+
+        // BMIの計算
+        if (!empty($validatedData['height']) && !empty($validatedData['weight'])) {
+            $heightInMeters = $validatedData['height'] / 100;
+            $validatedData['bmi'] = round($validatedData['weight'] / ($heightInMeters * $heightInMeters), 2);
         }
 
         $familyMember = FamilyMember::create($validatedData);
@@ -132,7 +140,9 @@ class FamilyMemberController extends Controller
             'name' => 'required|string|max:255',
             'birth_date' => 'nullable|date',
             'temperature' => 'nullable|numeric',
-            'weight_height_bmi' => 'nullable|string',
+            'weight' => 'nullable|numeric',  // 体重のバリデーション
+            'height' => 'nullable|numeric',  // 身長のバリデーション
+            'bmi' => 'nullable|numeric',     // BMIのバリデーション
             'current_condition' => 'nullable|string',
             'uploaded_files' => 'nullable|string',
             'preventive_care_record' => 'nullable|string',
@@ -150,6 +160,12 @@ class FamilyMemberController extends Controller
             }
             $iconPath = $request->file('icon')->store('family-icons', 'public');
             $validatedData['icon'] = $iconPath;
+        }
+
+        // BMIの計算
+        if (!empty($validatedData['height']) && !empty($validatedData['weight'])) {
+            $heightInMeters = $validatedData['height'] / 100;
+            $validatedData['bmi'] = round($validatedData['weight'] / ($heightInMeters * $heightInMeters), 2);
         }
 
         $familyMember->update($validatedData);
@@ -214,7 +230,9 @@ class FamilyMemberController extends Controller
         foreach ($familyMember->hospitalAppointments as $appointment) {
             $message .= "- {$appointment->hospital_name}: {$appointment->appointment_date}\n";
         }
-        $message .= "体重・身長・BMI: {$familyMember->weight_height_bmi}\n";
+        $message .= "体重: {$familyMember->weight} kg\n";
+        $message .= "身長: {$familyMember->height} cm\n";
+        $message .= "BMI: {$familyMember->bmi}\n";
         $message .= "現在の状態: {$familyMember->current_condition}\n";
         $message .= "薬: " . $familyMember->medications->pluck('name')->implode(', ') . "\n";
 

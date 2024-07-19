@@ -46,6 +46,18 @@
                                     <label for="temperature" class="block text-sm font-medium text-blue-700">体温</label>
                                     <input type="number" step="0.1" name="temperature" id="temperature" value="{{ old('temperature', $familyMember->temperature) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
                                 </div>
+                                <div>
+                                    <label for="height" class="block text-sm font-medium text-blue-700">身長 (cm)</label>
+                                    <input type="number" step="0.1" name="height" id="height" value="{{ old('height', $familyMember->height) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                                </div>
+                                <div>
+                                    <label for="weight" class="block text-sm font-medium text-blue-700">体重 (kg)</label>
+                                    <input type="number" step="0.1" name="weight" id="weight" value="{{ old('weight', $familyMember->weight) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                                </div>
+                                <div>
+                                    <label for="bmi" class="block text-sm font-medium text-blue-700">BMI</label>
+                                    <input type="text" name="bmi" id="bmi" value="{{ old('bmi', $familyMember->bmi) }}" readonly class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50 bg-gray-100">
+                                </div>
                             </div>
                         </div>
 
@@ -87,8 +99,16 @@
                             <h3 class="text-xl font-semibold mb-4 text-blue-800">健康情報</h3>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div>
-                                    <label for="weight_height_bmi" class="block text-sm font-medium text-blue-700">体重・身長・BMI</label>
-                                    <input type="text" name="weight_height_bmi" id="weight_height_bmi" value="{{ old('weight_height_bmi', $familyMember->weight_height_bmi) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                                    <label for="height" class="block text-sm font-medium text-blue-700">身長 (cm)</label>
+                                    <input type="number" step="0.1" name="height" id="height" value="{{ old('height', $familyMember->height) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                                </div>
+                                <div>
+                                    <label for="weight" class="block text-sm font-medium text-blue-700">体重 (kg)</label>
+                                    <input type="number" step="0.1" name="weight" id="weight" value="{{ old('weight', $familyMember->weight) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                                </div>
+                                <div>
+                                    <label for="bmi" class="block text-sm font-medium text-blue-700">BMI</label>
+                                    <input type="text" name="bmi" id="bmi" value="{{ old('bmi', $familyMember->bmi) }}" readonly class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50 bg-gray-100">
                                 </div>
                                 <div>
                                     <label class="block text-sm font-medium text-blue-700">薬</label>
@@ -212,5 +232,22 @@
             `;
             container.appendChild(newField);
         }
+
+        // 身長と体重を入力するとBMIを自動計算する関数
+        function calculateBMI() {
+            const height = document.getElementById('height').value;
+            const weight = document.getElementById('weight').value;
+            if (height && weight) {
+                const heightInMeters = height / 100;
+                const bmi = (weight / (heightInMeters * heightInMeters)).toFixed(2);
+                document.getElementById('bmi').value = bmi;
+            } else {
+                document.getElementById('bmi').value = '';
+            }
+        }
+
+        // 身長と体重の入力フィールドにイベントリスナーを追加
+        document.getElementById('height').addEventListener('input', calculateBMI);
+        document.getElementById('weight').addEventListener('input', calculateBMI);
     </script>
 </x-app-layout>
