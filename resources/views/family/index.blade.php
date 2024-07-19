@@ -133,8 +133,9 @@
                                 <input type="date" name="birth_date" id="birth_date" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
                             </div>
                             <div>
-                                <label for="temperature" class="block text-sm font-medium text-blue-700">体温</label>
-                                <input type="number" step="0.1" name="temperature" id="temperature" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                                <label for="temperatureSlider" class="block text-sm font-medium text-blue-700">体温</label>
+                                <input type="range" id="temperatureSlider" name="temperatureSlider" min="35" max="42" step="0.1" value="36.5" oninput="updateTemperatureInput(this.value)">
+                                <input type="number" step="0.1" name="temperature" id="temperature" value="36.5" readonly class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
                             </div>
                             <div>
                                 <label for="height" class="block text-sm font-medium text-blue-700">身長 (cm)</label>
@@ -224,6 +225,10 @@
         </div>
     </div>
     <script>
+        function updateTemperatureInput(value) {
+            document.getElementById('temperature').value = value;
+        }
+
         function addDocumentUploadField() {
             const container = document.getElementById('document-upload-container');
             const newField = document.createElement('div');
