@@ -41,21 +41,22 @@
                                 <div>
                                     <label for="birth_date" class="block text-sm font-medium text-blue-700">生年月日</label>
                                     <input type="date" name="birth_date" id="birth_date" value="{{ old('birth_date', $familyMember->birth_date) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                                    <span id="age" class="ml-2 text-blue-800"></span>
                                 </div>
                                 <div>
                                     <label for="temperature" class="block text-sm font-medium text-blue-700">体温</label>
-                                    <input type="range" min="35" max="42" step="0.1" name="temperature" id="temperature" value="{{ old('temperature', $familyMember->temperature) }}" class="w-full" oninput="updateTemperatureInput(this.value)">
-                                    <input type="number" step="0.1" name="temperature" id="temperatureInput" value="{{ old('temperature', $familyMember->temperature) }}" readonly class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50 bg-gray-100">
+                                    <input type="range" name="temperature" id="temperature" min="35" max="42" step="0.1" value="{{ old('temperature', $familyMember->temperature) }}" class="w-full" oninput="updateTemperatureInput(this.value)">
+                                    <input type="number" step="0.1" name="temperatureInput" id="temperatureInput" value="{{ old('temperature', $familyMember->temperature) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50" readonly>
                                 </div>
                                 <div>
                                     <label for="height" class="block text-sm font-medium text-blue-700">身長 (cm)</label>
-                                    <input type="range" min="0" max="200" step="0.1" name="height" id="height" value="{{ old('height', $familyMember->height) }}" class="w-full" oninput="updateHeightInput(this.value)">
-                                    <input type="number" step="0.1" name="height" id="heightInput" value="{{ old('height', $familyMember->height) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                                    <input type="range" name="height" id="height" min="0" max="200" step="0.1" value="{{ old('height', $familyMember->height) }}" class="w-full" oninput="updateHeightInput(this.value)">
+                                    <input type="number" step="0.1" name="heightInput" id="heightInput" value="{{ old('height', $familyMember->height) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50" readonly>
                                 </div>
                                 <div>
                                     <label for="weight" class="block text-sm font-medium text-blue-700">体重 (kg)</label>
-                                    <input type="range" min="0" max="200" step="0.1" name="weight" id="weight" value="{{ old('weight', $familyMember->weight) }}" class="w-full" oninput="updateWeightInput(this.value)">
-                                    <input type="number" step="0.1" name="weight" id="weightInput" value="{{ old('weight', $familyMember->weight) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                                    <input type="range" name="weight" id="weight" min="0" max="200" step="0.1" value="{{ old('weight', $familyMember->weight) }}" class="w-full" oninput="updateWeightInput(this.value)">
+                                    <input type="number" step="0.1" name="weightInput" id="weightInput" value="{{ old('weight', $familyMember->weight) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50" readonly>
                                 </div>
                                 <div>
                                     <label for="bmi" class="block text-sm font-medium text-blue-700">BMI</label>
@@ -103,13 +104,13 @@
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div>
                                     <label for="height" class="block text-sm font-medium text-blue-700">身長 (cm)</label>
-                                    <input type="range" min="0" max="200" step="0.1" name="height" id="height" value="{{ old('height', $familyMember->height) }}" class="w-full" oninput="updateHeightInput(this.value)">
-                                    <input type="number" step="0.1" name="height" id="heightInput" value="{{ old('height', $familyMember->height) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                                    <input type="range" name="height" id="height" min="0" max="200" step="0.1" value="{{ old('height', $familyMember->height) }}" class="w-full" oninput="updateHeightInput(this.value)">
+                                    <input type="number" step="0.1" name="heightInput" id="heightInput" value="{{ old('height', $familyMember->height) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50" readonly>
                                 </div>
                                 <div>
                                     <label for="weight" class="block text-sm font-medium text-blue-700">体重 (kg)</label>
-                                    <input type="range" min="0" max="200" step="0.1" name="weight" id="weight" value="{{ old('weight', $familyMember->weight) }}" class="w-full" oninput="updateWeightInput(this.value)">
-                                    <input type="number" step="0.1" name="weight" id="weightInput" value="{{ old('weight', $familyMember->weight) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                                    <input type="range" name="weight" id="weight" min="0" max="200" step="0.1" value="{{ old('weight', $familyMember->weight) }}" class="w-full" oninput="updateWeightInput(this.value)">
+                                    <input type="number" step="0.1" name="weightInput" id="weightInput" value="{{ old('weight', $familyMember->weight) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50" readonly>
                                 </div>
                                 <div>
                                     <label for="bmi" class="block text-sm font-medium text-blue-700">BMI</label>
@@ -238,20 +239,6 @@
             container.appendChild(newField);
         }
 
-        // 身長と体重を入力するとBMIを自動計算する関数
-        function calculateBMI() {
-            const height = document.getElementById('heightInput').value;
-            const weight = document.getElementById('weightInput').value;
-            if (height && weight) {
-                const heightInMeters = height / 100;
-                const bmi = (weight / (heightInMeters * heightInMeters)).toFixed(2);
-                document.getElementById('bmi').value = bmi;
-            } else {
-                document.getElementById('bmi').value = '';
-            }
-        }
-
-        // スライダーの値を隣の数値入力フィールドに反映する関数
         function updateTemperatureInput(value) {
             document.getElementById('temperatureInput').value = value;
         }
@@ -266,13 +253,27 @@
             calculateBMI();
         }
 
-        // 身長と体重のスライダーにイベントリスナーを追加
-        document.getElementById('height').addEventListener('input', function() {
-            updateHeightInput(this.value);
-        });
+        function calculateBMI() {
+            const height = document.getElementById('heightInput').value;
+            const weight = document.getElementById('weightInput').value;
+            if (height && weight) {
+                const heightInMeters = height / 100;
+                const bmi = (weight / (heightInMeters * heightInMeters)).toFixed(2);
+                document.getElementById('bmi').value = bmi;
+            } else {
+                document.getElementById('bmi').value = '';
+            }
+        }
 
-        document.getElementById('weight').addEventListener('input', function() {
-            updateWeightInput(this.value);
+        document.getElementById('birth_date').addEventListener('input', function() {
+            const birthDate = new Date(this.value);
+            const today = new Date();
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const m = today.getMonth() - birthDate.getMonth();
+            if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+            document.getElementById('age').innerText = `${age}歳`;
         });
     </script>
 </x-app-layout>

@@ -14,7 +14,7 @@
                                 </div>
                                 <div>
                                     <h2 class="text-2xl font-bold text-blue-700">{{ $member->name }}</h2>
-                                    <p class="text-blue-100">生年月日: {{ $member->birth_date }}</p>
+                                    <p class="text-blue-100">生年月日: {{ $member->birth_date }} <span id="age-{{ $member->id }}"></span></p>
                                 </div>
                             </div>
                         </div>
@@ -23,17 +23,14 @@
                             <div class="grid grid-cols-2 gap-4">
                                 <div class="bg-blue-50 p-3 rounded-lg">
                                     <p class="text-sm text-blue-600 font-semibold">体温</p>
-                                    <input type="range" min="35" max="42" step="0.1" value="{{ $member->temperature }}" class="w-full" disabled>
                                     <p class="text-lg text-blue-800">{{ $member->temperature }}°C</p>
                                 </div>
                                 <div class="bg-blue-50 p-3 rounded-lg">
                                     <p class="text-sm text-blue-600 font-semibold">体重</p>
-                                    <input type="range" min="0" max="200" step="0.1" value="{{ $member->weight }}" class="w-full" disabled>
                                     <p class="text-lg text-blue-800">{{ $member->weight }} kg</p>
                                 </div>
                                 <div class="bg-blue-50 p-3 rounded-lg">
                                     <p class="text-sm text-blue-600 font-semibold">身長</p>
-                                    <input type="range" min="0" max="200" step="0.1" value="{{ $member->height }}" class="w-full" disabled>
                                     <p class="text-lg text-blue-800">{{ $member->height }} cm</p>
                                 </div>
                                 <div class="bg-blue-50 p-3 rounded-lg">
@@ -134,21 +131,22 @@
                             <div>
                                 <label for="birth_date" class="block text-sm font-medium text-blue-700">生年月日</label>
                                 <input type="date" name="birth_date" id="birth_date" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                                <span id="age" class="ml-2 text-blue-800"></span>
                             </div>
                             <div>
                                 <label for="temperature" class="block text-sm font-medium text-blue-700">体温</label>
-                                <input type="range" min="35" max="42" step="0.1" name="temperature" id="temperature" value="36.5" class="w-full" oninput="updateTemperatureInput(this.value)">
-                                <input type="number" step="0.1" name="temperature" id="temperatureInput" value="36.5" readonly class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50 bg-gray-100">
+                                <input type="range" name="temperature" id="temperature" min="35" max="42" step="0.1" value="36.5" class="w-full" oninput="updateTemperatureInput(this.value)">
+                                <input type="number" step="0.1" name="temperatureInput" id="temperatureInput" value="36.5" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50" readonly>
                             </div>
                             <div>
                                 <label for="height" class="block text-sm font-medium text-blue-700">身長 (cm)</label>
-                                <input type="range" min="0" max="200" step="0.1" name="height" id="height" class="w-full" oninput="updateHeightInput(this.value)">
-                                <input type="number" step="0.1" name="height" id="heightInput" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                                <input type="range" name="height" id="height" min="0" max="200" step="0.1" value="0" class="w-full" oninput="updateHeightInput(this.value)">
+                                <input type="number" step="0.1" name="heightInput" id="heightInput" value="0" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50" readonly>
                             </div>
                             <div>
                                 <label for="weight" class="block text-sm font-medium text-blue-700">体重 (kg)</label>
-                                <input type="range" min="0" max="200" step="0.1" name="weight" id="weight" class="w-full" oninput="updateWeightInput(this.value)">
-                                <input type="number" step="0.1" name="weight" id="weightInput" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                                <input type="range" name="weight" id="weight" min="0" max="200" step="0.1" value="0" class="w-full" oninput="updateWeightInput(this.value)">
+                                <input type="number" step="0.1" name="weightInput" id="weightInput" value="0" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50" readonly>
                             </div>
                             <div>
                                 <label for="bmi" class="block text-sm font-medium text-blue-700">BMI</label>
@@ -270,25 +268,6 @@
             container.appendChild(newField);
         }
 
-        document.getElementById('addMemberButton').addEventListener('click', function() {
-            const form = document.getElementById('addMemberForm');
-            form.classList.toggle('hidden');
-        });
-
-        // 身長と体重を入力するとBMIを自動計算する関数
-        function calculateBMI() {
-            const height = document.getElementById('heightInput').value;
-            const weight = document.getElementById('weightInput').value;
-            if (height && weight) {
-                const heightInMeters = height / 100;
-                const bmi = (weight / (heightInMeters * heightInMeters)).toFixed(2);
-                document.getElementById('bmi').value = bmi;
-            } else {
-                document.getElementById('bmi').value = '';
-            }
-        }
-
-        // スライダーの値を隣の数値入力フィールドに反映する関数
         function updateTemperatureInput(value) {
             document.getElementById('temperatureInput').value = value;
         }
@@ -303,13 +282,32 @@
             calculateBMI();
         }
 
-        // 身長と体重のスライダーにイベントリスナーを追加
-        document.getElementById('height').addEventListener('input', function() {
-            updateHeightInput(this.value);
+        function calculateBMI() {
+            const height = document.getElementById('heightInput').value;
+            const weight = document.getElementById('weightInput').value;
+            if (height && weight) {
+                const heightInMeters = height / 100;
+                const bmi = (weight / (heightInMeters * heightInMeters)).toFixed(2);
+                document.getElementById('bmi').value = bmi;
+            } else {
+                document.getElementById('bmi').value = '';
+            }
+        }
+
+        document.getElementById('addMemberButton').addEventListener('click', function() {
+            const form = document.getElementById('addMemberForm');
+            form.classList.toggle('hidden');
         });
 
-        document.getElementById('weight').addEventListener('input', function() {
-            updateWeightInput(this.value);
+        document.getElementById('birth_date').addEventListener('input', function() {
+            const birthDate = new Date(this.value);
+            const today = new Date();
+            let age = today.getFullYear() - birthDate.getFullYear();
+            const m = today.getMonth() - birthDate.getMonth();
+            if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+                age--;
+            }
+            document.getElementById('age').innerText = `${age}歳`;
         });
     </script>
 </x-app-layout>
