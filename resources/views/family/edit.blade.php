@@ -43,17 +43,19 @@
                                     <input type="date" name="birth_date" id="birth_date" value="{{ old('birth_date', $familyMember->birth_date) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
                                 </div>
                                 <div>
-                                    <label for="temperatureSlider" class="block text-sm font-medium text-blue-700">体温</label>
-                                    <input type="range" id="temperatureSlider" name="temperatureSlider" min="35" max="42" step="0.1" value="{{ old('temperature', $familyMember->temperature) }}" oninput="updateTemperatureInput(this.value)">
-                                    <input type="number" step="0.1" name="temperature" id="temperature" value="{{ old('temperature', $familyMember->temperature) }}" readonly class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                                    <label for="temperature" class="block text-sm font-medium text-blue-700">体温</label>
+                                    <input type="range" min="35" max="42" step="0.1" name="temperature" id="temperature" value="{{ old('temperature', $familyMember->temperature) }}" class="w-full" oninput="updateTemperatureInput(this.value)">
+                                    <input type="number" step="0.1" name="temperature" id="temperatureInput" value="{{ old('temperature', $familyMember->temperature) }}" readonly class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50 bg-gray-100">
                                 </div>
                                 <div>
                                     <label for="height" class="block text-sm font-medium text-blue-700">身長 (cm)</label>
-                                    <input type="number" step="0.1" name="height" id="height" value="{{ old('height', $familyMember->height) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                                    <input type="range" min="0" max="200" step="0.1" name="height" id="height" value="{{ old('height', $familyMember->height) }}" class="w-full" oninput="updateHeightInput(this.value)">
+                                    <input type="number" step="0.1" name="height" id="heightInput" value="{{ old('height', $familyMember->height) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
                                 </div>
                                 <div>
                                     <label for="weight" class="block text-sm font-medium text-blue-700">体重 (kg)</label>
-                                    <input type="number" step="0.1" name="weight" id="weight" value="{{ old('weight', $familyMember->weight) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                                    <input type="range" min="0" max="200" step="0.1" name="weight" id="weight" value="{{ old('weight', $familyMember->weight) }}" class="w-full" oninput="updateWeightInput(this.value)">
+                                    <input type="number" step="0.1" name="weight" id="weightInput" value="{{ old('weight', $familyMember->weight) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
                                 </div>
                                 <div>
                                     <label for="bmi" class="block text-sm font-medium text-blue-700">BMI</label>
@@ -97,20 +99,22 @@
 
                         <!-- 健康情報セクション -->
                         <div class="bg-blue-100 p-6 rounded-lg shadow">
-                            <h3 class="text-xl font-semibold mb-4 text-blue-800">健康情報</h3>
+                            {{-- <h3 class="text-xl font-semibold mb-4 text-blue-800">健康情報</h3>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div>
                                     <label for="height" class="block text-sm font-medium text-blue-700">身長 (cm)</label>
-                                    <input type="number" step="0.1" name="height" id="height" value="{{ old('height', $familyMember->height) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                                    <input type="range" min="0" max="200" step="0.1" name="height" id="height" value="{{ old('height', $familyMember->height) }}" class="w-full" oninput="updateHeightInput(this.value)">
+                                    <input type="number" step="0.1" name="height" id="heightInput" value="{{ old('height', $familyMember->height) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
                                 </div>
                                 <div>
                                     <label for="weight" class="block text-sm font-medium text-blue-700">体重 (kg)</label>
-                                    <input type="number" step="0.1" name="weight" id="weight" value="{{ old('weight', $familyMember->weight) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                                    <input type="range" min="0" max="200" step="0.1" name="weight" id="weight" value="{{ old('weight', $familyMember->weight) }}" class="w-full" oninput="updateWeightInput(this.value)">
+                                    <input type="number" step="0.1" name="weight" id="weightInput" value="{{ old('weight', $familyMember->weight) }}" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
                                 </div>
                                 <div>
                                     <label for="bmi" class="block text-sm font-medium text-blue-700">BMI</label>
                                     <input type="text" name="bmi" id="bmi" value="{{ old('bmi', $familyMember->bmi) }}" readonly class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50 bg-gray-100">
-                                </div>
+                                </div> --}}
                                 <div>
                                     <label class="block text-sm font-medium text-blue-700">薬</label>
                                     <div class="mt-1 grid grid-cols-2 gap-2">
@@ -236,8 +240,8 @@
 
         // 身長と体重を入力するとBMIを自動計算する関数
         function calculateBMI() {
-            const height = document.getElementById('height').value;
-            const weight = document.getElementById('weight').value;
+            const height = document.getElementById('heightInput').value;
+            const weight = document.getElementById('weightInput').value;
             if (height && weight) {
                 const heightInMeters = height / 100;
                 const bmi = (weight / (heightInMeters * heightInMeters)).toFixed(2);
@@ -247,12 +251,28 @@
             }
         }
 
+        // スライダーの値を隣の数値入力フィールドに反映する関数
         function updateTemperatureInput(value) {
-            document.getElementById('temperature').value = value;
+            document.getElementById('temperatureInput').value = value;
         }
 
-        // 身長と体重の入力フィールドにイベントリスナーを追加
-        document.getElementById('height').addEventListener('input', calculateBMI);
-        document.getElementById('weight').addEventListener('input', calculateBMI);
+        function updateHeightInput(value) {
+            document.getElementById('heightInput').value = value;
+            calculateBMI();
+        }
+
+        function updateWeightInput(value) {
+            document.getElementById('weightInput').value = value;
+            calculateBMI();
+        }
+
+        // 身長と体重のスライダーにイベントリスナーを追加
+        document.getElementById('height').addEventListener('input', function() {
+            updateHeightInput(this.value);
+        });
+
+        document.getElementById('weight').addEventListener('input', function() {
+            updateWeightInput(this.value);
+        });
     </script>
 </x-app-layout>
