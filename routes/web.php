@@ -6,13 +6,15 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\InputController;
 use App\Http\Controllers\HealthDataController;
 use App\Http\Controllers\DialogflowController;
-use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\GoogleCalendarController;
 use App\Http\Controllers\ImageUploadController;
 use App\Http\Controllers\FamilyMemberController;
 use App\Http\Controllers\FamilyHealthAnalysisController; 
+use App\Http\Controllers\HealthDashboardController;
+
+Route::get('/health-dashboard', [HealthDashboardController::class, 'dashboard'])->name('health-dashboard');
 
 Route::get('/family-health-analysis', [FamilyHealthAnalysisController::class, 'index'])->name('family-health-analysis');
 
@@ -31,10 +33,6 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
-
 Route::middleware('auth')->group(function () {
     // Profile
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -44,9 +42,6 @@ Route::middleware('auth')->group(function () {
 
     // Dialogflow webhook
     Route::post('/webhook', [DialogflowController::class, 'webhook'])->name('dialogflow.webhook');
-
-    // Dashboard
-    Route::get('/dashboard', [DashboardController::class, 'show'])->name('dashboard');
 
     // Input
     Route::get('/input', [InputController::class, 'show'])->name('input.show');
