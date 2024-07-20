@@ -15,40 +15,40 @@ use App\Http\Controllers\FamilyHealthAnalysisController;
 use App\Http\Controllers\HealthDashboardController;
 use App\Http\Controllers\MoodController; // 追加
 
-Route::get('/input', [InputController::class, 'show'])->name('input.show');
-Route::post('/input/store-mood', [MoodController::class, 'storeMood'])->name('input.storeMood'); // 追加
-
-Route::get('/health-dashboard', [HealthDashboardController::class, 'dashboard'])->name('health-dashboard');
-
-Route::get('/family-health-analysis', [FamilyHealthAnalysisController::class, 'index'])->name('family-health-analysis');
-
-Route::get('/calendar', [CalendarController::class, 'index'])->name('calendar.index');
-Route::get('/calendar/{date}', [CalendarController::class, 'showDay'])->name('calendar.showDay');
-
-// Family routes
-Route::get('/family/{familyMember}/share', [FamilyMemberController::class, 'share'])->name('family.share');
-Route::get('/family', [FamilyMemberController::class, 'index'])->name('family.index');
-Route::post('/family', [FamilyMemberController::class, 'store'])->name('family.store');
-Route::get('/family/{familyMember}/edit', [FamilyMemberController::class, 'edit'])->name('family.edit');
-Route::put('/family/{familyMember}', [FamilyMemberController::class, 'update'])->name('family.update');
-Route::delete('/family/{familyMember}', [FamilyMemberController::class, 'destroy'])->name('family.destroy');
 
 Route::get('/', function () {
     return view('welcome');
 });
 
+
 Route::middleware('auth')->group(function () {
+
+    // Input
+    Route::get('/input', [InputController::class, 'show'])->name('input.show');
+
+    // Mood
+    Route::post('/store-mood', [MoodController::class, 'store'])->name('store.mood');
+
+    // Calendar
+    Route::get('/calendar', [CalendarController::class, 'index'])->name('calendar.index');
+    Route::get('/calendar/{date}', [CalendarController::class, 'showDay'])->name('calendar.showDay');
+
+    // Health-dashboard
+    Route::get('/health-dashboard', [HealthDashboardController::class, 'dashboard'])->name('health-dashboard');
+
+    // Family routes
+    Route::get('/family/{familyMember}/share', [FamilyMemberController::class, 'share'])->name('family.share');
+    Route::get('/family', [FamilyMemberController::class, 'index'])->name('family.index');
+    Route::post('/family', [FamilyMemberController::class, 'store'])->name('family.store');
+    Route::get('/family/{familyMember}/edit', [FamilyMemberController::class, 'edit'])->name('family.edit');
+    Route::put('/family/{familyMember}', [FamilyMemberController::class, 'update'])->name('family.update');
+    Route::delete('/family/{familyMember}', [FamilyMemberController::class, 'destroy'])->name('family.destroy');
+
     // Profile
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
     Route::get('/chatbot', [DialogflowController::class, 'showChatbot'])->name('chatbot');
-
-    // Dialogflow webhook
-    Route::post('/webhook', [DialogflowController::class, 'webhook'])->name('dialogflow.webhook');
-
-    // Input
-    Route::get('/input', [InputController::class, 'show'])->name('input.show');
 
     // Health Data
     Route::resource('health-data', HealthDataController::class);
@@ -56,12 +56,19 @@ Route::middleware('auth')->group(function () {
     Route::get('/health-data/create', [HealthDataController::class, 'create'])->name('health-data.create');
     Route::post('/health-data', [HealthDataController::class, 'store'])->name('health-data.store');
 
+    // Family-Health-Analysis
+    Route::get('/family-health-analysis', [FamilyHealthAnalysisController::class, 'index'])->name('family-health-analysis');
+
+    // Dialogflow webhook
+    Route::post('/webhook', [DialogflowController::class, 'webhook'])->name('dialogflow.webhook');
+
     // Settings
     Route::get('/settings', [SettingsController::class, 'index'])->name('settings');
     Route::post('/settings', [SettingsController::class, 'update'])->name('settings.update');
 
     // Home
     // Route::get('/home', [HomeController::class, 'index'])->name('home');
+
 
     // Google Calendar Routes
     Route::prefix('google-calendar')->name('google-calendar.')->group(function () {

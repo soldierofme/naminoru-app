@@ -44,9 +44,16 @@
                     <div class="w-full max-w-md mx-auto p-4 bg-purple-50 rounded-lg shadow-lg">
                         <div class="flex justify-between mb-6">
                             @for ($i = 1; $i <= 5; $i++)
-                                <button class="focus:outline-none transition transform hover:scale-110" onclick="selectMood({{ $i }})">
-                                    <img src="{{ asset('images/button-' . $i . '.svg') }}" alt="Button {{ $i }}" class="w-16 h-16">
+                              <form action="{{ route('store.mood') }}" method="POST" class="inline">
+                                @csrf
+                                <input type="hidden" name="mood_code" value="{{ $i }}">
+                                <!-- デバッグ用：CSRF トークンの表示 -->
+                                <!-- <small>CSRF Token: {{ csrf_token() }}</small> -->
+                                <!-- ここまで -->
+                                <button type="submit" class="focus:outline-none transition transform hover:scale-110">
+                                  <img src="{{ asset('images/button-' . $i . '.svg') }}" alt="Button {{ $i }}" class="w-16 h-16">
                                 </button>
+                              </form>
                             @endfor
                         </div>
                         <button id="adviceButton" class="w-full py-3 bg-pink-300 text-white font-semibold rounded-full hover:bg-pink-400 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-pink-500 transition-colors" disabled>
@@ -63,21 +70,21 @@
                         {{-- <button class="w-full bg-pink-400 text-white py-2 px-4 rounded-md hover:bg-pink-500 transition duration-300" onclick="document.getElementById('chatbot').style.display='block';">相談する</button>
 
 
-                        
+
                         <script>
                         function openChatbot() {
                             window.open("{{ route('chatbot') }}", "Chatbot", "width=400,height=600");
                         }
                         </script>
-                        
+
                         </form>
-                        
+
                         <div class="bg-gray-100 px-6 py-4 flex justify-around">
                             <div class="text-center">
                                 <!-- ここに追加のコンテンツ -->
                             </div> --}}
                         </div>
-                
+        
                 <div class="bg-gray-100 px-6 py-4 flex justify-around">
                     <div class="text-center">
                         <p class="text-sm text-gray-600">25,519歩</p>
@@ -94,11 +101,11 @@
                     <div class="text-center">
                         <p class="text-sm text-gray-600">voice</p>
                         <svg class="w-6 h-6 mx-auto text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
                         </svg>
                     </div>
                 </div>
+                </div>
             </div>
         </div>
-    </div>
 </x-app-layout>

@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Carbon\Carbon;
 use App\Models\HospitalAppointment;
 use App\Services\GoogleCalendarService;
+use App\Models\Mood;
 
 class CalendarController extends Controller
 {
@@ -27,11 +28,12 @@ class CalendarController extends Controller
 
         // 該当月の全ての予約を取得
         $appointments = HospitalAppointment::whereBetween('appointment_date', [$startOfCalendar, $endOfCalendar])
-            ->with('familyMember')
-            ->get()
-            ->groupBy(function($appointment) {
-                return $appointment->appointment_date->format('Y-m-d');
-            });
+                                           ->with('familyMember')
+                                           ->get()
+                                           ->groupBy(function($appointment) {
+                                               return $appointment->appointment_date->format('Y-m-d');
+                                           });
+
 
         // Googleカレンダーのイベントを取得
         $googleEvents = $this->getGoogleCalendarEvents($startOfCalendar, $endOfCalendar);
@@ -59,6 +61,26 @@ class CalendarController extends Controller
             ];
         }
 
+
+        // その月の気分(mood)をすべて取得@
+        /* $moods = Mood::whereBetween('mood_date', [$startOfCalendar, $endOfCalendar])
+         *                                    ->with('familyMember')
+         *                                    ->get()
+         *                                    ->groupBy(function($mood) {
+         *                                        return $mood->mood_date->format('Y-m-d');
+         *                                    });
+         */
+
+        foreach ($calendar as &$day) {
+            $date = $day['date'];
+            $mood = Mood::where('mood_date', $date)->first();
+            $day['mood'] = $mood ? $mood->mood_code : null;
+        }
+
+        // for debug
+        // dd($calendar);
+
+
         return view('calendar', [
             'calendar' => $calendar,
             'currentMonth' => $carbon->format('F'), // 月の名前
@@ -73,8 +95,8 @@ class CalendarController extends Controller
         $carbon = Carbon::createFromFormat('Y-m-d', $date);
 
         $appointments = HospitalAppointment::whereDate('appointment_date', $date)
-            ->with('familyMember')
-            ->get();
+                                           ->with('familyMember')
+                                           ->get();
 
         // Googleカレンダーのイベントを取得
         $googleEvents = $this->getGoogleCalendarEvents($carbon->startOfDay(), $carbon->endOfDay());
@@ -120,7 +142,7 @@ class CalendarController extends Controller
             foreach ($results->getItems() as $event) {
                 $startDateTime = Carbon::parse($event->start->dateTime ?: $event->start->date);
                 $dateKey = $startDateTime->format('Y-m-d');
-                
+
                 if (!isset($events[$dateKey])) {
                     $events[$dateKey] = [];
                 }
