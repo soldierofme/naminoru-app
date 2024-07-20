@@ -2,7 +2,14 @@
     <div class="py-12 bg-blue-50">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
             <div class="bg-white overflow-hidden shadow-xl sm:rounded-lg p-8">
-                <h2 class="text-3xl font-bold mb-8 text-blue-800">家族データ一覧</h2>
+                <div class="flex justify-between items-center mb-8">
+                    <h2 class="text-3xl font-bold text-blue-800">家族データ一覧</h2>
+                    <button id="addMemberButton" class="text-white bg-blue-500 hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-sm p-4 text-center inline-flex items-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                        </svg>
+                    </button>
+                </div>
                 
                 <div class="space-y-8">
                     @foreach($familyMembers as $member)
@@ -100,15 +107,6 @@
                     @endforeach
                 </div>
 
-                <!-- プラスボタン -->
-                <div class="mt-8 flex justify-center">
-                    <button id="addMemberButton" class="text-white bg-blue-500 hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-sm p-4 text-center inline-flex items-center">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-                        </svg>
-                    </button>
-                </div>
-
                 <!-- 新規家族メンバー追加フォーム -->
                 <div id="addMemberForm" class="mt-12 bg-white p-8 rounded-lg shadow-md hidden">
                     <h3 class="text-2xl font-bold mb-6 text-blue-800">新規家族メンバー追加</h3>
@@ -133,7 +131,6 @@
                                     <label for="birth_date" class="block text-sm font-medium text-blue-700">生年月日</label>
                                     <input type="text" name="birth_date" id="birth_date" value="{{ old('birth_date', $familyMember->birth_date ?? '') }}" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50" placeholder="YYYY/MM/DD">
                                 </div>
-                                
                             </div>
                             <div>
                                 <label for="temperature" class="block text-sm font-medium text-blue-700">体温</label>
@@ -157,20 +154,16 @@
                             <div class="bg-blue-50 p-4 rounded-lg">
                                 <p class="text-sm text-blue-600 font-semibold mb-2">病院予約</p>
                                 <div id="hospital-appointment-container">
-                                    @forelse($member->hospitalAppointments as $index => $appointment)
-                                        <div class="flex items-center space-x-2 mb-2">
-                                            <select name="hospital_names[]" class="rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
-                                                <option value="">病院を選択してください</option>
-                                                <option value="ポニー小児科" {{ $appointment->hospital_name == 'ポニー小児科' ? 'selected' : '' }}>ポニー小児科</option>
-                                                <option value="緑小児歯科" {{ $appointment->hospital_name == '緑小児歯科' ? 'selected' : '' }}>緑小児歯科</option>
-                                                <option value="さくら耳鼻科" {{ $appointment->hospital_name == 'さくら耳鼻科' ? 'selected' : '' }}>さくら耳鼻科</option>
-                                                <option value="オンラインクリニクス" {{ $appointment->hospital_name == 'オンラインクリニクス' ? 'selected' : '' }}>オンラインクリニクス</option>
-                                            </select>
-                                            <input type="date" name="hospital_dates[]" value="{{ $appointment->appointment_date->format('Y-m-d') }}" class="rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
-                                        </div>
-                                    @empty
-                                        <p class="text-blue-800">予約なし</p>
-                                    @endforelse
+                                    <div class="flex items-center space-x-2 mb-2">
+                                        <select name="hospital_names[]" class="rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                                            <option value="">病院を選択してください</option>
+                                            <option value="ポニー小児科">ポニー小児科</option>
+                                            <option value="緑小児歯科">緑小児歯科</option>
+                                            <option value="さくら耳鼻科">さくら耳鼻科</option>
+                                            <option value="オンラインクリニクス">オンラインクリニクス</option>
+                                        </select>
+                                        <input type="date" name="hospital_dates[]" class="rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                                    </div>
                                 </div>
                                 <button type="button" class="mt-2 text-sm text-blue-600 hover:text-blue-800" onclick="addHospitalAppointmentField()">
                                     + さらに病院を追加
@@ -244,23 +237,22 @@
             container.appendChild(newField);
         }
 
-        
         function addHospitalAppointmentField() {
-    const container = document.getElementById('hospital-appointment-container');
-    const newField = document.createElement('div');
-    newField.classList.add('flex', 'items-center', 'space-x-2', 'mb-2');
-    newField.innerHTML = `
-        <select name="hospital_names[]" class="rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
-            <option value="">病院を選択してください</option>
-            <option value="ポニー小児科">ポニー小児科</option>
-            <option value="緑小児歯科">緑小児歯科</option>
-            <option value="さくら耳鼻科">さくら耳鼻科</option>
-            <option value="オンラインクリニクス">オンラインクリニクス</option>
-        </select>
-        <input type="date" name="hospital_dates[]" class="rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
-    `;
-    container.appendChild(newField);
-}
+            const container = document.getElementById('hospital-appointment-container');
+            const newField = document.createElement('div');
+            newField.classList.add('flex', 'items-center', 'space-x-2', 'mb-2');
+            newField.innerHTML = `
+                <select name="hospital_names[]" class="rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                    <option value="">病院を選択してください</option>
+                    <option value="ポニー小児科">ポニー小児科</option>
+                    <option value="緑小児歯科">緑小児歯科</option>
+                    <option value="さくら耳鼻科">さくら耳鼻科</option>
+                    <option value="オンラインクリニクス">オンラインクリニクス</option>
+                </select>
+                <input type="date" name="hospital_dates[]" class="rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+            `;
+            container.appendChild(newField);
+        }
 
         function updateTemperatureInput(value) {
             document.getElementById('temperatureInput').value = value;
