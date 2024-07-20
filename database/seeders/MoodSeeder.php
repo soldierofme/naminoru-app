@@ -15,7 +15,7 @@ class MoodSeeder extends Seeder
      */
     public function run(): void
     {
-        // DB::table('moods')->truncate();
+        DB::table('moods')->truncate();
 
         $date = Carbon::now();
 

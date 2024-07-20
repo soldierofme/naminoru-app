@@ -1,7 +1,17 @@
-public function run()
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Seeder;
+
+class DatabaseSeeder extends Seeder
 {
-    $this->call([
-        // ... other seeders
-        DummyFamilyHealthDataSeeder::class,
-    ]);
+    public function run()
+    {
+        $this->call([
+            FamilyMemberSeeder::class,
+            MoodSeeder::class,
+            DummyFamilyHealthDataSeeder::class,
+        ]);
+    }
 }
