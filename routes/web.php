@@ -13,9 +13,10 @@ use App\Http\Controllers\ImageUploadController;
 use App\Http\Controllers\FamilyMemberController;
 use App\Http\Controllers\FamilyHealthAnalysisController; 
 use App\Http\Controllers\HealthDashboardController;
-use App\Http\Controllers\InputController;
+use App\Http\Controllers\MoodController; // 追加
 
 Route::get('/input', [InputController::class, 'show'])->name('input.show');
+Route::post('/input/store-mood', [MoodController::class, 'storeMood'])->name('input.storeMood'); // 追加
 
 Route::get('/health-dashboard', [HealthDashboardController::class, 'dashboard'])->name('health-dashboard');
 
