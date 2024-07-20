@@ -15,6 +15,7 @@ class MoodSeeder extends Seeder
      */
     public function run(): void
     {
+        // erase all
         DB::table('moods')->truncate();
 
         $date = Carbon::now();
