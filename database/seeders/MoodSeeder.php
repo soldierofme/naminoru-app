@@ -2,10 +2,10 @@
 
 namespace Database\Seeders;
 
+use Carbon\Carbon;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
-use Carbon\Carbon;
 
 
 class MoodSeeder extends Seeder
@@ -15,9 +15,9 @@ class MoodSeeder extends Seeder
      */
     public function run(): void
     {
-        DB::table('moods')->truncate();
+        // DB::table('moods')->truncate();
 
-        /* $date = Carbon::now(); */
+        $date = Carbon::now();
 
         for ($i = 1; $i < 15; $i++) {
             DB::table('moods')->insert([
