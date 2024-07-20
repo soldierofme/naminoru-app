@@ -63,15 +63,15 @@
                         {{-- <button class="w-full bg-pink-400 text-white py-2 px-4 rounded-md hover:bg-pink-500 transition duration-300" onclick="document.getElementById('chatbot').style.display='block';">相談する</button>
 
 
-                        
+
                         <script>
                         function openChatbot() {
                             window.open("{{ route('chatbot') }}", "Chatbot", "width=400,height=600");
                         }
                         </script>
-                        
+
                         </form>
-                        
+
                         <div class="bg-gray-100 px-6 py-4 flex justify-around">
                             <div class="text-center">
                                 <!-- ここに追加のコンテンツ -->

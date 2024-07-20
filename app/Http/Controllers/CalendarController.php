@@ -27,11 +27,27 @@ class CalendarController extends Controller
 
         // 該当月の全ての予約を取得
         $appointments = HospitalAppointment::whereBetween('appointment_date', [$startOfCalendar, $endOfCalendar])
-            ->with('familyMember')
-            ->get()
-            ->groupBy(function($appointment) {
-                return $appointment->appointment_date->format('Y-m-d');
-            });
+                                           ->with('familyMember')
+                                           ->get()
+                                           ->groupBy(function($appointment) {
+                                               return $appointment->appointment_date->format('Y-m-d');
+                                           });
+
+
+        // その月の気分(mood)をすべて取得@
+        $monthlymoods = Mood::whereBetween('created_at', [$startOfCalendar, $endOfCalendar])
+                                           ->with('familyMember')
+                                           ->get()
+                                           ->groupBy(function($appointment) {
+                                               return $appointment->appointment_date->format('Y-m-d');
+                                           });
+
+
+
+
+
+
+
 
         // Googleカレンダーのイベントを取得
         $googleEvents = $this->getGoogleCalendarEvents($startOfCalendar, $endOfCalendar);
@@ -73,8 +89,8 @@ class CalendarController extends Controller
         $carbon = Carbon::createFromFormat('Y-m-d', $date);
 
         $appointments = HospitalAppointment::whereDate('appointment_date', $date)
-            ->with('familyMember')
-            ->get();
+                                           ->with('familyMember')
+                                           ->get();
 
         // Googleカレンダーのイベントを取得
         $googleEvents = $this->getGoogleCalendarEvents($carbon->startOfDay(), $carbon->endOfDay());

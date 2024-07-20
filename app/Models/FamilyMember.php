@@ -48,4 +48,8 @@ class FamilyMember extends Model
     {
         return $this->hasMany(HospitalAppointment::class);
     }
+    public function mood()
+    {
+        return $this->hasMany(Mood::class);
+    }
 }
