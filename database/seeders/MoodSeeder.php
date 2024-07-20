@@ -15,14 +15,16 @@ class MoodSeeder extends Seeder
      */
     public function run(): void
     {
-        /* DB::table('moods')->truncate(); */
+        DB::table('moods')->truncate();
 
-        $date = Carbon::now();
+        /* $date = Carbon::now(); */
 
         for ($i = 1; $i < 15; $i++) {
             DB::table('moods')->insert([
                 'id' => $i,
+                'family_member_id' => 1,
                 'mood_code' => rand(1, 5),
+                'mood_date' => $date->copy()->subDays(15 - $i),
                 'created_at' => $date->copy()->subDays(15 - $i),
                 'updated_at' => $date->copy()->subDays(15 - $i),
             ]);

@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Carbon\Carbon;
 use App\Models\HospitalAppointment;
 use App\Services\GoogleCalendarService;
+use App\Models\Mood;
 
 class CalendarController extends Controller
 {
@@ -34,21 +35,6 @@ class CalendarController extends Controller
                                            });
 
 
-        // その月の気分(mood)をすべて取得@
-        $monthlymoods = Mood::whereBetween('created_at', [$startOfCalendar, $endOfCalendar])
-                                           ->with('familyMember')
-                                           ->get()
-                                           ->groupBy(function($appointment) {
-                                               return $appointment->appointment_date->format('Y-m-d');
-                                           });
-
-
-
-
-
-
-
-
         // Googleカレンダーのイベントを取得
         $googleEvents = $this->getGoogleCalendarEvents($startOfCalendar, $endOfCalendar);
 
@@ -74,6 +60,26 @@ class CalendarController extends Controller
                 'appointments' => $dayAppointments
             ];
         }
+
+
+        // その月の気分(mood)をすべて取得@
+        /* $moods = Mood::whereBetween('mood_date', [$startOfCalendar, $endOfCalendar])
+         *                                    ->with('familyMember')
+         *                                    ->get()
+         *                                    ->groupBy(function($mood) {
+         *                                        return $mood->mood_date->format('Y-m-d');
+         *                                    });
+         */
+
+        foreach ($calendar as &$day) {
+            $date = $day['date'];
+            $mood = Mood::where('mood_date', $date)->first();
+            $day['mood'] = $mood ? $mood->mood_code : null;
+        }
+
+        // for debug
+        // dd($calendar);
+
 
         return view('calendar', [
             'calendar' => $calendar,
@@ -136,7 +142,7 @@ class CalendarController extends Controller
             foreach ($results->getItems() as $event) {
                 $startDateTime = Carbon::parse($event->start->dateTime ?: $event->start->date);
                 $dateKey = $startDateTime->format('Y-m-d');
-                
+
                 if (!isset($events[$dateKey])) {
                     $events[$dateKey] = [];
                 }
