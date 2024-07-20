@@ -1,9 +1,9 @@
 <?php
-
 namespace App\Services;
 
-use Google\Client;
-use Google\Service\Calendar;
+use Google_Client;
+use Google_Service_Calendar;
+use Illuminate\Support\Facades\Log;
 
 class GoogleCalendarService
 {
@@ -11,55 +11,64 @@ class GoogleCalendarService
 
     public function __construct()
     {
-        $this->client = new Client();
+        $this->client = new Google_Client();
         $this->client->setClientId(env('GOOGLE_CLIENT_ID'));
         $this->client->setClientSecret(env('GOOGLE_CLIENT_SECRET'));
         $this->client->setRedirectUri(env('GOOGLE_REDIRECT_URI'));
-        $this->client->addScope(Calendar::CALENDAR);
-    }
-
-    public function getClient()
-    {
-        return $this->client;
-    }
-
-    public function createCalendar($summary)
-    {
-        $service = new Calendar($this->client);
-        $calendar = new Calendar\Calendar([
-            'summary' => $summary,
-            'timeZone' => 'Asia/Tokyo'
-        ]);
-
-        $createdCalendar = $service->calendars->insert($calendar);
-        return $createdCalendar->getId();
-    }
-
-    public function getCalendarIdByName($summary)
-    {
-        $service = new Calendar($this->client);
-        $calendarList = $service->calendarList->listCalendarList();
-
-        foreach ($calendarList->getItems() as $calendarListEntry) {
-            if ($calendarListEntry->getSummary() === $summary) {
-                return $calendarListEntry->getId();
-            }
+        $this->client->addScope(Google_Service_Calendar::CALENDAR);
+        
+        // デバッグモードを有効にする（開発環境のみ）
+        if (app()->environment('local')) {
+            $this->client->setLogger(app('log')->channel('single'));
         }
-
-        return null;
     }
 
-    public function createEvent($calendarId, $summary, $startDate, $endDate)
+    public function getAuthUrl()
     {
-        $service = new Calendar($this->client);
-        $event = new Calendar\Event([
-            'summary' => $summary,
-            'start' => ['date' => $startDate],
-            'end' => ['date' => $endDate],
-        ]);
+        try {
+            $authUrl = $this->client->createAuthUrl();
+            Log::info('Generated Auth URL: ' . $authUrl);
+            return $authUrl;
+        } catch (\Exception $e) {
+            Log::error('Error generating auth URL: ' . $e->getMessage());
+            throw $e;
+        }
+    }
 
-        $event = $service->events->insert($calendarId, $event);
+    public function fetchAccessTokenWithAuthCode($code)
+    {
+        try {
+            $token = $this->client->fetchAccessTokenWithAuthCode($code);
+            Log::info('Access token fetched successfully');
+            return $token;
+        } catch (\Exception $e) {
+            Log::error('Error fetching access token: ' . $e->getMessage());
+            throw $e;
+        }
+    }
 
-        return $event;
+    public function setAccessToken($token)
+    {
+        $this->client->setAccessToken($token);
+        Log::info('Access token set successfully');
+    }
+
+    public function getCalendarService()
+    {
+        try {
+            return new Google_Service_Calendar($this->client);
+        } catch (\Exception $e) {
+            Log::error('Error creating Google_Service_Calendar: ' . $e->getMessage());
+            throw $e;
+        }
+    }
+
+    public function getClientConfig()
+    {
+        return [
+            'client_id' => $this->client->getClientId(),
+            'client_secret' => $this->client->getClientSecret(),
+            'redirect_uri' => $this->client->getRedirectUri(),
+        ];
     }
 }

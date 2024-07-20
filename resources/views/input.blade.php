@@ -8,7 +8,7 @@
     @endpush
 
     <div class="py-12">
-        <div class="min-h-screen bg-pink-50 flex flex-col items-center justify-center p-4">
+        <div class="min-h-screen bg-blue-50 flex flex-col items-center justify-center p-4">
             <div class="w-full max-w-md bg-white rounded-lg shadow-md overflow-hidden">
                 <div class="p-6">
                     {{ now()->format('Y年m月d日') }}
@@ -56,31 +56,13 @@
 
                     {{-- <form action="{{ route('record.store') }}" method="POST"> --}}
                         @csrf
-                        <button onclick="openChatbot()" class="w-full bg-pink-400 text-white py-2 px-4 rounded-md hover:bg-pink-500 transition duration-300">
+                        <button onclick="openChatbot()" class="w-full bg-blue-300 text-white py-2 px-4 rounded-md hover:bg-pink-500 transition duration-300">
                             相談する
                         </button>
 
-                        <button class="w-full bg-pink-400 text-white py-2 px-4 rounded-md hover:bg-pink-500 transition duration-300" onclick="document.getElementById('chatbot').style.display='block';">相談する</button>
+                        {{-- <button class="w-full bg-pink-400 text-white py-2 px-4 rounded-md hover:bg-pink-500 transition duration-300" onclick="document.getElementById('chatbot').style.display='block';">相談する</button>
 
-                        <!-- <form method="POST" action="{{ route('image.upload') }}" enctype="multipart/form-data">
-                             @csrf
-                             <div>
-                             <input type="file" class="el_form" name="image">
-                             </div>
-                             <button type="submit">アップロード</button>
-                             </form>
-                        -->
-                        <div class="bl_imgWrapper">
-                            @if(isset($images) && $images->count() > 0)
-                                @foreach ($images as $image)
-                                    <div class="bl_imgContainer">
-                                        <img src="{{ Storage::url($image->path) }}" alt="投稿用画面">
-                                    </div>
-                                @endforeach
-                            @else
-                                <p>画像がありません。</p>
-                            @endif
-                        </div>
+
                         
                         <script>
                         function openChatbot() {
@@ -93,7 +75,7 @@
                         <div class="bg-gray-100 px-6 py-4 flex justify-around">
                             <div class="text-center">
                                 <!-- ここに追加のコンテンツ -->
-                            </div>
+                            </div> --}}
                         </div>
                 
                 <div class="bg-gray-100 px-6 py-4 flex justify-around">
