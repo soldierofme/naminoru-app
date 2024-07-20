@@ -68,37 +68,38 @@
                         </div>
 
                         <!-- 病院予約セクション -->
-                        <div class="bg-blue-100 p-6 rounded-lg shadow">
-                            <h3 class="text-xl font-semibold mb-4 text-blue-800">病院予約</h3>
-                            <div class="space-y-2" id="hospital-appointment-container">
-                                @forelse ($familyMember->hospitalAppointments as $appointment)
-                                    <div class="flex items-center space-x-2">
-                                        <select name="hospital_names[]" class="rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
-                                            <option value="">病院を選択してください</option>
-                                            <option value="ポニー小児科" {{ $appointment->hospital_name == 'ポニー小児科' ? 'selected' : '' }}>ポニー小児科</option>
-                                            <option value="緑小児歯科" {{ $appointment->hospital_name == '緑小児歯科' ? 'selected' : '' }}>緑小児歯科</option>
-                                            <option value="さくら耳鼻科" {{ $appointment->hospital_name == 'さくら耳鼻科' ? 'selected' : '' }}>さくら耳鼻科</option>
-                                            <option value="オンラインクリニクス" {{ $appointment->hospital_name == 'オンラインクリニクス' ? 'selected' : '' }}>オンラインクリニクス</option>
-                                        </select>
-                                        <input type="date" name="hospital_dates[]" value="{{ old('hospital_dates.' . $loop->index, $appointment->appointment_date) }}" class="rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
-                                    </div>
-                                @empty
-                                    <div class="flex items-center space-x-2">
-                                        <select name="hospital_names[]" class="rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
-                                            <option value="">病院を選択してください</option>
-                                            <option value="ポニー小児科">ポニー小児科</option>
-                                            <option value="緑小児歯科">緑小児歯科</option>
-                                            <option value="さくら耳鼻科">さくら耳鼻科</option>
-                                            <option value="オンラインクリニクス">オンラインクリニクス</option>
-                                        </select>
-                                        <input type="date" name="hospital_dates[]" class="rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
-                                    </div>
-                                @endforelse
-                            </div>
-                            <button type="button" class="mt-4 text-sm text-blue-600 hover:text-blue-800" onclick="addHospitalAppointmentField()">
-                                + さらに病院を追加
-                            </button>
-                        </div>
+<!-- 病院予約セクション -->
+<div class="bg-blue-100 p-6 rounded-lg shadow">
+    <h3 class="text-xl font-semibold mb-4 text-blue-800">病院予約</h3>
+    <div class="space-y-2" id="hospital-appointment-container">
+        @forelse ($familyMember->hospitalAppointments as $appointment)
+            <div class="flex items-center space-x-2">
+                <select name="hospital_names[]" class="rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                    <option value="">病院を選択してください</option>
+                    <option value="ポニー小児科" {{ $appointment->hospital_name == 'ポニー小児科' ? 'selected' : '' }}>ポニー小児科</option>
+                    <option value="緑小児歯科" {{ $appointment->hospital_name == '緑小児歯科' ? 'selected' : '' }}>緑小児歯科</option>
+                    <option value="さくら耳鼻科" {{ $appointment->hospital_name == 'さくら耳鼻科' ? 'selected' : '' }}>さくら耳鼻科</option>
+                    <option value="オンラインクリニクス" {{ $appointment->hospital_name == 'オンラインクリニクス' ? 'selected' : '' }}>オンラインクリニクス</option>
+                </select>
+                <input type="date" name="hospital_dates[]" value="{{ old('hospital_dates.' . $loop->index, $appointment->appointment_date->format('Y-m-d')) }}" class="rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+            </div>
+        @empty
+            <div class="flex items-center space-x-2">
+                <select name="hospital_names[]" class="rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+                    <option value="">病院を選択してください</option>
+                    <option value="ポニー小児科">ポニー小児科</option>
+                    <option value="緑小児歯科">緑小児歯科</option>
+                    <option value="さくら耳鼻科">さくら耳鼻科</option>
+                    <option value="オンラインクリニクス">オンラインクリニクス</option>
+                </select>
+                <input type="date" name="hospital_dates[]" class="rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
+            </div>
+        @endforelse
+    </div>
+    <button type="button" class="mt-4 text-sm text-blue-600 hover:text-blue-800" onclick="addHospitalAppointmentField()">
+        + さらに病院を追加
+    </button>
+</div>
 
                         <!-- 健康情報セクション -->
                         <div class="bg-blue-100 p-6 rounded-lg shadow">

@@ -54,8 +54,8 @@
                         </button>
                     </div>
 
-                    {{-- <form action="{{ route('record.store') }}" method="POST"> --}}
-                        @csrf
+
+                        {{-- @csrf --}}
                         <button onclick="openChatbot()" class="w-full bg-blue-300 text-white py-2 px-4 rounded-md hover:bg-pink-500 transition duration-300">
                             相談する
                         </button>

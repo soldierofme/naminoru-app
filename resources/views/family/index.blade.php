@@ -154,23 +154,13 @@
                                 <label for="bmi" class="block text-sm font-medium text-blue-700">BMI</label>
                                 <input type="text" name="bmi" id="bmi" readonly class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50 bg-gray-100">
                             </div>
-                            <div class="col-span-2">
-                                <label class="block text-sm font-medium text-blue-700">病院と予約日</label>
-                                <div class="mt-1 space-y-2" id="hospital-appointment-container">
-                                    <div class="flex items-center space-x-2">
-                                        <select name="hospital_names[]" class="rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
-                                            <option value="">病院を選択してください</option>
-                                            <option value="ポニー小児科">ポニー小児科</option>
-                                            <option value="緑小児歯科">緑小児歯科</option>
-                                            <option value="さくら耳鼻科">さくら耳鼻科</option>
-                                            <option value="オンラインクリニクス">オンラインクリニクス</option>
-                                        </select>
-                                        <input type="date" name="hospital_dates[]" class="rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
-                                    </div>
-                                </div>
-                                <button type="button" class="mt-2 text-sm text-blue-600 hover:text-blue-800" onclick="addHospitalAppointmentField()">
-                                    + さらに病院を追加
-                                </button>
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <p class="text-sm text-blue-600 font-semibold mb-2">病院予約</p>
+                                @forelse($member->hospitalAppointments as $appointment)
+                                    <p class="text-blue-800">{{ $appointment->hospital_name }}: {{ $appointment->appointment_date->format('Y-m-d') }}</p>
+                                @empty
+                                    <p class="text-blue-800">予約なし</p>
+                                @endforelse
                             </div>
                             <div>
                                 <label class="block text-sm font-medium text-blue-700">薬</label>

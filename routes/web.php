@@ -61,7 +61,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/settings', [SettingsController::class, 'update'])->name('settings.update');
 
     // Home
-    Route::get('/home', [HomeController::class, 'index'])->name('home');
+    // Route::get('/home', [HomeController::class, 'index'])->name('home');
 
     // Google Calendar Routes
     Route::prefix('google-calendar')->name('google-calendar.')->group(function () {
