@@ -12,8 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('moods', function (Blueprint $table) {
-            $table->unsignedBigInteger('family_member_id')->after('id')->nullable()->change();
-            $table->date('mood_date')->nullable()->change()->after('mood_code');
+            $table->unsignedBigInteger('family_member_id')->after('id')->nullable();
+            $table->date('mood_date')->after('mood_code')->nullable();
         });
 
         Schema::table('moods', function (Blueprint $table) {
@@ -29,8 +29,10 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('moods', function (Blueprint $table) {
-            $table->dropColumn('family_member_id');
-            $table->dropColumn('mood_date');
+            $table->dropColumn([
+                'family_member_id',
+                'mood_date'
+            ]);
         });
     }
 };
