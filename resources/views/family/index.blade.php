@@ -15,18 +15,25 @@
                     @foreach($familyMembers as $member)
                     <div class="bg-white shadow-lg rounded-lg overflow-hidden border border-blue-200 hover:shadow-xl transition duration-300 mb-6">
                         <div class="bg-gradient-to-r from-blue-300 to-blue-300 p-4">
-                            <div class="flex items-center">
-                                <div class="flex-shrink-0 mr-4">
-                                    <img src="{{ asset('storage/' . $member->icon) }}" alt="{{ $member->name }}" class="h-24 w-24 rounded-full object-cover border-4 border-white shadow">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center">
+                                    <div class="flex-shrink-0 mr-4">
+                                        <img src="{{ asset('storage/' . $member->icon) }}" alt="{{ $member->name }}" class="h-24 w-24 rounded-full object-cover border-4 border-white shadow">
+                                    </div>
+                                    <div>
+                                        <h2 class="text-2xl font-bold text-blue-700">{{ $member->name }}</h2>
+                                        <p class="text-blue-100">生年月日: {{ $member->birth_date }} <span id="age-{{ $member->id }}"></span></p>
+                                    </div>
                                 </div>
-                                <div>
-                                    <h2 class="text-2xl font-bold text-blue-700">{{ $member->name }}</h2>
-                                    <p class="text-blue-100">生年月日: {{ $member->birth_date }} <span id="age-{{ $member->id }}"></span></p>
-                                </div>
+                                <button class="toggle-details text-white" data-target="details-{{ $member->id }}">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                                    </svg>
+                                </button>
                             </div>
                         </div>
                         
-                        <div class="p-6 space-y-4">
+                        <div id="details-{{ $member->id }}" class="p-6 space-y-4 hidden">
                             <div class="grid grid-cols-2 gap-4">
                                 <div class="bg-blue-50 p-3 rounded-lg">
                                     <p class="text-sm text-blue-600 font-semibold">体温</p>
@@ -64,7 +71,7 @@
                             <div class="bg-blue-50 p-4 rounded-lg">
                                 <p class="text-sm text-blue-600 font-semibold mb-2">病院予約</p>
                                 @forelse($member->hospitalAppointments as $appointment)
-                                    <p class="text-blue-800">{{ $appointment->hospital_name }}: {{ $appointment->appointment_date }}</p>
+                                    <p class="text-blue-800">{{ $appointment->hospital_name }}: {{ $appointment->appointment_date->format('Y-m-d') }}</p>
                                 @empty
                                     <p class="text-blue-800">予約なし</p>
                                 @endforelse
@@ -127,10 +134,8 @@
                                     hover:file:bg-blue-100">
                             </div>
                             <div>
-                                <div>
-                                    <label for="birth_date" class="block text-sm font-medium text-blue-700">生年月日</label>
-                                    <input type="text" name="birth_date" id="birth_date" value="{{ old('birth_date', $familyMember->birth_date ?? '') }}" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50" placeholder="YYYY/MM/DD">
-                                </div>
+                                <label for="birth_date" class="block text-sm font-medium text-blue-700">生年月日</label>
+                                <input type="text" name="birth_date" id="birth_date" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50" placeholder="YYYY/MM/DD">
                             </div>
                             <div>
                                 <label for="temperature" class="block text-sm font-medium text-blue-700">体温</label>
@@ -151,8 +156,8 @@
                                 <label for="bmi" class="block text-sm font-medium text-blue-700">BMI</label>
                                 <input type="text" name="bmi" id="bmi" readonly class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50 bg-gray-100">
                             </div>
-                            <div class="bg-blue-50 p-4 rounded-lg">
-                                <p class="text-sm text-blue-600 font-semibold mb-2">病院予約</p>
+                            <div class="col-span-2">
+                                <label class="block text-sm font-medium text-blue-700">病院予約</label>
                                 <div id="hospital-appointment-container">
                                     <div class="flex items-center space-x-2 mb-2">
                                         <select name="hospital_names[]" class="rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50">
@@ -177,7 +182,6 @@
                                 <label for="preventive_care_record" class="block text-sm font-medium text-blue-700">予防接種記録</label>
                                 <textarea name="preventive_care_record" id="preventive_care_record" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-300 focus:ring focus:ring-blue-200 focus:ring-opacity-50"></textarea>
                             </div>
-                            <!-- ドキュメントアップロード部分 -->
                             <div class="col-span-2">
                                 <label class="block text-sm font-medium text-blue-700">書類アップロード</label>
                                 <div class="mt-1 space-y-2" id="document-upload-container">
@@ -203,7 +207,7 @@
                             </div>
                         </div>
                         <button type="submit" class="mt-4 inline-flex items-center px-4 py-2 bg-blue-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-blue-700 active:bg-blue-900 focus:outline-none focus:border-blue-900 focus:ring focus:ring-blue-300 disabled:opacity-25 transition">
-                            更新する
+                            追加する
                         </button>
                         <a href="{{ route('family.index') }}" class="mt-4 inline-flex items-center px-4 py-2 bg-gray-500 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-gray-700 active:bg-gray-900 focus:outline-none focus:border-gray-900 focus:ring focus:ring-gray-300 disabled:opacity-25 transition">
                             キャンセル
@@ -285,15 +289,36 @@
             form.classList.toggle('hidden');
         });
 
-        document.getElementById('birth_date').addEventListener('input', function() {
-            const birthDate = new Date(this.value);
+        document.querySelectorAll('.toggle-details').forEach(button => {
+            button.addEventListener('click', () => {
+                const targetId = button.getAttribute('data-target');
+                const targetElement = document.getElementById(targetId);
+                targetElement.classList.toggle('hidden');
+                
+                // 矢印アイコンの回転
+                const svg = button.querySelector('svg');
+                svg.style.transform = targetElement.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+            });
+        });
+
+        // 年齢計算
+        function calculateAge(birthDate) {
             const today = new Date();
-            let age = today.getFullYear() - birthDate.getFullYear();
-            const m = today.getMonth() - birthDate.getMonth();
-            if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+            const birthDateObj = new Date(birthDate);
+            let age = today.getFullYear() - birthDateObj.getFullYear();
+            const m = today.getMonth() - birthDateObj.getMonth();
+            if (m < 0 || (m === 0 && today.getDate() < birthDateObj.getDate())) {
                 age--;
             }
-            document.getElementById('age').innerText = `${age}歳`;
+            return age;
+        }
+
+        // 各家族メンバーの年齢を計算して表示
+        document.querySelectorAll('[id^="age-"]').forEach(element => {
+            const memberId = element.id.split('-')[1];
+            const birthDate = document.querySelector(`#birth-date-${memberId}`).textContent;
+            const age = calculateAge(birthDate);
+            element.textContent = `（${age}歳）`;
         });
     </script>
 </x-app-layout>
