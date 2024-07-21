@@ -16,8 +16,8 @@ return new class extends Migration
             $table->string('gender')->nullable();
             $table->string('blood_type')->nullable();
             $table->string('rh_factor')->nullable();
-            $table->float('height')->nullable();
-            $table->float('weight')->nullable();
+            $table->float('height')->nullable();  // 身長カラム
+            $table->float('weight')->nullable();  // 体重カラム
         });
     }
 

@@ -3,9 +3,8 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
-use App\Models\FamilyMember;
 use Carbon\Carbon;
+use App\Models\FamilyMember;
 
 class FamilyMemberSeeder extends Seeder
 {
@@ -16,12 +15,8 @@ class FamilyMemberSeeder extends Seeder
      */
     public function run()
     {
-        // erase all
-        DB::table('family_members')->truncate();
-
         $familyMembers = [
             [
-                'id' => 1,
                 'name' => '金子 裕昌',
                 'last_name' => '金子',
                 'first_name' => '裕昌',

@@ -29,6 +29,10 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('moods', function (Blueprint $table) {
+            $table->dropForeign('moods_family_member_id_foreign');
+        });
+
+        Schema::table('moods', function (Blueprint $table) {
             $table->dropColumn([
                 'family_member_id',
                 'mood_date'
